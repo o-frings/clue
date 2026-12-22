@@ -1,4 +1,5 @@
 # Episode 01: Why Sensible People Get Bad Outcomes
+[part: The prisoner's dilemma]
 [card: game-prisoners-dilemma]
 OWEN: Two suspects sit in separate rooms. Each can stay silent or betray the other, and the price is years of your life. If you both stay silent, you each serve one year. If you both betray, you each serve two. And if only one of you betrays, that one walks free today, and the other serves three years.
 MAYA: Let me try. Say my partner stays silent. If I stay silent too, I lose a year. If I betray, I sleep in my own bed tonight. So I betray.
@@ -12,6 +13,7 @@ OWEN: Picture two cafés on one street, both selling coffee for three euros. One
 MAYA: And neither dares to be the first to put the price back up, because then you're standing there alone with the expensive coffee. People do cooperate, though. I don't betray my neighbours every morning.
 OWEN: And that's the strongest objection. You'll meet your neighbours again tomorrow, and if you let them down, nobody waters your plants in August. Real life is rarely one round between strangers, and repetition, reputation and talking can all rescue cooperation.
 MAYA: So the trap bites hardest when it's one round, with no names and no conversation.
+[part: The tragedy of the commons]
 [card: sys-commons]
 OWEN: Now a village with a shared pasture. Each family keeps all the milk from one more cow. The price is a little less grass, and the whole village shares that.
 MAYA: So I get more milk on my table, and I barely notice the missing grass. And all my neighbours are thinking the same.
@@ -30,6 +32,7 @@ OWEN: That's it. On your screen, give each family five cows and watch the grass 
 MAYA: This one sounds useful in an argument, because both sides can claim it.
 OWEN: It is. Someone who wants regulation can cite Hardin, and someone who wants local self-government can cite Ostrom. If you use it, give both halves, because a good opponent will supply the missing one.
 MAYA: Then I'll remember them as a pair.
+[part: Collective action]
 [card: poli-collective-action]
 OWEN: Forty flats, one broken front door. Somebody has to spend an evening writing to the landlord. Everyone wants that letter sent, and everyone hopes a neighbour will do it.
 MAYA: I have lived in that building. I get the new door whether I write the letter or watch television.
@@ -43,6 +46,7 @@ OWEN: In a vote, yes. Organising comes before the vote, and organising is the pa
 MAYA: So I would be paying ten euros to get back less than a cent. I'd stay at home too. What gets a big group moving, then? Unions exist. Charities exist.
 OWEN: Olson's own answer is a selective incentive, which is a benefit only members receive. Think of a discount that comes with your membership card. Social pressure helps, and so does leadership. And Ostrom's point from the pasture returns, because people who deal with each other repeatedly behave differently.
 MAYA: So free-riding is a hurdle, and groups do clear it when members get something for turning up, or when they know each other.
+[part: The security dilemma]
 [card: ir-security-dilemma]
 OWEN: Now two countries. State A fears an attack, so it builds more ships. It means them for defence. State B sees the ships and can't read A's mind.
 MAYA: So B builds ships too, just in case.
@@ -58,6 +62,7 @@ OWEN: Now test it. What would a hard-nosed opponent say?
 MAYA: That some countries really are planning an attack. If I call every build-up a misunderstanding, I'm handing the aggressor an excuse.
 OWEN: That's the best objection there is. The dilemma explains how fear alone can start a spiral. It can't tell you which build-up is fear and which is a plan.
 MAYA: So I need to look at the evidence each time. Can we try all of this on something from an ordinary week?
+[part: Closing example: the school run]
 [card: game-prisoners-dilemma]
 OWEN: The school run. It's an invented street, and you may recognise it. Twenty families, one school, ten minutes away on foot. Everyone would like a quiet road where children can walk.
 MAYA: And this morning the road is full of cars, so I drive my child, because that feels safer.

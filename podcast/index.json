@@ -459,6 +459,32 @@
      "card": "ir-security-dilemma",
      "at": 613.27
     }
+   ],
+   "parts": [
+    {
+     "i": 0,
+     "title": "The prisoner's dilemma",
+     "card": "game-prisoners-dilemma"
+    },
+    {
+     "i": 12,
+     "title": "The tragedy of the commons",
+     "card": "sys-commons"
+    },
+    {
+     "i": 28,
+     "title": "Collective action",
+     "card": "poli-collective-action"
+    },
+    {
+     "i": 40,
+     "title": "The security dilemma",
+     "card": "ir-security-dilemma"
+    },
+    {
+     "i": 54,
+     "title": "Closing example: the school run"
+    }
    ]
   },
   {
@@ -931,6 +957,32 @@
      "t": "This was Clue. See you in the next one.",
      "card": "bio-genetic-drift",
      "at": 564.36
+    }
+   ],
+   "parts": [
+    {
+     "i": 0,
+     "title": "Base rates",
+     "card": "math-base-rate"
+    },
+    {
+     "i": 16,
+     "title": "Bayes' rule",
+     "card": "prob-bayes"
+    },
+    {
+     "i": 32,
+     "title": "The law of large numbers",
+     "card": "stat-lln"
+    },
+    {
+     "i": 44,
+     "title": "Genetic drift",
+     "card": "bio-genetic-drift"
+    },
+    {
+     "i": 56,
+     "title": "Closing example: one office"
     }
    ]
   }

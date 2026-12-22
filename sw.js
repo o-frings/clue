@@ -9,8 +9,8 @@
  * new service worker; the new SW then re-fetches the shell with cache:"reload" and deletes the old
  * cache on activate, so the update lands on next open.
  */
-const CACHE = "clue-v151";
-const SHELL = ["./", "./index.html", "./app.css", "./app.js", "./figures.js", "./podcast.js", "./maps.json", "./podcast/index.json", "./manifest.webmanifest", "./icon-1024.png", "./knowledge.json", "./evidence.json", "./glossary.json"];
+const CACHE = "clue-v152";
+const SHELL = ["./", "./index.html", "./app.css", "./app.js", "./figures.js", "./podcast.js", "./maps.json", "./podcast/index.json", "./manifest.webmanifest", "./icon-square-1024.png", "./icon-square-512.png", "./knowledge.json", "./evidence.json", "./glossary.json"];
 // episodes the listener chose to keep offline (podcast.js writes them); survives version bumps
 const AUDIO = "clue-audio";
 // the big data files: serve cache-first (no per-load re-download); refreshed on each version bump
@@ -30,7 +30,7 @@ self.addEventListener("install", (e) => {
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== AUDIO).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith("clue-") && k !== CACHE && k !== AUDIO).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -104,7 +104,7 @@ self.addEventListener("push", (e) => {
   let d = { title: "Clue", body: "Cards are due for review." };
   try { if (e.data) d = Object.assign(d, e.data.json()); } catch (_) {}
   e.waitUntil(self.registration.showNotification(d.title, {
-    body: d.body, icon: "./icon-1024.png", badge: "./icon-1024.png",
+    body: d.body, icon: "./icon-square-512.png", badge: "./icon-square-512.png",
     tag: d.tag || "clue", data: { url: d.url || "./" }
   }));
 });
@@ -113,8 +113,9 @@ self.addEventListener("notificationclick", (e) => {
   const url = (e.notification.data && e.notification.data.url) || "./";
   e.waitUntil(
     clients.matchAll({ type: "window", includeUncontrolled: true }).then((cs) => {
-      for (const c of cs) { if ("focus" in c) return c.focus(); }
-      if (clients.openWindow) return clients.openWindow(url);
+      // Yalla lives on the same origin, so matchAll can return its window too: only focus a Clue one
+      for (const c of cs) { if (c.url.startsWith(self.registration.scope) && "focus" in c) return c.focus(); }
+      if (clients.openWindow) return clients.openWindow(new URL(url, self.registration.scope).href);
     })
   );
 });

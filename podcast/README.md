@@ -12,10 +12,11 @@ Two hosts explain a small group of cards that share one idea. Owen explains and 
 6. Every concept gets a clear everyday example, such as cafés, flats, a shared kitchen or a noisy restaurant. Give the situation first and the technical term after it. The example has to work the same way as the concept, part by part, and it is introduced as a comparison.
 7. End on one longer everyday story that contains every concept of the episode, step by step, and then shows the way out. Give it about a fifth of the episode. It replaces a recap.
 8. Written for the ear: no symbols, brackets, URLs or abbreviations that a voice would trip over. One turn per line, and no host speaks twice in a row.
-9. The episode ends with recall questions in the app. Listening alone never marks a card as learned.
+9. Split the episode into parts with `[part: Title]`, one per card plus the closing example, about two minutes each. Listeners can start or stop at any part, so each one opens on its own situation and explains its own terms. A look back at an earlier part gets a few words that make sense to someone who skipped it.
+10. The episode ends with recall questions in the app. Listening alone never marks a card as learned.
 
 ## Build
 
-`python build_episode.py ep01 --dry` checks a script. `--sample` renders up to `[sample ends]`. Leave both off for the full episode. Render a sample and get it approved before a full build or a voice change.
+`python build_episode.py ep01 --dry` checks a script. `--sample` renders up to `[sample ends]`. `--parts` updates the part list of a finished episode and leaves the audio alone. Leave both off for the full episode. Render a sample and get it approved before a full build or a voice change.
 
 The voices come from Microsoft's online service through edge-tts, an unofficial client. Check the terms before publishing audio made with it.

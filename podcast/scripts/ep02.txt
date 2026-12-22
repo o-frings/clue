@@ -1,4 +1,5 @@
 # Episode 02: Why Chance Fools Us
+[part: Base rates]
 [card: math-base-rate]
 OWEN: A letter arrives from the clinic. You took a routine test for a rare disease, the test is very accurate, and it came back positive. How worried should you be?
 MAYA: Very. If the test is that good, I've almost certainly got it.
@@ -16,6 +17,7 @@ OWEN: Don't ignore either. One in six is far higher than the one in a hundred yo
 MAYA: Do doctors get this right?
 OWEN: Often they don't. Kahneman and Tversky showed that even doctors fall for it. Gerd Gigerenzer found something that helps a lot, and we just used it. Count people. Ten out of sixty is easy to see, and percentages hide it.
 MAYA: On my screen each dot is one person. When I make the disease more common, the true letters take over.
+[part: Bayes' rule]
 [card: prob-bayes]
 OWEN: Now it's three in the morning, and something crashes in your kitchen.
 MAYA: I have a cat. I'm going back to sleep.
@@ -33,6 +35,7 @@ OWEN: Spam filters work like this, word by word. So does medical screening.
 MAYA: What would an opponent say?
 OWEN: They'd ask where your starting point came from. With a disease you can count cases. With a question like whether a new business will survive, two careful people can start in different places, see the same evidence, and still disagree.
 MAYA: So the rule tells me how to move, and I still have to defend where I began.
+[part: The law of large numbers]
 [card: stat-lln]
 OWEN: You're at a funfair, at the machine with the claw and the toy bear. You've lost nine times. There are two euros left in your hand.
 MAYA: One more go. It has to pay out soon. I'm due.
@@ -46,6 +49,7 @@ OWEN: Three reviews might be the owner's cousins. A place with nine hundred revi
 MAYA: On my screen I flip a hundred coins, and there are six or seven of the same in a row. It looks rigged.
 OWEN: That's what plain luck looks like, and most people don't expect it. One warning, though. All of this assumes that each go is separate and the chances stay the same. If the claw has been loosened to make you lose, nine losses are a clue about the machine.
 MAYA: And then the cat rule takes over. The evidence should move me, and I should walk away.
+[part: Genetic drift]
 [card: bio-genetic-drift]
 OWEN: A small village on an island. Twenty people, and two of them are called Marlow. One Marlow moves away, and the other has no children.
 MAYA: So the name disappears, and there was nothing wrong with it.
@@ -59,6 +63,7 @@ OWEN: Right. It may have helped its ancestors, or it may be a Marlow, only the l
 MAYA: With twenty, some lose the gene and in others everybody ends up with it. With twenty thousand, hardly anything moves.
 OWEN: And the objection to keep in mind is that telling drift from selection in a real animal is hard work. Luck explains a lot, and you still have to check whether it explains your case.
 MAYA: Give me one place where I'd meet all four in the same week.
+[part: Closing example: one office]
 [card: math-base-rate]
 OWEN: A small office, ten people. It's invented, and so is everyone in it. On Monday morning Sam's watch buzzes. Possible heart problem.
 MAYA: Sam goes white. Everybody gathers round the desk.
