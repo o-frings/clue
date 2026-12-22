@@ -13,7 +13,7 @@ const escRe = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const truncate = (s,n) => { s=String(s==null?'':s); return s.length>n ? s.slice(0,n-1).trimEnd()+'…' : s; };
 const DAY = 86400000;
 const clamp = (v,a,b)=> v<a?a:(v>b?b:v);
-const BUILD = "v152";   // bumped each deploy; shown in the error banner so we know the running build
+const BUILD = "v153";   // bumped each deploy; shown in the error banner so we know the running build
 // visible on-screen error reporter — surfaces a real, actionable error (auto-dismisses)
 let __errBanner=null, __errSeen=new Set(), __errT=null;
 function showError(msg){
@@ -412,8 +412,9 @@ const TAXONOMY = [
 const divisionById={}, disciplineById={}, _discDiv={};
 TAXONOMY.forEach(v=>{ divisionById[v.id]=v; (v.disciplines||[]).forEach(d=>{ disciplineById[d.id]=d; _discDiv[d.id]=v; }); });
 // one canonical colour per division — shared by the web graph AND the topic list so the app reads as one palette
-const DIVCOLORS={ formal:'#1c7ed6', natural:'#2f9e44', computing:'#7048e8', social:'#e8590c', humanities:'#e64980', applied:'#0ca678', fun:'#f59f00', _other:'#868e96' };
-function divColor(id){ return DIVCOLORS[id]||'#868e96'; }
+// one palette for the whole app: the accent's sunset run from amber to plum. Used on surfaces only (ring, discs, bars); text stays ink or grey
+const DIVCOLORS={ formal:'#f5a623', natural:'#f2841b', computing:'#e8551c', social:'#f02a5a', humanities:'#b8256f', applied:'#7b2d6e', fun:'#f7c26b', _other:'#8a8794' };
+function divColor(id){ return DIVCOLORS[id]||'#8a8794'; }
 function disciplineOf(fid){ for(const d of Object.values(disciplineById)){ if(d.fields.includes(fid)) return d; } return null; }
 function divisionOf(fid){ const d=disciplineOf(fid); return d?_discDiv[d.id]:null; }
 function groupOf(fid){ return divisionOf(fid); }            // back-compat alias → division
@@ -585,7 +586,7 @@ function buildDiscoverQueue(limit){
   // prerequisite-aware: only surface cards whose prereqs are already learned, so the
   // "builds on" chain unlocks in order. Foundational cards (no prereq) are always eligible.
   const cand = KN.cards.filter(c=> isNew(c.id) && prereqsMet(c));
-  cand.sort((a,b)=> candidateScore(b)-candidateScore(a));
+  const rk=learnRank(); cand.sort((a,b)=> rk.get(a.id)-rk.get(b.id));      // same order as the feed
   // specialise = stay blocked on the focus field; every other objective interleaves
   const ordered = settings.objective==="specialise" ? cand : interleaveByField(cand);
   return ordered.slice(0,limit).map(c=>c.id);
@@ -859,7 +860,7 @@ function fmtSource(s){
 function sourceLine(c){
   const srcs=cardSources(c).filter(s=> s.who||s.title);
   if(!srcs.length) return '';
-  return '<div class="ksource">'+ICON.source+'<span>'+srcs.map(fmtSource).join('<br>')+'</span></div>';
+  return '<details class="ksrc"><summary>'+ICON.source+(srcs.length===1?'Source':srcs.length+' sources')+'</summary><div class="ksource"><span>'+srcs.map(fmtSource).join('<br>')+'</span></div></details>';
 }
 function debateBox(c){ if(!c.deploy && !c.counter) return '';
   return '<div class="kdebate">'+
@@ -1144,12 +1145,12 @@ function drawViz(g, spec, st, readout){
   // ---- vectors: arrows from origin ----
   if(kind==='vectors'||kind==='vectoradd'||kind==='dotproduct'){
     const R=spec.range||5; const xr=[-R,R],yr=[-R,R]; const sc=vzScales(xr,yr); vzAxes(g,sc,xr,yr);
-    const colors=[accent,vzCss('--l2'),'#37b24d','#ae3ec9'];
+    const colors=[accent,vzCss('--l2'),vzCss('--second'),vzCss('--fourth')];
     if(kind==='vectors'){ (spec.vecs||[]).forEach((v,i)=>{ arrow(g,sc.sx(0),sc.sy(0),sc.sx(v[0]),sc.sy(v[1]),colors[i%colors.length],2.4); if(v[2])vzText(g,sc.sx(v[0])+4,sc.sy(v[1]),v[2],colors[i%colors.length],11);}); return; }
     if(kind==='vectoradd'){ const ax=st.ax==null?3:st.ax,ay=st.ay==null?1:st.ay,bx=st.bx==null?1:st.bx,by=st.by==null?2:st.by;
       arrow(g,sc.sx(0),sc.sy(0),sc.sx(ax),sc.sy(ay),accent,2.4); vzText(g,sc.sx(ax)+3,sc.sy(ay),'a',accent,11);
       arrow(g,sc.sx(ax),sc.sy(ay),sc.sx(ax+bx),sc.sy(ay+by),colors[1],2); vzText(g,sc.sx(ax+bx/2)+3,sc.sy(ay+by/2),'b',colors[1],10);
-      arrow(g,sc.sx(0),sc.sy(0),sc.sx(ax+bx),sc.sy(ay+by),'#37b24d',2.4); vzText(g,sc.sx(ax+bx)+3,sc.sy(ay+by),'a+b','#37b24d',11);
+      arrow(g,sc.sx(0),sc.sy(0),sc.sx(ax+bx),sc.sy(ay+by),vzCss('--second'),2.4); vzText(g,sc.sx(ax+bx)+3,sc.sy(ay+by),'a+b',vzCss('--second'),11);
       if(readout) readout.textContent='a+b = ('+fmtNum(ax+bx)+', '+fmtNum(ay+by)+')'; return; }
     if(kind==='dotproduct'){ const la=st.la==null?3:st.la, lb=st.lb==null?3:st.lb, th=(st.theta==null?45:st.theta)*Math.PI/180;
       const ax=la,ay=0,bx=lb*Math.cos(th),by=lb*Math.sin(th);
@@ -1173,7 +1174,7 @@ function drawViz(g, spec, st, readout){
     // transformed unit square (area = |det|)
     const sq=[[0,0],[1,0],[1,1],[0,1]].map(P=>T(P[0],P[1]));
     g.appendChild(svgEl('polygon',{points:sq.map(P=>sc.sx(P[0])+','+sc.sy(P[1])).join(' '),fill:accent,'fill-opacity':0.18,stroke:accent,'stroke-width':1.5}));
-    const e1=T(1,0),e2=T(0,1); arrow(g,sc.sx(0),sc.sy(0),sc.sx(e1[0]),sc.sy(e1[1]),accent,2.4); arrow(g,sc.sx(0),sc.sy(0),sc.sx(e2[0]),sc.sy(e2[1]),'#37b24d',2.4);
+    const e1=T(1,0),e2=T(0,1); arrow(g,sc.sx(0),sc.sy(0),sc.sx(e1[0]),sc.sy(e1[1]),accent,2.4); arrow(g,sc.sx(0),sc.sy(0),sc.sx(e2[0]),sc.sy(e2[1]),vzCss('--second'),2.4);
     if(readout) readout.textContent='det = ad − bc = '+fmtNum(a*d-b*c)+'   (area of the shaded square)';
     return;
   }
@@ -1216,7 +1217,7 @@ function drawViz(g, spec, st, readout){
     lines.forEach(L=>[xr[0],xr[1]].forEach(x=>{ const y=L[0]*x+L[1]; lo=Math.min(lo,y); hi=Math.max(hi,y); }));
     if(!isFinite(lo)){lo=-R;hi=R;} const pad=(hi-lo||1)*0.12; const yr=spec.yrange||[lo-pad,hi+pad];
     const sc=vzScales(xr,yr); vzAxes(g,sc,xr,yr);
-    const cols=[accent,'#37b24d','#1c7ed6'];
+    const cols=[accent,vzCss('--second'),vzCss('--third')];
     lines.forEach((L,i)=>g.appendChild(svgEl('line',{x1:sc.sx(xr[0]),y1:sc.sy(L[0]*xr[0]+L[1]),x2:sc.sx(xr[1]),y2:sc.sy(L[0]*xr[1]+L[1]),stroke:cols[i%cols.length],'stroke-width':2.2})));
     if(lines.length>=2){ const[m1,b1]=lines[0],[m2,b2]=lines[1]; if(Math.abs(m1-m2)>1e-9){ const ix=(b2-b1)/(m1-m2), iy=m1*ix+b1;
       g.appendChild(svgEl('circle',{cx:sc.sx(ix),cy:sc.sy(iy),r:4.5,fill:ink}));
@@ -1230,7 +1231,7 @@ function drawViz(g, spec, st, readout){
     curves.forEach(cv=>{ const fn=VIZ_FN[cv.fn||'line']; for(let i=0;i<=60;i++){ const y=fn(xr[0]+(xr[1]-xr[0])*i/60,cv.params||{}); if(isFinite(y)){lo=Math.min(lo,y);hi=Math.max(hi,y);} } });
     if(!isFinite(lo)){lo=-1;hi=1;} const pad=(hi-lo||1)*0.12; const yr=spec.yrange||[lo<0?lo-pad:0, hi+pad];
     const sc=vzScales(xr,yr); vzAxes(g,sc,xr,yr);
-    const cols=[accent,'#1c7ed6','#37b24d','#ae3ec9'];
+    const cols=[accent,vzCss('--third'),vzCss('--second'),vzCss('--fourth')];
     curves.forEach((cv,i)=> g.appendChild(svgEl('path',{d:vzPath(sc,VIZ_FN[cv.fn||'line'],cv.params||{},xr),fill:'none',stroke:cols[i%cols.length],'stroke-width':2.4,'stroke-linejoin':'round'})));
     curves.forEach((cv,i)=>{ if(!cv.label) return; const ly=sc.box.y0+11+i*14, lx=sc.box.x0+8;
       g.appendChild(svgEl('line',{x1:lx,y1:ly,x2:lx+14,y2:ly,stroke:cols[i%cols.length],'stroke-width':3,'stroke-linecap':'round'}));
@@ -1557,45 +1558,66 @@ function cardHeft(c){
   if(c.field==='fun') h*=0.25;
   return clamp(h,0,1);
 }
-function feedCandidates(){
-  let list;
-  if(feedFilter==="__saved"){ const s=new Set(settings.saved||[]); list=KN.cards.filter(c=>s.has(c.id)); }
-  else { list=KN.cards.filter(inFeedFilter); }
-  if(feedStatus==="learned") list=list.filter(c=>isLearned(c.id));
-  else if(feedStatus==="unlearned") list=list.filter(c=>!isLearned(c.id));
-  if(list.length<3) return list;
-  // within-bucket order: unseen first, focus fields a little earlier, then a stable daily shuffle
-  const focus=new Set(settings.focus||[]);
-  const skey=c=> (isNew(c.id)?0:1000) + (focus.has(c.field)?-60:0) + (hashStr(c.id+todayStr())%40);
-  const sortInterleave=arr=> interleaveByField(arr.sort((a,b)=>skey(a)-skey(b)));
-  // split into light hits vs heavier payoffs
-  const light=[], heavy=[];
-  list.forEach(c=> (cardHeft(c) < 0.42 ? light : heavy).push(c));
-  const L=sortInterleave(light), H=sortInterleave(heavy);
-  // slot-machine weave: mostly light, a heavier payoff dropped in every 2–4 cards (variable ratio)
-  let out=[]; let li=0, hi=0, sinceHeavy=0;
-  while(li<L.length || hi<H.length){
-    const gap = 2 + (hashStr('g'+out.length+todayStr())%3);   // 2..4 light between payoffs
-    if(hi<H.length && (sinceHeavy>=gap || li>=L.length)){ out.push(H[hi++]); sinceHeavy=0; }
-    else if(li<L.length){ out.push(L[li++]); sinceHeavy++; }
-    else if(hi<H.length){ out.push(H[hi++]); sinceHeavy=0; }
+// ---- the order cards come in: short threads of one field, where every card follows the ones it builds on ----
+let _paths={}, _rank=null;
+// one field as a path: foundations first, then whichever unlocked card continues the one just placed
+function pathOrder(fid){
+  if(_paths[fid]) return _paths[fid];
+  const left=KN.cards.filter(c=>c.field===fid), ids=new Set(left.map(c=>c.id)), out=[], placed=new Set(); let last=null;
+  const open=c=>(c.prereq||[]).every(p=>!ids.has(p)||placed.has(p));
+  const kids={}, up=(c,seen)=>(c.prereq||[]).forEach(p=>{ if(ids.has(p)&&!seen.has(p)){ seen.add(p); kids[p]=(kids[p]||0)+1; up(byId[p],seen); } });   // how many cards rest on each one
+  left.forEach(c=>up(c,new Set())); left.sort((a,b)=>(a.level||1)-(b.level||1)||(kids[b.id]||0)-(kids[a.id]||0));
+  while(left.length){
+    const can=left.filter(open), low=Math.min(...can.map(c=>c.level||1));
+    const next=can.find(c=>last&&(c.prereq||[]).includes(last)&&(c.level||1)<=low+1) || can.find(c=>(c.level||1)===low);
+    out.push(next); placed.add(next.id); last=next.id; left.splice(left.indexOf(next),1);
   }
-  // open on a grabby light hit — prefer an unseen fun fact for the hook
-  let op=out.findIndex(c=> c.field==='fun' && isNew(c.id));
-  if(op<0) op=out.findIndex(c=> cardHeft(c)<0.3);
-  if(op>0){ const [hook]=out.splice(op,1); out.unshift(hook); }
-  // locked (not-yet-unlocked) cards stay visible but sink below what you can learn now
-  const lk=c=> isNew(c.id) && !prereqsMet(c);
-  out = out.filter(c=>!lk(c)).concat(out.filter(lk));
+  return _paths[fid]=out;
+}
+// Fields you have begun come first, then your focus fields, then new ones, which rotate daily. Neighbouring threads come from different areas.
+function fieldQueue(list){
+  const focus=new Set(settings.focus||[]), have=new Set(list.map(c=>c.field));
+  const w=f=>{ const d=learnedInField(f); return (d?0:200)+(focus.has(f)?-100:0)+(f==='fun'?90:0)+hashStr(f+todayStr())%100; };
+  const left=[...have].sort((a,b)=>w(a)-w(b)), out=[]; let prev=null;
+  while(left.length){ let i=left.findIndex(f=>{ const v=divisionOf(f); return !v||v.id!==prev; }); if(i<0) i=0; const f=left.splice(i,1)[0], v=divisionOf(f); prev=v?v.id:null; out.push(f); }
   return out;
 }
+function buildThreads(list, open){          // open browsing pulls a missing foundation in from another field; a filtered view stays inside its filter
+  const want=new Set(list.filter(c=>!isLearned(c.id)).map(c=>c.id)), seen=new Set(), threads=[];
+  const taxo=[]; if(!open) TAXONOMY.forEach(v=>v.disciplines.forEach(d=>taxo.push(...d.fields)));
+  const fields=open?fieldQueue(list):[...new Set(list.map(c=>c.field))].sort((a,b)=>taxo.indexOf(a)-taxo.indexOf(b));
+  const rest={}; fields.forEach(f=>rest[f]=pathOrder(f).filter(c=>want.has(c.id)));
+  const need=(c,acc)=>{ if(seen.has(c.id)||acc.includes(c)) return acc; (c.prereq||[]).forEach(p=>{ const x=byId[p]; if(x&&!isLearned(p)&&(open||want.has(p))) need(x,acc); }); acc.push(c); return acc; };
+  let force=false, turn={};
+  while(fields.some(f=>rest[f].length)){
+    let any=false;
+    fields.forEach(f=>{ const cards=[], max=open?3:1e4;
+      for(let i=0;i<rest[f].length&&cards.length<max;){ const c=rest[f][i]; if(seen.has(c.id)){ rest[f].splice(i,1); continue; }
+        const n=need(c,[]); if(open&&n.length>3&&!force){ i++; continue; }      // a card with a long run-up waits until its foundations have had their own threads
+        n.forEach(x=>{ seen.add(x.id); cards.push(x); }); rest[f].splice(i,1); if(force) break; }
+      if(cards.length){ any=true; const d=learnedInField(f); threads.push({ f, sub:turn[f]?'Next':d?d+' of '+(byField[f]||[]).length+' learned':'Start here', cards }); turn[f]=1; } });
+    force=!any;
+  }
+  return threads;
+}
+function learnRank(){ const k=learnedIds().length+todayStr()+(settings.focus||[]).join(); if(!_rank||_rank.k!==k){ const m=new Map(); buildThreads(KN.cards,true).forEach(t=>t.cards.forEach(c=>m.set(c.id,m.size))); _rank={k,m}; } return _rank.m; }
+function feedThreads(){
+  let list;
+  if(feedFilter==="__saved"){ const s=new Set(settings.saved||[]); list=KN.cards.filter(c=>s.has(c.id)); }
+  else list=KN.cards.filter(inFeedFilter);
+  const known=list.filter(c=>isLearned(c.id)), t=feedStatus==="learned"?[]:buildThreads(list, feedFilter==="all");
+  if(feedStatus!=="unlearned"&&known.length) t.push({ f:null, sub:'', cards:[...new Set(known.map(c=>c.field))].flatMap(f=>pathOrder(f).filter(c=>known.includes(c))) });
+  return t;
+}
 function renderFeed(){
-  $("feedSub").textContent = greeting()+". What do you want to understand today?";
+  $("feedSub").textContent = greeting();
   feedShown=FEED_PAGE;
   renderFeedFilter(); renderFeedStatus(); renderFeedList();
 }
 function renderPodHome(){ if(typeof POD!=='undefined') safe(POD.renderHome,'podcast'); }
+let feedSegOpen=false;
 function renderFeedStatus(){
+  const on=feedSegOpen||feedStatus!=="all"; $("feedStatus").hidden=!on; $("feedFilterBtn").setAttribute("aria-expanded",on);
   document.querySelectorAll("#feedStatus .s").forEach(s=>{
     s.classList.toggle("active", s.dataset.s===feedStatus);
     s.onclick=()=>{ feedStatus=s.dataset.s; feedShown=FEED_PAGE; renderFeedStatus(); renderFeedList(); };
@@ -1632,23 +1654,16 @@ function renderFeedFilter(){
   $("feedFilter").innerHTML=chips.map(f=>'<button class="chip'+(feedFilter===f.id?' on':'')+(f.cls?' '+f.cls:'')+'" data-f="'+f.id+'">'+(f.icon?esc(f.icon)+' ':'')+esc(f.label)+'</button>').join('');
   document.querySelectorAll("#feedFilter .chip").forEach(ch=> ch.onclick=()=>{ feedFilter=ch.dataset.f; feedShown=FEED_PAGE; renderFeedFilter(); renderFeedList(); });
 }
-function feedCardHtml(c, featured){
-  const fl=fieldById[c.field]||{}, col=fl.color||'#888';
-  const depthN=layersOf(c).length, st=cardState(c.id);
-  const saved=(settings.saved||[]).includes(c.id);
-  const isTheory = c.depth==='concept'||c.depth==='book';
-  const locks = isNew(c.id) ? lockedBy(c) : [];
-  return '<button class="fcard'+(featured?' feat':'')+(locks.length?' islocked':'')+'" data-id="'+c.id+'" style="--fc:'+col+';">'+
-    '<div class="fctop"><span class="fcfield">'+(fl.icon?esc(fl.icon)+' ':'')+esc(fl.label||'')+'</span>'+
-      (isTheory?'<span class="fctag">theory</span>':'')+
-      (saved?'<span class="fcsaved">🔖</span>':'')+'</div>'+
-    (c.kind==='date'?'<div class="fcdate">📅 '+esc(cardDate(c))+'</div>':'')+
-    '<div class="fctitle">'+esc(c.title)+'</div>'+
-    '<div class="fchook">'+esc(teaser(c))+'</div>'+
-    (locks.length?('<div class="fclock">'+ICON.lock+'Not yet unlocked · builds on '+esc(locks.map(p=>p.title).join(', '))+'</div>'):'')+
-    '<div class="fcfoot"><span class="fcdepth">▽ '+depthN+' level'+(depthN===1?'':'s')+(window.figBadge&&figBadge(c)?'<span class="fcfig">'+figBadge(c)+'</span>':'')+'</span>'+
-      '<span class="fcstate '+st.cls+'">'+st.txt+'</span></div>'+
-    '</button>';
+// a card in a thread says only what the thread heading doesn't: its title, one line, and a state worth knowing
+function feedCardHtml(c, featured, t, prev){
+  const fl=fieldById[c.field]||{}, saved=(settings.saved||[]).includes(c.id), fig=window.figBadge&&figBadge(c);
+  const on=isNew(c.id)?lockedBy(c).filter(p=>!prev||p.id!==prev.id):[], first=!t||t.cards[0]===c, end=!t||t.cards[t.cards.length-1]===c;
+  const foot=(isDue(c.id)?'<span class="fcstate due">Due</span>':'')+(fig?'<span class="fcfig">'+fig+'</span>':'')+(saved?'<span class="fcfig">Saved</span>':'');
+  return '<button class="fcard'+(featured?' feat':'')+(first?' tf':'')+(end?' tl':'')+'" data-id="'+c.id+'">'+
+    (!t||t.f!==c.field?'<span class="fcfield">'+(fl.icon?esc(fl.icon)+' ':'')+esc(fl.label||'')+'</span>':'')+
+    (c.kind==='date'?'<div class="fcdate">'+esc(cardDate(c))+'</div>':'')+
+    '<div class="fctitle">'+esc(c.title)+'</div><div class="fchook">'+esc(teaser(c))+'</div>'+
+    (on.length?'<div class="fclock">Builds on '+esc(on.map(p=>p.title).join(' and '))+'</div>':'')+(foot?'<div class="fcfoot">'+foot+'</div>':'')+'</button>';
 }
 // pick a multiple-choice quiz for a card (feed quizzes are tap-only — no keyboard in a scroll feed)
 function feedMcQuiz(c){
@@ -1663,27 +1678,15 @@ function feedQuizPool(){
 // the feed = cards with retrieval quizzes woven in (every 4–7 cards), drawn from what you've learned.
 // returns {items:[{type:'card'|'quiz', c, qz?}], order:[cardId]} — order excludes quizzes (Reader queue)
 function buildFeedItems(){
-  const cards=feedCandidates();
-  const order=cards.map(c=>c.id);
-  // quizzes only in open browsing (not the "unlearned" or "Saved" lists), and only if there's a pool
-  if(feedStatus==="unlearned" || feedFilter==="__saved"){ return { items:cards.map(c=>({type:'card',c})), order }; }
-  const pool=feedQuizPool();
-  if(!pool.length){ return { items:cards.map(c=>({type:'card',c})), order }; }
-  const items=cards.map(c=>({type:'card',c}));
-  const out=[]; let pi=0, sinceQ=0, used=0, cap=pool.length*2;
-  for(let i=0;i<items.length;i++){
-    out.push(items[i]); sinceQ++;
-    const gap = 4 + (hashStr('fqgap'+i+todayStr())%4);                 // 4..7 cards between quizzes
-    if(i>=2 && sinceQ>=gap && used<cap){
-      let qc=null;
-      for(let t=0;t<pool.length;t++){ const cand=pool[(pi++)%pool.length];
-        const near=out.slice(-3).concat(items.slice(i+1,i+3)).some(x=>x.type==='card'&&x.c.id===cand.id);  // not next to its own card
-        if(!near){ qc=cand; break; } }
-      if(qc){ out.push({type:'quiz', c:qc, qz:feedMcQuiz(qc)}); sinceQ=0; used++; }
-    }
-  }
+  const threads=feedThreads(), order=threads.flatMap(t=>t.cards.map(c=>c.id)), out=[];
+  // a recall question sits between two threads, never inside one; only in open browsing
+  const pool=(feedStatus==="unlearned"||feedFilter==="__saved")?[]:feedQuizPool(); let pi=0;
+  threads.forEach((t,ti)=>{
+    if(ti&&ti%2===0&&t.f&&pi<pool.length){ const c=pool[pi++]; out.push({type:'quiz', c, qz:feedMcQuiz(c)}); }
+    out.push({type:'head', t}); t.cards.forEach((c,i)=>out.push({type:'card', c, t, prev:t.cards[i-1]})); });
   return { items:out, order };
 }
+function feedHeadHtml(t){ const f=fieldById[t.f]; return '<div class="fthead"><b>'+(f?esc(f.icon||'')+' '+esc(f.label):'Already learned')+'</b><span>'+esc(t.sub)+'</span></div>'; }
 // a feed quiz blends in: field tag + question + tappable options, no loud "QUIZ" banner
 function feedQuizHtml(c, qz){
   const fl=fieldById[c.field]||{}, col=fl.color||'#888';
@@ -1707,8 +1710,8 @@ function renderFeedList(){
       (hasLocked?'Learn the foundations first — these cards unlock as you go.':'Nothing here yet.')+'</p></div>'; return; }
   const n=Math.min(feedShown, items.length);
   let html=''; for(let i=0;i<n;i++){ const it=items[i];
-    html += it.type==='quiz' ? feedQuizHtml(it.c, it.qz) : feedCardHtml(it.c, i===0 && feedFilter==='all'); }
-  if(n<items.length) html+='<button class="btn plain wide sm" id="feedMore" style="margin-top:10px;">Show more · '+(items.length-n)+' left</button>';
+    html += it.type==='quiz' ? feedQuizHtml(it.c, it.qz) : it.type==='head' ? feedHeadHtml(it.t) : feedCardHtml(it.c, i===1 && feedFilter==='all', it.t, it.prev); }
+  if(n<items.length) html+='<button class="btn plain wide sm" id="feedMore" style="margin-top:10px;">Show more</button>';
   $("feedList").innerHTML=html;
   document.querySelectorAll("#feedList .fcard").forEach(el=> el.onclick=()=>{ feedReaderList=feedOrder.slice(); openReader(el.dataset.id); });
   document.querySelectorAll("#feedList .fqitem").forEach(el=> wireFeedQuiz(el));
@@ -1792,7 +1795,7 @@ function initReaderSwipe(){
 
 function renderReader(){
   const c=byId[rdId]; if(!c) return;
-  const fl=fieldById[c.field]||{}, col=fl.color||'#888';
+  const fl=fieldById[c.field]||{}, col='var(--accent)';
   const layers=layersOf(c), L=layers.length;
   const hasUC=!!(c.deploy||c.counter);
   // peel order: content layers → (its own step) "Use it / contest it" → wrap-up (source, related, quiz, actions)
@@ -1904,12 +1907,11 @@ function renderDebate(){
 }
 
 function renderMotionList(){
-  $("dbTitle").textContent="Debate"; $("dbSub").textContent="Pick a motion — spar a sceptic or build your case.";
+  $("dbTitle").textContent="Debate"; $("dbSub").textContent="Pick a motion";
   $("dbBack").style.cursor="default";
-  $("dbBody").innerHTML='<div class="ed-label">Motions</div>'+ KN.motions.map(m=>
+  $("dbBody").innerHTML=KN.motions.map(m=>
     '<div class="motionpick" data-m="'+m.id+'"><span class="mpt">'+esc(m.text)+'</span>'+
-    (m.spar?'<span class="mpspar">⚔️ Spar</span>':'')+'<span class="mpchev">›</span></div>').join('')
-    + '<div class="foot">Spar to train the moves; build a case to marshal the facts. Learn cards in the relevant fields to unlock stronger, sourced points.</div>';
+    '<span class="mpchev">›</span></div>').join('');
   document.querySelectorAll("#dbBody .motionpick").forEach(el=> el.onclick=()=>pickMotion(el.dataset.m));
 }
 
@@ -2219,7 +2221,7 @@ function degRowHtml(r){
   return '<div class="degrow" data-f="'+r.f.id+'" style="--fc:'+col+'">'+
     '<span class="degic">'+esc(r.f.icon||'')+'</span>'+
     '<span class="degmain"><span class="degtop"><span class="deglab">'+esc(r.f.label)+(r.complete?' <span class="degstar" title="field complete">★</span>':'')+'</span>'+badge+'</span>'+
-      '<span class="degpips">'+pips+'</span>'+exam+'</span>'+
+      exam+'</span>'+
     '<span class="degnum">'+r.done+'/'+r.total+'</span></div>';
 }
 // per-field degrees, nested division → discipline → field; rows keep .degrow/.degexam so renderMe wiring still binds.
@@ -2242,9 +2244,8 @@ function degreeListHtml(){
     });
     if(!inner) return '';
     any=true;
-    return '<div class="degroup"><div class="degroup-hd"><span class="dgh-ic">'+esc(v.icon||'')+'</span>'+
-      '<span class="dgh-lab">'+esc(v.label)+'</span><span class="dgh-num">'+done+'/'+total+'</span></div>'+
-      inner+'</div>';
+    return '<details class="degroup" style="--fc:'+divColor(v.id)+'"><summary><span class="degic">'+esc(v.icon||'')+'</span><span class="dgh-main"><span class="dgh-lab">'+esc(v.label)+'</span>'+
+      '<span class="dgh-bar"><i style="width:'+(done?Math.max(3,done/total*100):0).toFixed(1)+'%"></i></span></span><span class="dgh-num">'+done+' of '+total+'</span></summary>'+inner+'</details>';
   }).join('');
   return any? '<div class="deglist">'+html+'</div>' : '<div class="fbempty">Learn cards to start earning degrees.</div>';
 }
@@ -2469,12 +2470,10 @@ function chordHit(cv, ev){ if(!_chordModel||!_chordGeom) return null;
 function chordHeroHtml(){
   const total=learnedIds().length;
   if(!total) return '<div class="chordhero"><div class="chordhero-empty">Learn your first cards and your web starts here — each field grows outward, band by band, and links form as you connect ideas across subjects.</div></div>';
-  const conns=Object.keys(crossFieldEdges()).length, fldN=new Set(learnedIds().map(id=>byId[id]&&byId[id].field)).size;
   return '<div class="chordhero"><canvas id="chordCanvas"></canvas>'+
-    '<div class="chordhud"><div class="ch-n" id="chordCount">'+total+'</div><div class="ch-k">ideas learned</div>'+
-      '<div class="ch-sub">'+conns+' connection'+(conns===1?'':'s')+' · '+fldN+' field'+(fldN===1?'':'s')+'</div></div>'+
+    '<div class="chordhud"><div class="ch-n" id="chordCount">'+total+'</div><div class="ch-k">ideas learned</div></div>'+
     '<button class="ch-replay" id="chordReplay" aria-label="Replay growth"><svg width="11" height="12" viewBox="0 0 12 13" aria-hidden="true"><path d="M1 1 L11 6.5 L1 12 Z" fill="currentColor"/></svg>Replay</button>'+
-    '<div class="ch-cue">tap a field</div>'+
+    '<div class="ch-cue"></div>'+
     '<div class="ch-legend" id="chordLegend"></div></div>';
 }
 function neighborsOf(id){ const c=byId[id]; if(!c) return []; return [...(c.prereq||[]),...(c.xref||[])].filter(n=>byId[n]&&n!==id); }
@@ -2566,7 +2565,7 @@ function webFrontier(){
   if(learned.size) f=KN.cards.filter(c=> isNew(c.id) && prereqsMet(c) && neighborsOf(c.id).some(n=>learned.has(n)));
   else f=KN.cards.filter(c=> !(c.prereq||[]).length);
   if(!f.length) f=KN.cards.filter(c=> isNew(c.id) && prereqsMet(c));   // fallback: any unlocked new card
-  return f.sort((a,b)=>candidateScore(b)-candidateScore(a));
+  const rk=learnRank(), at=c=>rk.has(c.id)?rk.get(c.id):1e6; return f.sort((a,b)=>at(a)-at(b));
 }
 function fieldChipsHtml(fid){
   const cards=(byField[fid]||[]).slice().sort((a,b)=>(a.level||1)-(b.level||1) || (a.title||'').localeCompare(b.title||''));
@@ -2621,21 +2620,19 @@ function topicsHtml(){
 }
 function webHtml(){
   const learned=learnedIds().length;
-  const fr=webFrontier(), frTop=fr.slice(0,8), due=dueCards().length;
+  const fr=webFrontier(), frTop=fr.filter((c,i)=>fr.findIndex(x=>x.field===c.field)===i).slice(0,4), due=dueCards().length;
   const frHtml = frTop.length
-    ? '<div class="frontier">'+frTop.map(c=>{ const fl=fieldById[c.field]||{}, bo=builtOnLearned(c);
-        const sub = bo? ('builds on <b>'+esc(bo.title)+'</b> ✓') : (learned? 'a fresh thread' : 'a good place to begin');
+    ? '<div class="frontier">'+frTop.map(c=>{ const fl=fieldById[c.field]||{};
         return '<button class="fcx" data-id="'+c.id+'" style="--fc:'+(fl.color||'#888')+'">'+
           '<span class="fcx-field">'+esc(fl.icon||'')+' '+esc(fl.label||c.field)+'</span>'+
-          '<span class="fcx-title">'+esc(c.title)+'</span>'+
-          '<span class="fcx-builds">'+sub+'</span></button>'; }).join('')+'</div>'
+          '<span class="fcx-title">'+esc(c.title)+'</span></button>'; }).join('')+'</div>'
     : '<div class="webempty">You’ve pulled every unlocked thread for now — review what you know, or open the feed to roam.</div>';
   return '<div class="webpage">'+
     '<div class="websearch"><input id="webSearch" type="search" inputmode="search" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="Search '+KN.cards.length+' cards…"></div>'+
     '<div id="webResults" class="webresults" hidden></div>'+
     '<div id="webMain">'+
       chordHeroHtml()+
-      '<div class="webhd">Pull a thread'+(frTop.length?' <span class="webcount">· '+fr.length+' ready</span>':'')+'</div>'+frHtml+
+      '<div class="webhd">Learn next</div>'+frHtml+
       (due?'<button class="webdue" id="webReview">↻ Review '+due+' due card'+(due===1?'':'s')+'</button>':'')+
       '<div class="webhd webhd2">Your topics</div><div class="topics">'+topicsHtml()+'</div>'+
     '</div></div>';
@@ -2643,7 +2640,7 @@ function webHtml(){
 function renderWeb(){
   $("lnTitle").textContent="Web";
   const learned=learnedIds().length;
-  const sub=$("lnSub"); if(sub) sub.textContent = learned? (learned+' learned · '+webFrontier().length+' threads ready') : 'Pull your first thread to grow your web';
+  const sub=$("lnSub"); if(sub) sub.textContent = learned? '' : 'Learn your first card to start your web';
   $("lnSessBar").style.display="none"; $("lnPhase").style.display="none";
   const restart=$("lnRestart"); if(restart) restart.style.display="none";
   if(!KN.cards.length){ $("lnStage").innerHTML='<div class="emptystate"><div class="ei">🕸️</div><p>The library didn’t load.</p></div>'; return; }
@@ -2687,7 +2684,7 @@ function renderWeb(){
     cvCh.onclick=(ev)=>{ const h=chordHit(cvCh,ev); if(!h) return;
       _chordFocus = h.clear ? null : (_chordFocus===h.field ? null : h.field); drawChord();
       const cue=cvCh.parentElement && cvCh.parentElement.querySelector('.ch-cue');
-      if(cue){ const fo=_chordFocus && _chordModel && _chordModel.fields.filter(f=>f.id===_chordFocus)[0]; cue.textContent = fo? fo.label : 'tap a field'; } };
+      if(cue){ const fo=_chordFocus && _chordModel && _chordModel.fields.filter(f=>f.id===_chordFocus)[0]; cue.textContent = fo? fo.label : ''; } };
     const rep=$("chordReplay"); if(rep) rep.onclick=()=> chordPlay();
     if(!_chordResizeWired){ _chordResizeWired=true; window.addEventListener('resize', ()=>{ if($("chordCanvas")) drawChord(); }); }
   }
@@ -2697,7 +2694,7 @@ function renderWeb(){
 function applyTheme(){ const m=settings.theme||'auto';
   const dark = m==='dark' || (m!=='light' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.classList.toggle('dark',dark);
-  document.documentElement.style.background = dark?'#000':'#f2f2f7';
+  document.documentElement.style.background = dark?'#121214':'#f2f2f7';
   document.querySelectorAll("#themeSeg .s").forEach(s=> s.classList.toggle("active", s.dataset.theme===m));
 }
 
@@ -2781,6 +2778,7 @@ function showTab(name){
 function wireNav(){
   document.querySelectorAll(".tabitem").forEach(t=> t.onclick=()=> showTab(t.dataset.tab));
   $("openLibrary").onclick=openLibrary;
+  $("feedFilterBtn").onclick=()=>{ if(feedSegOpen||feedStatus!=="all"){ feedSegOpen=false; if(feedStatus!=="all"){ feedStatus="all"; feedShown=FEED_PAGE; renderFeedList(); } } else feedSegOpen=true; renderFeedStatus(); };
   $("libClose").onclick=()=>closeSheet("Library"); $("scrimLibrary").onclick=()=>closeSheet("Library");
   const rw=document.querySelector("#pageMe .radarwrap"); if(rw){ rw.style.cursor="pointer"; rw.onclick=openFields; }
   $("fieldsClose").onclick=()=>closeSheet("Fields"); $("scrimFields").onclick=()=>closeSheet("Fields");

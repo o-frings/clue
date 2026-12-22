@@ -10,7 +10,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2f7">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121214">
 <link rel="apple-touch-icon" href="icon-square-1024.png">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <script>
@@ -19,7 +19,7 @@
   var dark = m==='dark' || (m!=='light' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
   var de=document.documentElement;
   if(dark) de.classList.add('dark');
-  de.style.background = dark ? '#000000' : '#f2f2f7';
+  de.style.background = dark ? '#121214' : '#f2f2f7';
 }catch(e){}})();
 (function(){try{
   // native-app feel: block pinch-zoom even in Safari
@@ -56,6 +56,7 @@
 <div class="page active" id="pageFeed" data-tab="feed">
   <div class="largeTitle"><div class="ltmain">
     <span class="titleBtn" style="cursor:default;"><span id="feedTitle">Explore</span></span>
+    <button class="iconbtn" id="feedFilterBtn" aria-label="Filter by learned" aria-controls="feedStatus" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M7 12h10M10 17h4"/></svg></button>
     <button class="iconbtn" id="openLibrary" aria-label="Search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
     </button>
@@ -65,7 +66,7 @@
   <div class="chips" id="feedFilter"></div>
 
   <!-- learned / unlearned status filter -->
-  <div class="seg compact" id="feedStatus">
+  <div class="seg compact" id="feedStatus" hidden>
     <div class="s active" data-s="all">All</div>
     <div class="s" data-s="unlearned">To learn</div>
     <div class="s" data-s="learned">Learned</div>

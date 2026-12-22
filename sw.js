@@ -9,7 +9,7 @@
  * new service worker; the new SW then re-fetches the shell with cache:"reload" and deletes the old
  * cache on activate, so the update lands on next open.
  */
-const CACHE = "clue-v152";
+const CACHE = "clue-v153";
 const SHELL = ["./", "./index.html", "./app.css", "./app.js", "./figures.js", "./podcast.js", "./maps.json", "./podcast/index.json", "./manifest.webmanifest", "./icon-square-1024.png", "./icon-square-512.png", "./knowledge.json", "./evidence.json", "./glossary.json"];
 // episodes the listener chose to keep offline (podcast.js writes them); survives version bumps
 const AUDIO = "clue-audio";

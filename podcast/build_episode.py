@@ -3,7 +3,7 @@
 Usage: python build_episode.py ep01 [--sample] [--dry] [--parts]     (needs: pip install edge-tts)
 Adapted from the thesis-defence podcast builder. scripts/epNN.txt has "# Episode NN: Title" on line 1, then one "SPEAKER: text" turn per line.
 "[card: id]" switches the card on screen from the next turn on, and "[sample ends]" marks where --sample stops. Rules for writers are in README.md.
-"[part: Title]" starts a new part, which the player lists and can stop after. --parts updates only the part list of a finished episode; the audio stays as it is.
+"[part: Title]" starts a new part, which the player lists and can stop after. "[try: id]" gives that part an exercise from exercises.json. --parts updates only the part list and exercises of a finished episode; the audio stays as it is.
 Writes audio/epNN.mp3 (or epNN-sample.mp3) and updates index.json. --dry checks the script and calls no voice service.
 Voices are Microsoft's online neural voices through edge-tts, so the script text is sent to Microsoft.
 """
@@ -17,6 +17,7 @@ BANNED = re.compile(r"%|\bet al\b|\(|—|–|rather than|, not |\b(crucial|pivot
 def parse(path, voices, cards, sample):
     lines = path.read_text(encoding="utf-8").splitlines()
     title = re.sub(r"^#\s*Episode \d+:\s*", "", lines[0]).strip()
+    tries = json.loads((HERE / "exercises.json").read_text(encoding="utf-8"))
     turns, card, prev, errs, parts = [], None, None, [], []
     for i, ln in enumerate(lines[1:], 2):
         if not ln.strip():
@@ -26,7 +27,13 @@ def parse(path, voices, cards, sample):
                 break
             continue
         if m := re.fullmatch(r"\[part: (.+)\]", ln.strip()):
-            parts.append({"i": len(turns), "title": m[1]})
+            parts.append({"i": len(turns), "title": m[1]}); prev = None      # a new part may open with the voice that closed the last one
+            continue
+        if m := re.fullmatch(r"\[try: ([\w-]+)\]", ln.strip()):
+            if m[1] in tries and parts:
+                parts[-1]["try"] = tries[m[1]]
+            else:
+                errs.append(f"line {i}: no exercise {m[1]} in exercises.json, or no part before it")
             continue
         if m := re.fullmatch(r"\[card: ([\w-]+)\]", ln.strip()):
             card = m[1]

@@ -6817,6 +6817,9 @@
           ],
           "answer": 0
         }
+      ],
+      "prereq": [
+        "hist-thirty-years-war"
       ]
     },
     {
@@ -9459,7 +9462,10 @@
           "caption": "A toy example: success is worth €1,000, split equally between everyone in the group. A perk only for members can make joining worthwhile again."
         }
       ],
-      "example": "Eight flatmates would all love a clean kitchen, but each one thinks somebody else will do it, so it stays filthy. Meanwhile the one who runs a cake business from it has a lot to gain, so she turns up to every house meeting and gets the shelf space she wants."
+      "example": "Eight flatmates would all love a clean kitchen, but each one thinks somebody else will do it, so it stays filthy. Meanwhile the one who runs a cake business from it has a lot to gain, so she turns up to every house meeting and gets the shelf space she wants.",
+      "prereq": [
+        "game-prisoners-dilemma"
+      ]
     },
     {
       "id": "poli-arrow",
@@ -17986,7 +17992,10 @@
           ]
         }
       ],
-      "example": "One household on a dark lane pays for a street lamp. Everyone walks home more safely, and using the light does not use it up. When the bulb fails, each neighbour waits for someone else to replace it. Street lamps and armies are usually paid for through taxes for that reason."
+      "example": "One household on a dark lane pays for a street lamp. Everyone walks home more safely, and using the light does not use it up. When the bulb fails, each neighbour waits for someone else to replace it. Street lamps and armies are usually paid for through taxes for that reason.",
+      "prereq": [
+        "pf-taxation"
+      ]
     },
     {
       "id": "pf-deficit-debt",
@@ -30777,7 +30786,9 @@
       "field": "biomicro",
       "level": 3,
       "depth": "concept",
-      "prereq": [],
+      "prereq": [
+        "bio-germ-theory"
+      ],
       "xref": [
         "bio-natural-selection",
         "math-derivative"
@@ -30872,7 +30883,9 @@
       "field": "bioevo",
       "level": 2,
       "depth": "concept",
-      "prereq": [],
+      "prereq": [
+        "bio-natural-selection"
+      ],
       "xref": [
         "bio-genetic-drift",
         "prob-conditional"
@@ -30940,7 +30953,9 @@
       "field": "eco",
       "level": 3,
       "depth": "concept",
-      "prereq": [],
+      "prereq": [
+        "eco-keystone-species"
+      ],
       "xref": [
         "bio-natural-selection",
         "eco-logistic-map"
@@ -31044,7 +31059,9 @@
       "field": "eco",
       "level": 4,
       "depth": "concept",
-      "prereq": [],
+      "prereq": [
+        "eco-lotka-volterra"
+      ],
       "xref": [
         "math-powers",
         "eco-lotka-volterra"
@@ -31352,7 +31369,9 @@
       "field": "ir",
       "level": 3,
       "depth": "concept",
-      "prereq": [],
+      "prereq": [
+        "ir-security-dilemma"
+      ],
       "xref": [
         "prob-power-law",
         "ir-lanchester"
@@ -31421,7 +31440,9 @@
       "field": "cyber",
       "level": 2,
       "depth": "concept",
-      "prereq": [],
+      "prereq": [
+        "cyber-passwords-hashing"
+      ],
       "xref": [
         "cyber-public-key",
         "math-log"
@@ -31490,7 +31511,9 @@
       "field": "cyber",
       "level": 3,
       "depth": "concept",
-      "prereq": [],
+      "prereq": [
+        "cyber-passwords-hashing"
+      ],
       "xref": [
         "prob-birthday",
         "cyber-public-key"
@@ -31553,7 +31576,9 @@
       "field": "cs",
       "level": 3,
       "depth": "concept",
-      "prereq": [],
+      "prereq": [
+        "cs-bigo"
+      ],
       "xref": [
         "cs-bigo",
         "cs-halting"
@@ -31687,7 +31712,9 @@
       "field": "epist",
       "level": 3,
       "depth": "concept",
-      "prereq": [],
+      "prereq": [
+        "prob-expectation"
+      ],
       "xref": [
         "prob-conditional",
         "game-nash-equilibrium"
@@ -31754,7 +31781,9 @@
       "field": "epist",
       "level": 3,
       "depth": "concept",
-      "prereq": [],
+      "prereq": [
+        "epi-bayesian"
+      ],
       "xref": [
         "philo-expected-utility",
         "prob-conditional"
@@ -31821,7 +31850,9 @@
       "field": "systems",
       "level": 3,
       "depth": "concept",
-      "prereq": [],
+      "prereq": [
+        "sys-preferential-attachment"
+      ],
       "xref": [
         "cs-pagerank",
         "sys-leverage-points"
@@ -32186,7 +32217,9 @@
       "field": "game",
       "level": 3,
       "depth": "concept",
-      "prereq": [],
+      "prereq": [
+        "game-strategic-form"
+      ],
       "xref": [
         "game-nash-equilibrium",
         "poli-banzhaf"
@@ -32350,7 +32383,9 @@
       "field": "histmethod",
       "level": 2,
       "depth": "concept",
-      "prereq": [],
+      "prereq": [
+        "hist-sources"
+      ],
       "xref": [
         "math-log",
         "phys-entropy"
@@ -34582,9 +34617,7 @@
       "field": "polidea",
       "depth": "concept",
       "level": 2,
-      "prereq": [
-        "pe-historical-materialism"
-      ],
+      "prereq": [],
       "xref": [
         "poli-marxism-state",
         "poli-leninism-vanguard",
@@ -39570,7 +39603,9 @@
       "field": "histmed",
       "depth": "concept",
       "level": 2,
-      "prereq": [],
+      "prereq": [
+        "date-hijra-622"
+      ],
       "xref": [
         "hist-mongols",
         "me-sunni-shia"
@@ -40317,7 +40352,9 @@
       "field": "histmod",
       "depth": "concept",
       "level": 2,
-      "prereq": [],
+      "prereq": [
+        "eh-enclosure"
+      ],
       "xref": [
         "hist-social-question",
         "hist-imperialism",
@@ -40807,7 +40844,9 @@
       "field": "histmethod",
       "depth": "concept",
       "level": 3,
-      "prereq": [],
+      "prereq": [
+        "hist-sources"
+      ],
       "xref": [
         "hist-social-history"
       ],
@@ -48006,7 +48045,9 @@
       "depth": "fact",
       "kind": "finding",
       "level": 2,
-      "prereq": [],
+      "prereq": [
+        "micro-labour-market"
+      ],
       "xref": [
         "micro-labour-market",
         "deveco-good-economics",
@@ -48069,7 +48110,9 @@
       "depth": "fact",
       "kind": "finding",
       "level": 3,
-      "prereq": [],
+      "prereq": [
+        "econ-comparative-advantage"
+      ],
       "xref": [
         "econ-comparative-advantage",
         "deveco-good-economics",
@@ -48129,7 +48172,9 @@
       "depth": "fact",
       "kind": "finding",
       "level": 2,
-      "prereq": [],
+      "prereq": [
+        "deveco-what-is"
+      ],
       "xref": [
         "deveco-rct",
         "deveco-good-economics",
@@ -48194,7 +48239,9 @@
       "depth": "fact",
       "kind": "finding",
       "level": 3,
-      "prereq": [],
+      "prereq": [
+        "econ-gdp"
+      ],
       "xref": [
         "macro-growth-solow",
         "macro-endogenous-growth"
@@ -48252,7 +48299,9 @@
       "depth": "fact",
       "kind": "finding",
       "level": 3,
-      "prereq": [],
+      "prereq": [
+        "macro-money-creation"
+      ],
       "xref": [
         "macro-money-creation",
         "pe-friedman",
@@ -48312,7 +48361,9 @@
       "depth": "fact",
       "kind": "finding",
       "level": 2,
-      "prereq": [],
+      "prereq": [
+        "deveco-institutions"
+      ],
       "xref": [
         "deveco-institutions",
         "pe-institutions",
@@ -48376,7 +48427,9 @@
       "depth": "fact",
       "kind": "finding",
       "level": 3,
-      "prereq": [],
+      "prereq": [
+        "fin-risk-return"
+      ],
       "xref": [
         "qf-black-scholes"
       ],
@@ -48492,7 +48545,9 @@
       "depth": "fact",
       "kind": "finding",
       "level": 2,
-      "prereq": [],
+      "prereq": [
+        "pf-redistribution-gini"
+      ],
       "xref": [
         "pe-stiglitz-inequality",
         "pf-redistribution-gini"
@@ -48614,7 +48669,9 @@
       "depth": "fact",
       "kind": "finding",
       "level": 3,
-      "prereq": [],
+      "prereq": [
+        "econ-supply-demand"
+      ],
       "xref": [
         "pe-hayek",
         "econ-supply-demand"
@@ -48679,7 +48736,9 @@
       "depth": "fact",
       "kind": "finding",
       "level": 3,
-      "prereq": [],
+      "prereq": [
+        "pf-redistribution-gini"
+      ],
       "xref": [
         "pe-stiglitz-inequality",
         "find-top1-recovery",
@@ -48809,7 +48868,9 @@
       "depth": "fact",
       "kind": "finding",
       "level": 3,
-      "prereq": [],
+      "prereq": [
+        "micro-labour-market"
+      ],
       "xref": [
         "micro-labour-market",
         "micro-monopoly",
@@ -48875,7 +48936,9 @@
       "depth": "fact",
       "kind": "finding",
       "level": 3,
-      "prereq": [],
+      "prereq": [
+        "pf-deficit-debt"
+      ],
       "xref": [
         "macro-fiscal-multiplier-limits",
         "pf-debt-sustainability",
@@ -48936,7 +48999,9 @@
       "depth": "fact",
       "kind": "finding",
       "level": 2,
-      "prereq": [],
+      "prereq": [
+        "pf-taxation"
+      ],
       "xref": [
         "pf-deadweight-laffer",
         "pf-fiscal-policy",
@@ -49056,7 +49121,9 @@
       "depth": "fact",
       "kind": "finding",
       "level": 3,
-      "prereq": [],
+      "prereq": [
+        "econ-comparative-advantage"
+      ],
       "xref": [
         "find-piketty-r-g",
         "find-chetty-mobility",
@@ -49122,7 +49189,9 @@
       "depth": "fact",
       "kind": "finding",
       "level": 2,
-      "prereq": [],
+      "prereq": [
+        "pf-redistribution-gini"
+      ],
       "xref": [
         "find-chetty-mobility",
         "find-piketty-r-g",
@@ -49185,7 +49254,9 @@
       "depth": "fact",
       "kind": "finding",
       "level": 2,
-      "prereq": [],
+      "prereq": [
+        "pf-redistribution-gini"
+      ],
       "xref": [
         "find-great-gatsby-curve",
         "find-piketty-r-g",
@@ -49253,7 +49324,9 @@
       "depth": "fact",
       "kind": "finding",
       "level": 3,
-      "prereq": [],
+      "prereq": [
+        "macro-multiplier"
+      ],
       "xref": [
         "macro-fiscal-multiplier-limits",
         "find-reinhart-rogoff",
@@ -49313,7 +49386,9 @@
       "depth": "fact",
       "kind": "finding",
       "level": 2,
-      "prereq": [],
+      "prereq": [
+        "pf-deficit-debt"
+      ],
       "xref": [
         "find-blanchard-multiplier",
         "macro-fiscal-multiplier-limits",
@@ -49379,7 +49454,9 @@
       "depth": "fact",
       "kind": "finding",
       "level": 2,
-      "prereq": [],
+      "prereq": [
+        "hist-great-depression"
+      ],
       "xref": [
         "find-great-contraction",
         "macro-fiscal-multiplier-limits",
@@ -49555,6 +49632,9 @@
           ],
           "answer": 0
         }
+      ],
+      "prereq": [
+        "rhet-anatomy"
       ]
     },
     {
@@ -49613,6 +49693,9 @@
             "which impact matters more"
           ]
         }
+      ],
+      "prereq": [
+        "rhet-anatomy"
       ]
     },
     {
@@ -49671,6 +49754,9 @@
           ],
           "answer": 0
         }
+      ],
+      "prereq": [
+        "rhet-anatomy"
       ]
     },
     {
@@ -49732,6 +49818,9 @@
             "charitable interpretation"
           ]
         }
+      ],
+      "prereq": [
+        "rhet-rebuttal-moves"
       ]
     },
     {
@@ -49863,7 +49952,10 @@
           "caption": "Attack the principle and the norm weakens; attack only the action and it can survive — even sharpen."
         }
       ],
-      "example": "Your flatmate leaves dirty pans in the sink. If he says 'soaking doesn't count as leaving them', the house rule survives and may even get clearer. If he says 'why should anyone have to wash up?', the rule itself starts to crumble. Arguments over international rules split the same way."
+      "example": "Your flatmate leaves dirty pans in the sink. If he says 'soaking doesn't count as leaving them', the house rule survives and may even get clearer. If he says 'why should anyone have to wash up?', the rule itself starts to crumble. Arguments over international rules split the same way.",
+      "prereq": [
+        "ir-constructivism"
+      ]
     },
     {
       "id": "macro-float",
@@ -49990,7 +50082,10 @@
           "caption": "Pay up front, the firm earns on your money — and keeps whatever you never spend."
         }
       ],
-      "example": "You load 30 pounds onto a coffee card and spend it over two months. Meanwhile the café has the use of your money for free. When millions of people do this it adds up to a giant interest-free loan, and forgotten cards with 2 pounds left on them become profit."
+      "example": "You load 30 pounds onto a coffee card and spend it over two months. Meanwhile the café has the use of your money for free. When millions of people do this it adds up to a giant interest-free loan, and forgotten cards with 2 pounds left on them become profit.",
+      "prereq": [
+        "macro-money-creation"
+      ]
     },
     {
       "id": "macro-loyalty-currency",
@@ -50108,7 +50203,10 @@
           "caption": "Mint miles, sell them to banks for cash now, and honour them later — or pocket the ones that expire."
         }
       ],
-      "example": "Say your corner café prints its own stamps and sells a stack to the bank next door, which gives them to its customers. The café has cash today and owes some cheap coffees later, many never claimed. If it then asks for twelve stamps per coffee, up from ten, every stamp buys less."
+      "example": "Say your corner café prints its own stamps and sells a stack to the bank next door, which gives them to its customers. The café has cash today and owes some cheap coffees later, many never claimed. If it then asks for twelve stamps per coffee, up from ten, every stamp buys less.",
+      "prereq": [
+        "macro-money-creation"
+      ]
     },
     {
       "id": "logic-modal",
@@ -50284,7 +50382,10 @@
       ],
       "deploy": "A stress test for any theory of truth; motivates formal restrictions on self-reference.",
       "counter": "Paraconsistent logicians (dialetheists like Priest) accept the liar as a true contradiction rather than banning it.",
-      "example": "A note on the fridge says: 'What this note says is wrong.' If you believe it, then it is wrong, so you shouldn't believe it. If you decide it is wrong, then it is right after all. You could stand there until the milk goes off."
+      "example": "A note on the fridge says: 'What this note says is wrong.' If you believe it, then it is wrong, so you shouldn't believe it. If you decide it is wrong, then it is right after all. You could stand there until the milk goes off.",
+      "prereq": [
+        "logic-proposition"
+      ]
     },
     {
       "id": "logic-nonclassical",
@@ -50403,7 +50504,10 @@
       ],
       "deploy": "A practical scaffold for building and dissecting arguments in debate, law and writing — surfaces the hidden warrant.",
       "counter": "Critics say the model blurs into vagueness for complex chains and understates formal validity.",
-      "example": "'Take an umbrella, the sky is black.' The advice is the claim and the black sky is the evidence. The unspoken rule linking them is that black clouds bring rain. Add 'probably' to show how sure you are, and 'unless the wind picks up' for the exception."
+      "example": "'Take an umbrella, the sky is black.' The advice is the claim and the black sky is the evidence. The unspoken rule linking them is that black clouds bring rain. Add 'probably' to show how sure you are, and 'unless the wind picks up' for the exception.",
+      "prereq": [
+        "rhet-anatomy"
+      ]
     },
     {
       "id": "logic-russell-paradox",
@@ -50461,7 +50565,10 @@
       ],
       "deploy": "Forces every foundation of mathematics to regulate how sets may be built; a template for self-reference paradoxes.",
       "counter": "Type theory and ZFC block it, but no proof guarantees the survivors are themselves consistent (see Gödel).",
-      "example": "Your flat-share pins lists to the fridge. Someone starts a list of all the lists that don't mention themselves. Should it mention itself? If it does, it doesn't belong on there. If it doesn't, it does belong. No way of filling in that last line works."
+      "example": "Your flat-share pins lists to the fridge. Someone starts a list of all the lists that don't mention themselves. Should it mention itself? If it does, it doesn't belong on there. If it doesn't, it does belong. No way of filling in that last line works.",
+      "prereq": [
+        "logic-quantifiers"
+      ]
     },
     {
       "id": "epi-virtue",
@@ -51368,7 +51475,10 @@
       ],
       "deploy": "Undercuts the neat idea that blame tracks only the will — forcing a rethink of responsibility and desert.",
       "counter": "One response bites the bullet and restricts genuine moral assessment to the will alone, treating outcome-based blame as an error.",
-      "example": "Two people each leave a pan on the stove and go out. One comes home to a burnt smell. The other's kitchen fire spreads to the flat next door. They were equally careless, yet we blame the second far more, and only chance separated them."
+      "example": "Two people each leave a pan on the stove and go out. One comes home to a burnt smell. The other's kitchen fire spreads to the flat next door. They were equally careless, yet we blame the second far more, and only chance separated them.",
+      "prereq": [
+        "philo-kant-ci-universalizability"
+      ]
     },
     {
       "id": "eth-care",
@@ -51426,7 +51536,10 @@
       ],
       "deploy": "Reframes bioethics, education and dependency work around relationship and vulnerability rather than contracts.",
       "counter": "Critics worry care ethics can entrench gender roles and lacks resources to adjudicate conflicts among strangers.",
-      "example": "Your mother is in hospital, and you could visit her or spend the hour helping three strangers. A rule that counts everyone the same may send you to the strangers. Care ethics starts from the fact that she is your mother, she needs you and she is waiting."
+      "example": "Your mother is in hospital, and you could visit her or spend the hour helping three strangers. A rule that counts everyone the same may send you to the strangers. Care ethics starts from the fact that she is your mother, she needs you and she is waiting.",
+      "prereq": [
+        "philo-kant-ci-universalizability"
+      ]
     },
     {
       "id": "eth-contractarianism",
@@ -51485,7 +51598,10 @@
       ],
       "deploy": "Connects ethics to game theory and political legitimacy — morality as a rational bargain.",
       "counter": "If morality is only mutual advantage, it seems to exclude those who cannot reciprocate (future generations, animals, the disabled).",
-      "example": "Two market traders could rob each other's stalls at night, so both lose sleep standing guard. Purely for their own good, they agree to leave each other's stock alone. On this view, moral rules get their authority from deals that sensible, self-interested people would make."
+      "example": "Two market traders could rob each other's stalls at night, so both lose sleep standing guard. Purely for their own good, they agree to leave each other's stock alone. On this view, moral rules get their authority from deals that sensible, self-interested people would make.",
+      "prereq": [
+        "pol-social-contract"
+      ]
     },
     {
       "id": "eth-difference-principle",
@@ -51952,7 +52068,10 @@
       ],
       "deploy": "Underpins debates about objects, persistence and the ontology of ordinary things.",
       "counter": "Universalism populates the world with countless 'gerrymandered' objects; nihilism must paraphrase away tables and chairs.",
-      "example": "A flat-pack box holds four legs, a top and some screws. Is there a table yet, or does it take assembly? And do your left shoe and your neighbour's kettle together make up one odd object? Mereology looks for rules that settle such questions."
+      "example": "A flat-pack box holds four legs, a top and some screws. Is there a table yet, or does it take assembly? And do your left shoe and your neighbour's kettle together make up one odd object? Mereology looks for rules that settle such questions.",
+      "prereq": [
+        "meta-ship-theseus"
+      ]
     },
     {
       "id": "meta-meinong",
@@ -52010,7 +52129,10 @@
       ],
       "deploy": "The origin of the 'ontological commitment' debate that Quine later formalised.",
       "counter": "Most philosophers side with Russell that positing nonexistent objects is a needless and paradox-prone extravagance.",
-      "example": "You plan a dragon cake for your daughter, then the oven breaks. You can still say of the cake that it was green and had wings. Meinong says you are talking about an object that doesn't exist. Russell would reword your sentence until no missing cake is mentioned."
+      "example": "You plan a dragon cake for your daughter, then the oven breaks. You can still say of the cake that it was green and had wings. Meinong says you are talking about an object that doesn't exist. Russell would reword your sentence until no missing cake is mentioned.",
+      "prereq": [
+        "philo-russell-descriptions"
+      ]
     },
     {
       "id": "mind-ryle",
@@ -52375,7 +52497,10 @@
       ],
       "deploy": "The core explanandum for theories of mental content and meaning — and for whether AI can genuinely represent.",
       "counter": "Whether intentionality is truly irreducible, or can be naturalised (Dretske, Millikan via information/biology), is unsettled.",
-      "example": "You lie awake worrying about tomorrow's job interview. The worry is about something, in a way that a chair or a stone is about nothing. You can even fear the burglar downstairs when there is no burglar. Philosophers call this 'aboutness' intentionality."
+      "example": "You lie awake worrying about tomorrow's job interview. The worry is about something, in a way that a chair or a stone is about nothing. You can even fear the burglar downstairs when there is no burglar. Philosophers call this 'aboutness' intentionality.",
+      "prereq": [
+        "philo-cartesian-dualism"
+      ]
     },
     {
       "id": "mind-mental-causation",
@@ -52495,7 +52620,10 @@
       ],
       "deploy": "The high-water mark of scientistic philosophy — and a cautionary tale about self-undermining criteria of meaning.",
       "counter": "Beyond self-refutation, it can't accommodate unverifiable-yet-meaningful claims (laws of nature, the past, other minds).",
-      "example": "Your horoscope says 'a hidden energy surrounds you'. Ask what you would notice if it were false and nobody can say. 'It is raining outside' can be checked by opening the window. A verificationist calls the second sentence meaningful and the first empty noise."
+      "example": "Your horoscope says 'a hidden energy surrounds you'. Ask what you would notice if it were false and nobody can say. 'It is raining outside' can be checked by opening the window. A verificationist calls the second sentence meaningful and the first empty noise.",
+      "prereq": [
+        "philo-wittgenstein-tractatus"
+      ]
     },
     {
       "id": "lang-davidson",
@@ -53336,7 +53464,10 @@
       ],
       "deploy": "The standard vocabulary for arguing about freedom — markets, paternalism, and the reach of the state.",
       "counter": "Critics say the sharp split is overdrawn: meaningful negative liberty often requires positive capacities and resources.",
-      "example": "Nobody stops you going for a run: the door is open. That is negative liberty. Yet you stay on the sofa scrolling, against your own plans. Being in charge of yourself is positive liberty. Berlin feared rulers who would push you out of the door and call it setting you free."
+      "example": "Nobody stops you going for a run: the door is open. That is negative liberty. Yet you stay on the sofa scrolling, against your own plans. Being in charge of yourself is positive liberty. Berlin feared rulers who would push you out of the door and call it setting you free.",
+      "prereq": [
+        "pol-social-contract"
+      ]
     },
     {
       "id": "pol-marx-alienation",
@@ -53573,7 +53704,10 @@
       ],
       "deploy": "The sharpest challenge to political obligation — forces any defence of the state to say why we owe it obedience.",
       "counter": "Even if no state is fully legitimate, critics argue coordination and rights-protection give strong reasons to support just-enough government.",
-      "example": "A red light tells you to stop, and you stop because a child is crossing. You had a good reason of your own. At 3 a.m. on an empty road, the light is the only reason left. A philosophical anarchist says that 'because it is the law' gives you no duty by itself."
+      "example": "A red light tells you to stop, and you stop because a child is crossing. You had a good reason of your own. At 3 a.m. on an empty road, the light is the only reason left. A philosophical anarchist says that 'because it is the law' gives you no duty by itself.",
+      "prereq": [
+        "pol-social-contract"
+      ]
     },
     {
       "id": "pol-arendt",
@@ -53863,7 +53997,10 @@
       ],
       "deploy": "The philosophical backbone of modern cognitive therapy and resilience practices.",
       "counter": "Critics charge Stoic 'indifference' to externals asks too much and can rationalise passivity toward injustice.",
-      "example": "Your train is cancelled on the way to an interview. The train is out of your hands. Whether you fume on the platform or ring the office and rehearse your answers is up to you. The Stoics said to put all your care into that second part."
+      "example": "Your train is cancelled on the way to an interview. The train is out of your hands. Whether you fume on the platform or ring the office and rehearse your answers is up to you. The Stoics said to put all your care into that second part.",
+      "prereq": [
+        "hist-socratic"
+      ]
     },
     {
       "id": "hist-epicureanism",
@@ -53919,7 +54056,10 @@
       ],
       "deploy": "An early, secular argument that a good life is one of moderate pleasure and freedom from fear.",
       "counter": "Critics (and rival Stoics) argued that making even refined pleasure the goal cannot ground robust duties to others.",
-      "example": "Think of an evening with soup, bread and two old friends, with no headache and no bills on your mind. Epicurus would call that close to the best life has to offer. A lavish banquet that ends in a hangover and a debt scores far worse."
+      "example": "Think of an evening with soup, bread and two old friends, with no headache and no bills on your mind. Epicurus would call that close to the best life has to offer. A lavish banquet that ends in a hangover and a debt scores far worse.",
+      "prereq": [
+        "hist-socratic"
+      ]
     },
     {
       "id": "hist-descartes-cogito",
@@ -54388,7 +54528,10 @@
       ],
       "deploy": "Foundational for understanding distraction, driving safety and interface design.",
       "counter": "Load theory (Lavie) reframes the early/late debate: selection timing depends on perceptual load, not a fixed filter position.",
-      "example": "At a noisy wedding you follow your aunt's story and hear the rest as babble. Then someone two tables away says your name and your head turns. The other voices were turned down, yet something was still listening. Researchers argue about how early that sorting happens."
+      "example": "At a noisy wedding you follow your aunt's story and hear the rest as babble. Then someone two tables away says your name and your head turns. The other voices were turned down, yet something was still listening. Researchers argue about how early that sorting happens.",
+      "prereq": [
+        "psych-cognitive"
+      ]
     },
     {
       "id": "cog-gestalt",
@@ -54503,7 +54646,10 @@
       ],
       "deploy": "A turning point away from behaviourism toward the mind as an information-processing system.",
       "counter": "Usage-based and connectionist theorists (Tomasello) argue statistical learning from input can explain acquisition without innate grammar.",
-      "example": "A three-year-old says 'I goed to the park'. No adult taught her that, so she can hardly have copied it. She has worked out a rule for the past tense from the patchy, half-finished talk around her, without lessons. Chomsky concluded that children are born ready for grammar."
+      "example": "A three-year-old says 'I goed to the park'. No adult taught her that, so she can hardly have copied it. She has worked out a rule for the past tense from the patchy, half-finished talk around her, without lessons. Chomsky concluded that children are born ready for grammar.",
+      "prereq": [
+        "dev-language-milestones"
+      ]
     },
     {
       "id": "cog-cognitive-load",
@@ -54622,7 +54768,10 @@
       ],
       "deploy": "The empirical bedrock of behavioural economics and debiasing efforts in medicine, law and policy.",
       "counter": "Gigerenzer argues many 'biases' vanish with frequency formats and that fast-and-frugal heuristics are often ecologically rational.",
-      "example": "After a week of news about a plane crash, you decide that driving to your holiday is safer. Crashes come to mind easily, so they feel common, while everyday road accidents rarely make the news. The same shortcut works well for guessing which bus is usually late."
+      "example": "After a week of news about a plane crash, you decide that driving to your holiday is safer. Crashes come to mind easily, so they feel common, while everyday road accidents rarely make the news. The same shortcut works well for guessing which bus is usually late.",
+      "prereq": [
+        "cog-dual-process"
+      ]
     },
     {
       "id": "cog-mental-imagery",
@@ -54679,7 +54828,10 @@
       ],
       "deploy": "Central evidence in the 'imagery debate' about how the mind represents space and pictures.",
       "counter": "Pylyshyn argued the results reflect tacit beliefs about how real objects move, not an inner analog image.",
-      "example": "You're loading the car and wonder whether the pram fits if you turn it round. You turn it in your head first. A small turn takes a moment and a half turn takes longer, much as it would with your hands. Shepard and Metzler timed people and found that pattern."
+      "example": "You're loading the car and wonder whether the pram fits if you turn it round. You turn it in your head first. A small turn takes a moment and a half turn takes longer, much as it would with your hands. Shepard and Metzler timed people and found that pattern.",
+      "prereq": [
+        "psych-cognitive"
+      ]
     },
     {
       "id": "soc-bystander",
@@ -54740,7 +54892,10 @@
       ],
       "deploy": "Explains failures to intervene and motivates bystander-training programmes.",
       "counter": "The Genovese story was later shown to be exaggerated by the press, and recent CCTV studies find intervention is actually common in real violent emergencies.",
-      "example": "The kitchen bin in a shared flat is overflowing. Living alone, you would take it out. With five flatmates, everyone assumes someone else will, and sees the others doing nothing about it. The same thing happens when a person falls ill on a crowded platform."
+      "example": "The kitchen bin in a shared flat is overflowing. Living alone, you would take it out. With five flatmates, everyone assumes someone else will, and sees the others doing nothing about it. The same thing happens when a person falls ill on a crowded platform.",
+      "prereq": [
+        "psych-social-influence"
+      ]
     },
     {
       "id": "soc-groupthink",
@@ -54859,7 +55014,10 @@
       ],
       "deploy": "Explains radicalisation and social-media echo chambers where like-minded feeds intensify views.",
       "counter": "Polarization is not inevitable — exposure to genuinely diverse, credible arguments can moderate positions.",
-      "example": "Five parents who each find the school's homework a little heavy meet for coffee. They swap stories, nod along and hear new reasons to be annoyed. By the end, a group that was mildly bothered wants homework abolished."
+      "example": "Five parents who each find the school's homework a little heavy meet for coffee. They swap stories, nod along and hear new reasons to be annoyed. By the end, a group that was mildly bothered wants homework abolished.",
+      "prereq": [
+        "psych-social-influence"
+      ]
     },
     {
       "id": "soc-sit",
@@ -54917,7 +55075,10 @@
       ],
       "deploy": "Explains tribalism, brand loyalty and intergroup conflict from sports to politics.",
       "counter": "Minimal in-group favouritism doesn't always translate into out-group hostility, and effect sizes vary by context.",
-      "example": "At a company fun day you are handed a blue bib at random. Within an hour you are cheering for the blues, thinking they play fairer, and saving them the last sandwiches. The bib means nothing, yet the team's success has started to feel like yours."
+      "example": "At a company fun day you are handed a blue bib at random. Within an hour you are cheering for the blues, thinking they play fairer, and saving them the last sandwiches. The bib means nothing, yet the team's success has started to feel like yours.",
+      "prereq": [
+        "psych-social-influence"
+      ]
     },
     {
       "id": "soc-stereotype-threat",
@@ -55160,7 +55321,10 @@
       ],
       "deploy": "Frames analysis of riots, online mobs and abuse under anonymity.",
       "counter": "Classic deindividuation may overstate 'mindless' crowds; the SIDE model shows crowds often follow coherent group norms.",
-      "example": "At a masked party among strangers you dance on a table, something you would never do at the office lunch. With nobody able to tell who you are, you watch yourself less. The same loosening can turn ugly in an angry crowd."
+      "example": "At a masked party among strangers you dance on a table, something you would never do at the office lunch. With nobody able to tell who you are, you watch yourself less. The same loosening can turn ugly in an angry crowd.",
+      "prereq": [
+        "psych-social-influence"
+      ]
     },
     {
       "id": "dev-vygotsky",
@@ -55276,7 +55440,10 @@
         "dev-lifespan"
       ],
       "deploy": "A widely-taught map of social-emotional development from cradle to old age.",
-      "counter": "The stages are hard to test empirically and reflect mid-20th-century Western assumptions about the life course."
+      "counter": "The stages are hard to test empirically and reflect mid-20th-century Western assumptions about the life course.",
+      "prereq": [
+        "psych-development"
+      ]
     },
     {
       "id": "dev-kohlberg",
@@ -55390,7 +55557,10 @@
         "psych-attribution"
       ],
       "deploy": "A cornerstone of social cognition research and of autism studies.",
-      "counter": "Non-verbal 'looking-time' studies suggest implicit false-belief understanding may appear far earlier, complicating the age-4 story."
+      "counter": "Non-verbal 'looking-time' studies suggest implicit false-belief understanding may appear far earlier, complicating the age-4 story.",
+      "prereq": [
+        "psych-development"
+      ]
     },
     {
       "id": "dev-behavioral-genetics",
@@ -55447,7 +55617,10 @@
         "meth-iq-g"
       ],
       "deploy": "Reframes the nature–nurture debate quantitatively — key to understanding individual differences.",
-      "counter": "Heritability is population- and environment-specific, says nothing about a single person, and gene–environment interplay muddies simple partitioning."
+      "counter": "Heritability is population- and environment-specific, says nothing about a single person, and gene–environment interplay muddies simple partitioning.",
+      "prereq": [
+        "psych-personality"
+      ]
     },
     {
       "id": "dev-language-milestones",
@@ -55499,7 +55672,10 @@
         "cog-chomsky"
       ],
       "deploy": "A practical map for tracking typical development and flagging delays.",
-      "counter": "Timing varies widely between children and cultures; milestones are averages, not rigid deadlines."
+      "counter": "Timing varies widely between children and cultures; milestones are averages, not rigid deadlines.",
+      "prereq": [
+        "psych-development"
+      ]
     },
     {
       "id": "dev-lifespan",
@@ -55918,7 +56094,10 @@
         "psych-attribution"
       ],
       "deploy": "Clarifies what personality tests can and can't predict — average tendencies, not one-off acts.",
-      "counter": "How to weight person vs situation still varies by trait and outcome; strong situations can swamp any trait."
+      "counter": "How to weight person vs situation still varies by trait and outcome; strong situations can swamp any trait.",
+      "prereq": [
+        "psych-personality"
+      ]
     },
     {
       "id": "pers-locus-control",
@@ -55975,7 +56154,10 @@
         "pos-grit"
       ],
       "deploy": "A useful lens on motivation, resilience and health behaviour.",
-      "counter": "An extreme internal locus can breed self-blame for outcomes genuinely beyond one's control."
+      "counter": "An extreme internal locus can breed self-blame for outcomes genuinely beyond one's control.",
+      "prereq": [
+        "psych-personality"
+      ]
     },
     {
       "id": "pers-self-concept",
@@ -56032,7 +56214,10 @@
         "pos-character-strengths"
       ],
       "deploy": "Underpins humanistic therapy, self-esteem research and identity work.",
-      "counter": "Self-report of the self-concept is subject to bias, and 'congruence' is difficult to measure objectively."
+      "counter": "Self-report of the self-concept is subject to bias, and 'congruence' is difficult to measure objectively.",
+      "prereq": [
+        "psych-personality"
+      ]
     },
     {
       "id": "pers-temperament",
@@ -56089,7 +56274,10 @@
         "pers-hexaco"
       ],
       "deploy": "Explains stable individual differences from infancy and the value of parenting to the child's style.",
-      "counter": "Temperament categories are somewhat coarse, and 'goodness of fit' can be hard to operationalise."
+      "counter": "Temperament categories are somewhat coarse, and 'goodness of fit' can be hard to operationalise.",
+      "prereq": [
+        "psych-personality"
+      ]
     },
     {
       "id": "pers-mbti-critique",
@@ -56269,7 +56457,10 @@
         "clin-biopsychosocial"
       ],
       "deploy": "The shared language of clinical practice and research — and a live debate about how to carve up mental illness.",
-      "counter": "Critics argue the medical, categorical model over-pathologises normal distress and neglects context and dimensions."
+      "counter": "Critics argue the medical, categorical model over-pathologises normal distress and neglects context and dimensions.",
+      "prereq": [
+        "psych-what-is"
+      ]
     },
     {
       "id": "clin-beck-depression",
@@ -56327,7 +56518,10 @@
         "lrn-learned-helplessness"
       ],
       "deploy": "The engine of cognitive therapy — the most evidence-backed psychological treatment for depression.",
-      "counter": "The model may understate biological, social and economic causes of depression, and cause vs consequence of negative thinking is hard to disentangle."
+      "counter": "The model may understate biological, social and economic causes of depression, and cause vs consequence of negative thinking is hard to disentangle.",
+      "prereq": [
+        "clin-dsm"
+      ]
     },
     {
       "id": "clin-cbt",
@@ -56443,7 +56637,10 @@
         "dev-behavioral-genetics"
       ],
       "deploy": "The default framework for thinking about who develops a disorder and why.",
-      "counter": "'Diathesis' and 'stress' can be vague, and gene–environment interactions are more dynamic than a fixed threshold suggests."
+      "counter": "'Diathesis' and 'stress' can be vague, and gene–environment interactions are more dynamic than a fixed threshold suggests.",
+      "prereq": [
+        "clin-dsm"
+      ]
     },
     {
       "id": "clin-schizophrenia",
@@ -56619,7 +56816,10 @@
         "clin-beck-depression"
       ],
       "deploy": "The mainstay pharmacological treatment for depression and anxiety — and a case study in mechanism uncertainty.",
-      "counter": "A 2022 umbrella review found little support for the 'low serotonin causes depression' story, though this doesn't mean SSRIs don't help."
+      "counter": "A 2022 umbrella review found little support for the 'low serotonin causes depression' story, though this doesn't mean SSRIs don't help.",
+      "prereq": [
+        "bio-neurotransmitters"
+      ]
     },
     {
       "id": "clin-biopsychosocial",
@@ -56676,7 +56876,10 @@
         "bio-hpa-stress"
       ],
       "deploy": "The integrative framework behind holistic, patient-centred care.",
-      "counter": "Critics say it can become an unfalsifiable 'everything matters' slogan without a clear method for weighting the three domains."
+      "counter": "Critics say it can become an unfalsifiable 'everything matters' slogan without a clear method for weighting the three domains.",
+      "prereq": [
+        "clin-dsm"
+      ]
     },
     {
       "id": "bio-neuron",
@@ -57149,7 +57352,10 @@
         "pos-grit"
       ],
       "deploy": "A practical target for designing engaging work, learning and games.",
-      "counter": "Flow is largely measured by self-report and can accompany harmful absorption (e.g. gambling), so it is not automatically good."
+      "counter": "Flow is largely measured by self-report and can accompany harmful absorption (e.g. gambling), so it is not automatically good.",
+      "prereq": [
+        "psych-motivation"
+      ]
     },
     {
       "id": "pos-grit",
@@ -57206,7 +57412,10 @@
         "pers-locus-control"
       ],
       "deploy": "Popular in education and self-improvement — reframes success as sustained effort, not just talent.",
-      "counter": "Meta-analyses find grit predicts performance only modestly and overlaps heavily with the trait conscientiousness."
+      "counter": "Meta-analyses find grit predicts performance only modestly and overlaps heavily with the trait conscientiousness.",
+      "prereq": [
+        "psych-motivation"
+      ]
     },
     {
       "id": "pos-growth-mindset",
@@ -57263,7 +57472,10 @@
         "lrn-observational"
       ],
       "deploy": "Widely applied in education and coaching — reframes failure as part of learning.",
-      "counter": "Large replications and meta-analyses find effects on achievement small and inconsistent, and some school interventions show little benefit."
+      "counter": "Large replications and meta-analyses find effects on achievement small and inconsistent, and some school interventions show little benefit.",
+      "prereq": [
+        "psych-motivation"
+      ]
     },
     {
       "id": "pos-hedonic-adaptation",
@@ -57377,7 +57589,10 @@
         "pers-self-concept"
       ],
       "deploy": "The measurement backbone of positive psychology and strengths-based coaching.",
-      "counter": "Whether the six 'universal' virtues are truly cross-cultural, and whether the categories are cleanly distinct, is debated."
+      "counter": "Whether the six 'universal' virtues are truly cross-cultural, and whether the categories are cleanly distinct, is debated.",
+      "prereq": [
+        "psych-wellbeing"
+      ]
     },
     {
       "id": "meth-reliability-validity",
@@ -57436,7 +57651,10 @@
         "meth-iq-g"
       ],
       "deploy": "The first test to apply to any psychological measure, questionnaire or metric.",
-      "counter": "High reliability can mask systematic bias, and validity is multi-faceted (content, construct, criterion) rather than a single number."
+      "counter": "High reliability can mask systematic bias, and validity is multi-faceted (content, construct, criterion) rather than a single number.",
+      "prereq": [
+        "psych-what-is"
+      ]
     },
     {
       "id": "meth-iq-g",
@@ -57553,7 +57771,10 @@
         "meth-reliability-validity"
       ],
       "deploy": "Essential for reading research honestly — significance alone tells you little without size and power.",
-      "counter": "Effect-size benchmarks (small/medium/large) are rough conventions and can mislead if applied without field-specific context."
+      "counter": "Effect-size benchmarks (small/medium/large) are rough conventions and can mislead if applied without field-specific context.",
+      "prereq": [
+        "meth-correlation-causation"
+      ]
     },
     {
       "id": "meth-weird",
@@ -57669,7 +57890,10 @@
         "soc-deindividuation"
       ],
       "deploy": "The non-negotiable framework governing all human-subjects research.",
-      "counter": "Some valuable classic studies could not be run today; ethics rules can also be over-cautious and slow important research."
+      "counter": "Some valuable classic studies could not be run today; ethics rules can also be over-cautious and slow important research.",
+      "prereq": [
+        "psych-milgram"
+      ]
     },
     {
       "id": "meth-correlation-causation",
@@ -58147,7 +58371,10 @@
         "pol-social-contract"
       ],
       "deploy": "The founding symbol of constitutional limits on power — cited from the US Constitution to human-rights law.",
-      "counter": "Its immediate scope was narrow (feudal barons, not commoners); its constitutional meaning was largely read back into it later."
+      "counter": "Its immediate scope was narrow (feudal barons, not commoners); its constitutional meaning was largely read back into it later.",
+      "prereq": [
+        "hist-feudalism"
+      ]
     },
     {
       "id": "hist-ottoman",
@@ -58730,6 +58957,9 @@
           ],
           "caption": "Rough magnitudes at the trough in the hardest-hit economies (illustrative estimates)."
         }
+      ],
+      "prereq": [
+        "macro-business-cycle"
       ]
     },
     {
@@ -59305,7 +59535,10 @@
         "hist-hundred-years-war"
       ],
       "deploy": "The most powerful political idea of the modern age — behind both liberation and mass violence.",
-      "counter": "Whether nations are 'constructed' or reflect older ethnic realities (primordialism) remains debated."
+      "counter": "Whether nations are 'constructed' or reflect older ethnic realities (primordialism) remains debated.",
+      "prereq": [
+        "hist-french-revolution-concept"
+      ]
     },
     {
       "id": "hist-romanticism",
@@ -59554,6 +59787,9 @@
           ],
           "caption": "A conventional Western spine (with early-modern and contemporary as finer splits) — an imposed frame, not a fact of nature."
         }
+      ],
+      "prereq": [
+        "hist-sources"
       ]
     },
     {
@@ -60095,7 +60331,10 @@
         "phys-boltzmann"
       ],
       "deploy": "The rules every engine, power plant and living organism must obey.",
-      "counter": "The second law is statistical: tiny local decreases in entropy are possible, just overwhelmingly unlikely."
+      "counter": "The second law is statistical: tiny local decreases in entropy are possible, just overwhelmingly unlikely.",
+      "prereq": [
+        "phys-entropy"
+      ]
     },
     {
       "id": "phys-ideal-gas",
@@ -60800,6 +61039,9 @@
           ],
           "caption": "Matter particles (quarks, leptons), the force carriers, and the mass-giving Higgs."
         }
+      ],
+      "prereq": [
+        "phys-radioactivity"
       ]
     },
     {
@@ -63173,6 +63415,9 @@
           ],
           "caption": "An all-or-nothing spike: sodium in, then potassium out restores the resting voltage."
         }
+      ],
+      "prereq": [
+        "bio-neuron"
       ]
     },
     {
@@ -63226,7 +63471,7 @@
       "detail": "The eye turns photons into nerve signals via pigments in the retina; the ear turns air-pressure waves into signals via hair cells; the tongue and nose detect molecules. Every sense is a transducer: whatever the input, the output is the same neural spike code, which the brain then interprets. Perception is the brain's reconstruction, not a direct readout.",
       "year": 1900,
       "prereq": [
-        "bio-action-potential"
+        "bio-neuron"
       ],
       "xref": [
         "cog-gestalt",
@@ -63286,7 +63531,7 @@
       "detail": "A sensor triggers a signal that runs to the spinal cord and back to a muscle via as few as two or three neurons, producing a response in milliseconds. The brain finds out afterwards. This 'reflex arc' shows the nervous system is layered: fast local circuits handle urgent jobs, freeing the brain for slower deliberation.",
       "year": 1906,
       "prereq": [
-        "bio-action-potential"
+        "bio-neuron"
       ],
       "xref": [
         "psych-classical-conditioning"
@@ -64086,7 +64331,10 @@
         "cog-chomsky"
       ],
       "deploy": "A careful, evidence-based answer to 'does language shape thought?'",
-      "counter": "Strong Whorfianism is false; separating language's effect from culture's is methodologically hard."
+      "counter": "Strong Whorfianism is false; separating language's effect from culture's is methodologically hard.",
+      "prereq": [
+        "ling-language-diversity"
+      ]
     },
     {
       "id": "ling-language-diversity",
@@ -66457,7 +66705,10 @@
       ],
       "deploy": "The neutral framing card for the debate — it sets up the competing positions without picking a winner.",
       "counter": "Some argue the question itself is a category error imported from the Cold War: China may be sui generis, and every off-the-shelf label — Western or official — carries an agenda.",
-      "example": "A market hall is full of independent stalls competing on price. The owner of the hall also runs the biggest stalls, lends the money, and can close anyone tomorrow. Is it a free market or one person's business? People argue over what to call China for the same reason."
+      "example": "A market hall is full of independent stalls competing on price. The owner of the hall also runs the biggest stalls, lends the money, and can close anyone tomorrow. Is it a free market or one person's business? People argue over what to call China for the same reason.",
+      "prereq": [
+        "china-reform-opening"
+      ]
     },
     {
       "id": "china-case-capitalist",
@@ -66768,7 +67019,10 @@
           "caption": "Markets were reframed as a neutral tool, dodging the capitalist-vs-socialist question."
         }
       ],
-      "example": "A vegetarian café buys a barbecue, and regulars grumble that barbecues are for meat eaters. The owner says a grill is only a way of cooking and puts peppers on it. The café stays vegetarian and sells far more food. Deng said the same of markets: a tool that a socialist country could use too."
+      "example": "A vegetarian café buys a barbecue, and regulars grumble that barbecues are for meat eaters. The owner says a grill is only a way of cooking and puts peppers on it. The café stays vegetarian and sells far more food. Deng said the same of markets: a tool that a socialist country could use too.",
+      "prereq": [
+        "china-reform-opening"
+      ]
     },
     {
       "id": "china-state-vs-private",
@@ -66930,7 +67184,10 @@
           "caption": "Financial repression: capped deposit rates funnel household savings into state-favoured investment."
         }
       ],
-      "example": "Two cousins need a loan. One asks a high-street bank, which checks what it will earn and whether he can repay. The other asks an uncle who lends to whoever serves the family's plans, using Grandma's savings at almost no interest. Western banking resembles the first, China's big banks the second."
+      "example": "Two cousins need a loan. One asks a high-street bank, which checks what it will earn and whether he can repay. The other asks an uncle who lends to whoever serves the family's plans, using Grandma's savings at almost no interest. Western banking resembles the first, China's big banks the second.",
+      "prereq": [
+        "macro-money-creation"
+      ]
     },
     {
       "id": "china-interest-rates-west",
@@ -67446,6 +67703,9 @@
           ],
           "caption": "A command economy by the mid-1950s — the baseline the Deng reforms moved away from."
         }
+      ],
+      "prereq": [
+        "date-prc-1949"
       ]
     },
     {

@@ -8,7 +8,7 @@ const FIGS=window.FIGS={};
 const RM=()=>{ try{ return matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(_){ return false; } };
 const h=(tag,cls,txt)=>{ const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; };
 const clear=e=>{ while(e.firstChild) e.removeChild(e.firstChild); };
-const C=()=>({a:vzCss('--accent'),b:vzCss('--blue'),g:vzCss('--green'),ink:vzCss('--ink'),l2:vzCss('--l2'),l3:vzCss('--l3'),line:vzCss('--line'),card:vzCss('--card')});
+const C=()=>({a:vzCss('--accent'),b:vzCss('--second'),g:vzCss('--third'),ink:vzCss('--ink'),l2:vzCss('--l2'),l3:vzCss('--l3'),line:vzCss('--line'),card:vzCss('--card')});
 const rng=s=>()=>{ s|=0; s=s+0x6D2B79F5|0; let t=Math.imul(s^s>>>15,1|s); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; };
 const nice=n=>n>=1000?Math.round(n).toLocaleString('en-GB'):fmtNum(n);
 
@@ -29,6 +29,8 @@ function shell(fig,spec,height){
     seg(opts,val,cb){ const s=h('div','figseg'); opts.forEach(o=>{ const b=h('button','',o[1]); b.type='button'; b.setAttribute('aria-pressed',o[0]===val);
         b.addEventListener('click',()=>{ s.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); cb(o[0]); }); s.appendChild(b); }); ctrls().appendChild(s); return s; } };
 }
+// what the figure shows right now, for the podcast exercises
+const tell=(fig,d)=>fig.dispatchEvent(new CustomEvent('figstate',{bubbles:true,detail:d}));
 const line=(g,sc,pts,color,w,extra)=>g.appendChild(svgEl('path',Object.assign({d:pts.map((p,i)=>(i?'L':'M')+sc.sx(p[0]).toFixed(1)+' '+sc.sy(p[1]).toFixed(1)).join(''),fill:'none',stroke:color,'stroke-width':w||2.4,'stroke-linejoin':'round','stroke-linecap':'round'},extra||{})));
 const axisNames=(g,c,x,y,dy)=>{ vzText(g,326,226+(dy||0),x,c.l2,9.5,'end'); vzText(g,38,12,y,c.l2,9.5,'start'); };
 
@@ -51,6 +53,7 @@ FIGS.dilemma=function(fig,spec){
     S.read.textContent = !last ? 'Ten arrests, ten choices. Fewer years in prison is better. Your moves are the top row.'
       : done ? 'In the end you served '+yr2(me)+' and they served '+yr2(them)+'. Silence on both sides every time would have meant 10 each.'
       : 'Arrest '+hist.length+' of '+ROUNDS+'. Prison so far: you '+yr2(me)+', them '+yr2(them)+'.';
+    tell(fig,{foe,rounds:hist.length,me,them});
   }
   const play=m=>{ if(hist.length>=ROUNDS) return; const k=m+their(); me+=YEARS[k][0]; them+=YEARS[k][1]; hist.push(k); draw(); };
   const reset=()=>{ hist=[]; me=them=0; draw(); };
@@ -65,10 +68,10 @@ FIGS.commons=function(fig,spec){
   const S=shell(fig,spec,240), Y=30, LIMIT=3; let per=5, rules=false;
   const run=a=>{ let s=100, gone=null; const p=[[0,100]]; for(let t=1;t<=Y;t++){ const eat=Math.min(s,10*a*.25); s=Math.max(0,s-eat); s=Math.min(100,s+.4*s*(1-s/100)); if(s<1){ s=0; if(gone==null) gone=t; } p.push([t,s]); } return {p,gone}; };
   function draw(){ const c=C(), sc=vzScales([0,Y],[0,105]); clear(S.g); vzAxes(S.g,sc,[0,Y],[0,105],{labels:false}); axisNames(S.g,c,'30 years','grass left, %');
-    const r=run(rules?Math.min(per,LIMIT):per), col=r.gone?c.a:c.g;
+    const r=run(rules?Math.min(per,LIMIT):per), col=r.gone?c.a:c.b;
     S.g.appendChild(svgEl('path',{d:'M'+sc.sx(0)+' '+sc.sy(0)+r.p.map(q=>'L'+sc.sx(q[0]).toFixed(1)+' '+sc.sy(q[1]).toFixed(1)).join('')+'L'+sc.sx(Y)+' '+sc.sy(0)+'Z',fill:col,'fill-opacity':.14}));
     line(S.g,sc,r.p,col);
-    S.read.textContent=r.gone?'The grass is gone in year '+r.gone+'. After that, no family can keep a single cow.':'After 30 years every family still has '+(rules?Math.min(per,LIMIT):per)+(per===1?' cow.':' cows.'); }
+    S.read.textContent=r.gone?'The grass is gone in year '+r.gone+'. After that, no family can keep a single cow.':'After 30 years every family still has '+(rules?Math.min(per,LIMIT):per)+(per===1?' cow.':' cows.'); tell(fig,{per,rules,gone:!!r.gone}); }
   S.slider('Cows per family',1,10,1,per,v=>String(v),v=>{ per=v; draw(); });
   S.toggle('Village rules: at most 3 cows each, checked by neighbours',rules,v=>{ rules=v; draw(); }); draw();
 };
@@ -82,7 +85,7 @@ FIGS.freeride=function(fig,spec){
     const p=[]; for(let i=0;i<=60;i++){ const x=6*i/60; p.push([x,ly(B/Math.pow(10,x)+perk)]); } line(S.g,sc,p,c.a);
     line(S.g,sc,[[0,ly(COST)],[6,ly(COST)]],c.b,2,{'stroke-dasharray':'5 4'}); vzText(S.g,sc.sx(6)-2,sc.sy(ly(COST))-5,'your cost',c.b,10,'end');
     const n=people(e), own=B/n+perk; S.g.appendChild(svgEl('circle',{cx:sc.sx(e),cy:sc.sy(ly(own)),r:5.5,fill:c.a,stroke:c.card,'stroke-width':2}));
-    S.read.textContent='In a group of '+nice(n)+', you pay €'+COST+' to join in and get '+cash(own)+' back. '+(own>=COST?'Worth it: you join in.':'You leave it to the others.'); }
+    S.read.textContent='In a group of '+nice(n)+', you pay €'+COST+' to join in and get '+cash(own)+' back. '+(own>=COST?'Worth it: you join in.':'You leave it to the others.'); tell(fig,{n,perk,joins:own>=COST}); }
   S.slider('Group size',0.5,6,.1,e,v=>nice(people(v)),v=>{ e=v; draw(); });
   S.slider('Members-only perk',0,20,1,perk,v=>'€'+v,v=>{ perk=v; draw(); }); draw();
 };
@@ -95,7 +98,7 @@ FIGS.armsrace=function(fig,spec){
     for(let i=1;i<=T*10;i++){ const dx=(k*y-a*x+1)/10, dy=(k*x-a*y+1)/10; x+=dx; y+=dy; if(Math.max(x,y)>41.5) break; A.push([i/10,x]); B.push([i/10,y]); }
     line(S.g,sc,A,c.a); line(S.g,sc,B,c.b);
     const ea=A[A.length-1], eb=B[B.length-1], end=ea[0]>17; vzText(S.g,sc.sx(ea[0])+(end?0:7),sc.sy(ea[1])+(end?-8:10),'State A',c.a,10,end?'end':'start'); vzText(S.g,sc.sx(eb[0])+(end?0:7),sc.sy(eb[1])+(end?14:23),'State B',c.b,10,end?'end':'start');
-    S.read.textContent = k>=a-.001 ? 'A spiral: every build-up feeds the next, and neither side wanted it.' : 'It settles at about '+Math.round(1/(a-k))+' each. The reactions die down.'; }
+    S.read.textContent = k>=a-.001 ? 'A spiral: every build-up feeds the next, and neither side wanted it.' : 'It settles at about '+Math.round(1/(a-k))+' each. The reactions die down.'; tell(fig,{fear:Math.round(fear*100),clear:clearSig}); }
   S.slider('Fear of the other',10,100,5,fear*100,v=>v+'%',v=>{ fear=v/100; draw(); });
   S.slider('Can see it is defensive',0,100,5,clearSig,v=>v+'%',v=>{ clearSig=v; draw(); }); draw();
 };
@@ -112,7 +115,7 @@ FIGS.drift=function(fig,spec){
         pts.push([t,p]); }
       if(p>=1) fix++; else if(p<=0) lost++;
       line(S.g,sc,pts,p>=1?c.a:p<=0?c.b:c.l2,1.7,Object.assign({'stroke-opacity':.85},still?{}:{pathLength:1,class:'figdraw'})); }
-    S.read.textContent = fix+lost ? 'Of 12 populations, '+fix+' ended with everyone carrying it and '+lost+' lost it. Nothing was selected.' : 'All 12 populations still carry both versions. Large numbers even out the luck.'; }
+    S.read.textContent = fix+lost ? 'Of 12 populations, '+fix+' ended with everyone carrying it and '+lost+' lost it. Nothing was selected.' : 'All 12 populations still carry both versions. Large numbers even out the luck.'; tell(fig,{N,decided:fix+lost}); }
   S.slider('Population',0,SIZES.length-1,1,si,v=>nice(SIZES[v]),v=>{ si=v; draw(); });
   S.button('Run it again',()=>{ seed++; draw(); }); draw();
 };
@@ -126,7 +129,7 @@ FIGS.screening=function(fig,spec){
     for(let i=0;i<1000;i++){ const x=12+(i%COLS)*STEP, y=26+Math.floor(i/COLS)*STEP, k=i<ill?0:i<ill+W?1:2; dots[k].push('M'+(x-2.9).toFixed(1)+' '+y.toFixed(1)+'a2.9 2.9 0 1 0 5.8 0a2.9 2.9 0 1 0 -5.8 0'); }
     [[2,c.l3,.32],[1,c.b,1],[0,c.a,1]].forEach(d=>{ if(dots[d[0]].length) S.g.appendChild(svgEl('path',{d:dots[d[0]].join(''),fill:d[1],'fill-opacity':d[2]})); });
     vzText(S.g,10,13,'ill, positive: '+hit,c.a,10.5); vzText(S.g,112,13,'healthy, positive: '+W,c.b,10.5); vzText(S.g,330,13,'1,000 people',c.l2,9.5,'end');
-    const t=hit+W, p=hit/t, one=1/p; S.read.textContent=t+' people test positive'+(again?' twice':'')+' and '+hit+' of them '+(hit===1?'is':'are')+' ill: '+(p>.45?Math.round(p*100)+'%.':'about 1 in '+Math.round(one)+'.'); }
+    const t=hit+W, p=hit/t, one=1/p; S.read.textContent=t+' people test positive'+(again?' twice':'')+' and '+hit+' of them '+(hit===1?'is':'are')+' ill: '+(p>.45?Math.round(p*100)+'%.':'about 1 in '+Math.round(one)+'.'); tell(fig,{base,fa,again,p}); }
   S.slider('How common it is',.1,20,.1,base,v=>(v<1?v.toFixed(1):String(Math.round(v*10)/10))+'%',v=>{ base=v; draw(); });
   S.slider('False alarms',1,10,1,fa,v=>v+' in 100',v=>{ fa=v; draw(); });
   S.toggle('Test the positives a second time',again,v=>{ again=v; draw(); }); draw();
@@ -140,7 +143,7 @@ FIGS.coinrun=function(fig,spec){
     let heads=0, run=0, best=0, prev=null; const pts=[], step=Math.max(1,Math.floor(N/250));
     for(let i=1;i<=N;i++){ const h=r()<.5; heads+=h; run=h===prev?run+1:1; prev=h; if(run>best) best=run; if(i<=20||i%step===0||i===N) pts.push([i/N,heads/i]); }
     line(S.g,sc,pts,c.a,2.2,RM()?{}:{pathLength:1,class:'figdraw'});
-    S.read.textContent=(Math.round(heads/N*1000)/10)+'% heads. The longest run of one side was '+best+' in a row.'; }
+    S.read.textContent=(Math.round(heads/N*1000)/10)+'% heads. The longest run of one side was '+best+' in a row.'; tell(fig,{N,best}); }
   S.slider('Number of flips',0,SZ.length-1,1,si,v=>nice(SZ[v]),v=>{ si=v; draw(); });
   S.button('Flip again',()=>{ seed++; draw(); }); draw();
 };
