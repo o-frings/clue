@@ -5,4 +5,3 @@ add_*.py
 
 # podcast voice parts (rebuilt on demand)
 podcast/.parts/
-podcast/audio/*-sample.mp3

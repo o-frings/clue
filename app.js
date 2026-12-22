@@ -13,7 +13,7 @@ const escRe = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const truncate = (s,n) => { s=String(s==null?'':s); return s.length>n ? s.slice(0,n-1).trimEnd()+'…' : s; };
 const DAY = 86400000;
 const clamp = (v,a,b)=> v<a?a:(v>b?b:v);
-const BUILD = "v153";   // bumped each deploy; shown in the error banner so we know the running build
+const BUILD = "v154";   // bumped each deploy; shown in the error banner so we know the running build
 // visible on-screen error reporter — surfaces a real, actionable error (auto-dismisses)
 let __errBanner=null, __errSeen=new Set(), __errT=null;
 function showError(msg){
@@ -1845,7 +1845,7 @@ function renderReader(){
     ? '<button class="btn wide rddeeper" id="rdDeeper"><span>'+(rdRevealed>=L?'Reveal':'Go deeper')+'</span><span class="rddsub">'+esc(stepTitle(rdRevealed))+' · '+(rdRevealed+1)+' of '+total+'</span></button>'
     : '';
   const dp=$("rdDeeper"); if(dp) dp.onclick=()=>{ rdRevealed++; renderReader(); };
-  const pc=$("rdBody").querySelector('.podchip'); if(pc) pc.onclick=(e)=>{ e.stopPropagation(); POD.open(pc.dataset.ep,+pc.dataset.at,true); };
+  const pc=$("rdBody").querySelector('.podchip'); if(pc) pc.onclick=(e)=>{ e.stopPropagation(); POD.open(pc.dataset.ep,null,true); };
   const lr=$("rdLearn"); if(lr) lr.onclick=()=>{ schedule(rdId,2,true); persistAll(); toast("Added to your web — "+esc(c.title)); renderReader(); };
   const nn=$("rdNext"); if(nn) nn.onclick=readerNext;
   const pv=$("rdPrev"); if(pv) pv.onclick=readerPrev;

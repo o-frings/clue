@@ -135,17 +135,26 @@ FIGS.screening=function(fig,spec){
   S.toggle('Test the positives a second time',again,v=>{ again=v; draw(); }); draw();
 };
 
-/* ---- coin flips: the running share of heads, and the longest run of one side ---- */
+/* ---- coin flips: one fair coin followed from its first flip to its ten-thousandth, on a log axis ---- */
 FIGS.coinrun=function(fig,spec){
-  const S=shell(fig,spec,240), SZ=[10,30,100,1000,10000]; let si=2, seed=3;
-  function draw(){ const c=C(), N=SZ[si], r=rng(seed*977+si), sc=vzScales([0,1],[0,1]); clear(S.g); vzAxes(S.g,sc,[0,1],[0,1],{labels:false}); axisNames(S.g,c,nice(N)+' flips','share of heads so far');
-    line(S.g,sc,[[0,.5],[1,.5]],c.b,1.6,{'stroke-dasharray':'5 4'}); vzText(S.g,sc.sx(1)-2,sc.sy(.5)-5,'half',c.b,10,'end');
-    let heads=0, run=0, best=0, prev=null; const pts=[], step=Math.max(1,Math.floor(N/250));
-    for(let i=1;i<=N;i++){ const h=r()<.5; heads+=h; run=h===prev?run+1:1; prev=h; if(run>best) best=run; if(i<=20||i%step===0||i===N) pts.push([i/N,heads/i]); }
-    line(S.g,sc,pts,c.a,2.2,RM()?{}:{pathLength:1,class:'figdraw'});
-    S.read.textContent=(Math.round(heads/N*1000)/10)+'% heads. The longest run of one side was '+best+' in a row.'; tell(fig,{N,best}); }
+  const S=shell(fig,spec,240), SZ=[10,30,100,1000,10000], MAX=10000; let si=2, seed=588, run=null;
+  // the slider only decides how much of the same run is shown, so its start never changes under the reader
+  function flip(){ const r=rng(seed*977), at={}, pts=[]; let heads=0, len=0, best=0, prev=null, next=1;
+    for(let i=1;i<=MAX;i++){ const h=r()<.5; heads+=h; len=h===prev?len+1:1; prev=h; if(len>best) best=len;
+      if(i>=next||SZ.includes(i)){ pts.push([i,heads/i]); next=Math.max(i+1,i*1.03); } if(SZ.includes(i)) at[i]={share:heads/i,best}; }
+    run={pts,at}; }
+  function draw(fresh){ const c=C(), N=SZ[si], sc=vzScales([0,4],[0,1.1]), b=sc.box, X=n=>sc.sx(Math.log10(n)); clear(S.g);
+    let up='', dn=''; for(let k=0;k<=80;k++){ const n=Math.pow(10,k/20), w=Math.min(.5,.98/Math.sqrt(n)), x=X(n).toFixed(1); up+=(k?'L':'M')+x+' '+sc.sy(.5+w).toFixed(1); dn='L'+x+' '+sc.sy(.5-w).toFixed(1)+dn; }
+    S.g.appendChild(svgEl('path',{d:up+dn+'Z',fill:c.a,opacity:.1}));
+    [0,.5,1].forEach(v=>{ const y=sc.sy(v); S.g.appendChild(svgEl('line',{x1:b.x0,y1:y,x2:b.x1,y2:y,stroke:v===.5?c.b:c.line,'stroke-width':v===.5?1.6:1,'stroke-dasharray':v===.5?'5 4':'none'})); vzText(S.g,b.x0-5,y+3.5,v*100+'%',c.l2,9.5,'end'); });
+    [1,10,100,1000,10000].forEach((n,i)=>vzText(S.g,X(n),b.y1+14,nice(n),c.l2,9.5,i===4?'end':'middle'));
+    const pts=run.pts.filter(p=>p[0]<=N).map(p=>[Math.log10(p[0]),p[1]]), e=run.at[N];
+    line(S.g,sc,pts,c.a,2.2,fresh&&!RM()?{pathLength:1,class:'figdraw'}:{});
+    S.g.appendChild(svgEl('circle',{cx:X(N),cy:sc.sy(e.share),r:4.5,fill:c.a}));
+    vzText(S.g,b.x0,sc.sy(1)-8,'share of heads',c.l2,9.5,'start'); vzText(S.g,b.x1,b.y1+28,'number of flips',c.l2,9.5,'end');
+    S.read.textContent=(Math.round(e.share*1000)/10)+'% heads. The longest run of one side was '+e.best+' in a row.'; tell(fig,{N,best:e.best}); }
   S.slider('Number of flips',0,SZ.length-1,1,si,v=>nice(SZ[v]),v=>{ si=v; draw(); });
-  S.button('Flip again',()=>{ seed++; draw(); }); draw();
+  S.button('Flip again',()=>{ seed++; flip(); draw(true); }); flip(); draw(true);
 };
 
 /* ---- superposition: two waves and their sum ---- */

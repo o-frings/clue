@@ -15,6 +15,6 @@
  "match-ep02": { "task": "Which of the four ideas is it?", "match": [
    { "scene": "The airport scanner beeps all day, and almost every time it's a belt buckle.", "card": "math-base-rate", "why": "Dangerous bags are so rare that even a good scanner mostly beeps at harmless ones." },
    { "scene": "You were sure about the picnic. Then you hear thunder, and now you're only half sure.", "card": "prob-bayes", "why": "You had a starting belief, and one piece of evidence moved it." },
-   { "scene": "A restaurant has two reviews, both perfect, so you book a table for ten.", "card": "stat-lln", "why": "Two reviews are the salty cup of soup. The average settles only after many." },
+   { "scene": "A restaurant has two reviews, both perfect, so you book a table for ten.", "card": "stat-lln", "why": "Two reviews are a tiny sample. The average settles only after many." },
    { "scene": "In a class of eight, one of two nicknames for the teacher dies out by summer. Neither was funnier.", "card": "bio-genetic-drift", "why": "In a small group, luck alone can make one version vanish." } ] }
 }

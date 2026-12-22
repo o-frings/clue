@@ -1,23 +1,22 @@
-# Episode 01: Why Sensible People Get Bad Outcomes
-[part: The prisoner's dilemma]
+# Series 01: Why Sensible People Get Bad Outcomes
+[episode: The prisoner's dilemma]
 [try: dilemma]
 [card: game-prisoners-dilemma]
 OWEN: Two suspects sit in separate rooms. Each can stay silent or betray the other, and the price is years of your life. If you both stay silent, you each serve one year. If you both betray, you each serve two. And if only one of you betrays, that one walks free today, and the other serves three. The four endings are in the grid on your screen, with two buttons under it. Maya, which one do you press?
 MAYA: Say my partner stays silent. If I stay silent too, I lose a year, and if I betray, I sleep in my own bed tonight. Now say my partner betrays me. Silence costs me three years, and betraying costs me two. So I press Betray either way.
-OWEN: And in the other room, your partner does the same sum. You both betray, and you both serve two years, when silence on both sides would have had you home after one. Nobody made a mistake, and being clever cost each of you a whole extra year. Good for each, bad for all. That's the pattern in all four cases today. I'm Owen, this is Maya, and you're listening to Clue.
+OWEN: And in the other room, your partner does the same sum. You both betray, and you both serve two years, when silence on both sides would have had you home after one. Nobody made a mistake, and being clever cost each of you a whole extra year. Good for each, bad for all, and it's called the prisoner's dilemma. I'm Owen, this is Maya, and you're listening to Clue.
 MAYA: Where would I meet it outside a police station?
 OWEN: Picture two cafés on one street, both selling coffee for three euros. One drops to two fifty to win customers, so the other follows. A week later each has its old customers back, and both earn less on every cup. And neither dares to be the first to put the price back up, because then you're standing there alone with the expensive coffee.
 MAYA: People do cooperate, though. I don't betray my neighbours every morning.
 OWEN: That's the strongest objection. You'll meet your neighbours again tomorrow, and if you let them down, nobody waters your plants in August. The game on your screen has a tomorrow too. It runs for ten arrests in a row, against a partner called Copycat, who starts out silent and then repeats whatever you did last time. Press Betray once and you walk free. At the next arrest, Copycat betrays you back.
 MAYA: So the trap bites hardest when it's one round, with no names and no conversation. Once there's a next time, keeping quiet looks a lot smarter.
 OWEN: Stay silent all ten times and you serve ten years in total. Now it's your turn. There is a way to serve only nine. Play the ten arrests against Copycat and see if you can find it.
-[part: The tragedy of the commons]
+[episode: The tragedy of the commons]
 [try: commons]
 [card: sys-commons]
 OWEN: A village has a shared pasture. Each family keeps all the milk from one more cow. The price is a little less grass, and the whole village shares that.
 MAYA: So I get more milk on my table, and I barely notice the missing grass. And all my neighbours are thinking the same.
 OWEN: Until the grass is gone, and nobody can keep a single cow. You can watch it happen. The curve on your screen is the grass, and the slider sets how many cows each of ten families keeps. At five cows each, the grass runs out in year twenty-two. Push the slider to ten, and it's gone in year six.
-[sample ends]
 MAYA: That's the shared kitchen at work. Everyone leaves just one cup in the sink, and by Friday there isn't a clean cup in the building.
 OWEN: Same pattern, and the clean cups are the grass. In 1968, Garrett Hardin argued that a shared pasture is doomed for exactly this reason. Then Elinor Ostrom documented many places where it didn't happen. Alpine pastures in Switzerland, irrigation networks in Spain, village forests in Japan. Communities there kept a shared resource going under rules they wrote themselves. She won the Nobel in 2009.
 MAYA: What did they have that Hardin's herders didn't?
@@ -25,8 +24,8 @@ OWEN: Hardin's herders each act alone. Ostrom's communities talk, they watch eac
 MAYA: So it's a well-run laundry room in a block of flats. Residents only. A sign-up sheet everyone can see. Steal a slot once and you get a note on your door, and if you keep doing it you lose your key.
 OWEN: Exactly that. Now press the switch under the slider, the one for village rules. However many cows a family would like, the rules hold it at three, and after thirty years every family still has all three. It's a toy model, so read the shape of the curve and ignore the exact years.
 MAYA: Then her answer to Hardin is that the tragedy needs silence. Once the herders can talk and make rules that stick, they have a way out.
-OWEN: Remember the two of them as a pair. Someone who wants regulation can cite Hardin, and someone who wants local self-government can cite Ostrom, so a good opponent will always supply the half you left out. Your turn again. Leave the village rules off, and find the biggest herd each family can keep without killing the pasture.
-[part: Collective action]
+OWEN: Remember the two of them as a pair. Someone who wants regulation can cite Hardin, and someone who wants local self-government can cite Ostrom, so a good opponent will always supply the half you left out. Now it's your turn. Leave the village rules off, and find the biggest herd each family can keep without killing the pasture.
+[episode: Collective action]
 [try: freeride]
 [card: poli-collective-action]
 OWEN: Forty flats, one broken front door. Somebody has to spend an evening writing to the landlord. Everyone wants that letter sent, and everyone hopes a neighbour will do it.
@@ -37,10 +36,10 @@ OWEN: Sugar in the United States. Import quotas keep the domestic price high. A 
 MAYA: That's about the price of a coffee. Nobody gives up a free evening to protest over a coffee. But in a vote, 300 million beats a few thousand every time.
 OWEN: In a vote, yes. Organising comes before the vote, and organising is the part with a cost. So the small group with a lot at stake beats the enormous group with a little at stake.
 MAYA: What gets a big group moving, then? Unions exist. Charities exist.
-OWEN: Olson's own answer is a selective incentive, which is a benefit only members receive. Think of a discount that comes with your membership card. Social pressure helps, and so does leadership. And people who deal with each other again and again behave differently, as Ostrom's villagers did with their pasture.
+OWEN: Olson's own answer is a selective incentive, which is a benefit only members receive. Think of a discount that comes with your membership card. Social pressure helps, and so does leadership. And people who deal with each other again and again behave differently, because next month they may need a favour back.
 MAYA: So free-riding is a hurdle, and groups do clear it when members get something for turning up, or when they know each other.
 OWEN: The second slider on your screen is that membership card. Here's the exercise. Put the group size at a million, and find the smallest perk that gets you to join.
-[part: The security dilemma]
+[episode: The security dilemma]
 [try: armsrace]
 [card: ir-security-dilemma]
 OWEN: Two countries share a sea. State A fears an attack, so it builds more ships. It means them for defence. State B sees the ships and can't read A's mind, so it builds ships too, just in case. A looks across the water, feels less safe than when it started, and builds again. It's called the security dilemma.
@@ -52,21 +51,21 @@ MAYA: Is there a version where they don't look the same?
 OWEN: Robert Jervis worked on that in 1978. The dilemma weakens when defence can be told apart from attack. Think of your own street. A higher fence tells the neighbours you want to be left alone. A catapult aimed at their kitchen tells them something else. It also weakens when defending is easier than attacking. Hotlines, inspections and arms control help too, because they make intentions easier to read.
 MAYA: Let me argue against you. Some countries really are planning an attack. If I call every build-up a misunderstanding, I'm handing the aggressor an excuse.
 OWEN: That's the best objection there is. The dilemma explains how fear alone can start a spiral. It can't tell you which build-up is fear and which is a plan, so you have to look at the evidence each time. Now you try. Leave fear at seventy. The second slider is how well each side can see that the other is only defending itself. Find the point where the race stops.
-[part: Closing example: the school run]
+[episode: One street, four problems]
 [try: match-ep01]
 [card: game-prisoners-dilemma]
-OWEN: Here's all of it on one street. It's invented, and you may recognise it. Twenty families, one school, ten minutes away on foot. Everyone would like a quiet road where children can walk. But this morning the road is full of cars, so you drive your child, because that feels safer. And your car is one more reason for the next family to drive.
-MAYA: So every parent made the caring choice, and together we built the dangerous road. That's the two prisoners. Driving is the better choice for me whatever the others do, and a street where everyone drives is worse for all of us.
+OWEN: Here's one street with four problems on it. It's invented, and you may recognise it. Twenty families, one school, ten minutes away on foot. Everyone would like a quiet road where children can walk. But this morning the road is full of cars, so you drive your child, because that feels safer. And your car is one more reason for the next family to drive.
+MAYA: So every parent made the caring choice, and together we built the dangerous road. That's the prisoner's dilemma. Driving is the better choice for me whatever the others do, and a street where everyone drives is worse for all of us.
 [card: sys-commons]
-OWEN: Now stand at the school gate. There's room for a few cars to stop. One more hardly matters, so everyone adds one, and by half past eight nobody can move. That's the pasture.
+OWEN: Now stand at the school gate. There's room for a few cars to stop. One more hardly matters, so everyone adds one, and by half past eight nobody can move. Each driver saves two minutes, and everyone shares the jam. That's the tragedy of the commons.
 [card: poli-collective-action]
 MAYA: Couldn't somebody ask the council for a safe crossing?
-OWEN: Somebody could, and it costs a few evenings of forms and meetings. So all twenty families are waiting for one of the others to start. It's the broken front door again.
+OWEN: Somebody could, and it costs a few evenings of forms and meetings. So all twenty families are waiting for one of the others to start, because everyone gets the crossing whether they helped or not. That's the problem of collective action.
 [card: ir-security-dilemma]
 MAYA: And then one family buys a bigger car, just to feel safer.
-OWEN: From the seat of a small one, that looks like a threat, so the next family buys a big one too. Now every car is heavier, and the children on the pavement are in more danger than when it started. One street, all four problems, and you won't find a bad parent anywhere on it.
+OWEN: From the seat of a small one, that looks like a threat, so the next family buys a big one too. Each only wanted to be safe, and each frightened the other. That's the security dilemma. Now every car is heavier, and the children on the pavement are in more danger than when it started. One street, four problems, and you won't find a bad parent anywhere on it.
 MAYA: How does the street get out?
-OWEN: With tools you've already met. These families see each other every morning, so a promise counts for something. They talk, and they start a walking group. One adult walks ten children to school, and the adults take turns on a list everyone can see, like the sheet in the laundry room. And there's something in it for members, because on the days it isn't your turn, you drink your coffee in peace. With ten fewer cars on the road, walking feels safer, so the next family joins. The spiral starts running backwards.
+OWEN: It starts with talking. These families see each other every morning, so a promise counts for something. So they start a walking group. One adult walks ten children to school, and the adults take turns on a list everyone can see. And there's something in it for members, because on the days it isn't your turn, you drink your coffee in peace. With ten fewer cars on the road, walking feels safer, so the next family joins. The spiral starts running backwards.
 MAYA: So when I see a bad result, my first question is whether anyone actually wanted it.
-OWEN: And the second is what would make the sensible choice the good one. Last exercise. There are four short scenes on your screen. Decide which of the four problems each one is.
+OWEN: And the second is what would make the sensible choice the good one. Now it's your turn. There are four short scenes on your screen. Decide which of the four problems each one is.
 MAYA: This was Clue. See you in the next one.

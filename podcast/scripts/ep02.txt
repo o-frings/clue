@@ -1,19 +1,19 @@
-# Episode 02: Why Chance Fools Us
-[part: Base rates]
+# Series 02: Why Chance Fools Us
+[episode: Base rates]
 [try: baserate]
 [card: math-base-rate]
 MAYA: A letter arrives from the clinic. You took a routine test for a rare disease, the test is very accurate, and it came back positive. How worried should you be, Owen?
 OWEN: Very. If the test is that good, I've almost certainly got it.
 MAYA: Let's count people. The dots on your screen are a thousand people who took the same test. The disease is rare, so ten of them are ill, and the test catches all ten. The other 990 are healthy. The test is wrong about five healthy people in every hundred, which sounds small, but five in every hundred of 990 is about fifty people. Those are the coloured dots next to the ten.
 OWEN: So fifty healthy people get the frightening letter, and ten ill people get it. Sixty letters, and only ten of them are true. I went from certain to one in six, and the test didn't change at all.
-MAYA: You just forgot how many healthy people there were. That's chance fooling you, and it's our subject today. I'm Maya, this is Owen, and you're listening to Clue. How common something is to begin with has a name. It's the base rate, and forgetting it is the base-rate fallacy.
+MAYA: You just forgot how many healthy people there were. That's chance fooling you. I'm Maya, this is Owen, and you're listening to Clue. How common something is to begin with has a name. It's the base rate, and forgetting it is the base-rate fallacy.
 OWEN: Then I think I live with one. My smoke alarm has gone off maybe thirty times since I moved in, and every single time it was toast.
 MAYA: And it's a good alarm. It would catch a real fire. But you make toast every morning, and your kitchen almost never burns, so nearly every beep is breakfast.
 OWEN: So should I ignore the letter? Because I'm not ignoring the smoke alarm.
 MAYA: Don't ignore either. One in six is far higher than the one in a hundred you started with, so you go back and get checked. And if you had symptoms before the test, you belong to a group where the disease is more common, and the same letter means much more.
 OWEN: Do doctors get this right?
 MAYA: Often they don't. Kahneman and Tversky showed that even doctors fall for it. Gerd Gigerenzer found something that helps a lot, and we just used it. Count people. Ten out of sixty is easy to see, and percentages hide it. Now it's your turn. The top slider on your screen is how common the illness is. Push it up until a letter is more likely to be right than wrong.
-[part: Bayes' rule]
+[episode: Bayes' rule]
 [try: bayes]
 [card: prob-bayes]
 MAYA: It's three in the morning, and something crashes in your kitchen.
@@ -22,12 +22,12 @@ MAYA: And if you had no cat?
 OWEN: Then I'm sitting up with my heart pounding and my phone in my hand. It's the same noise, though.
 MAYA: The same noise, and two sensible reactions, because you started from different places. What you believed before the crash is called the prior. What you believe after it is the posterior. Bayes' theorem is the rule for getting from one to the other. The crash pushes you from wherever you were standing, and how hard it pushes depends on one question. How much more likely is this noise if there's a burglar than if there's only a cat?
 OWEN: Cats knock things over all the time, so it barely moves me. A man's voice in the kitchen would move me a lot.
-MAYA: That's the theorem, without a single symbol. Now try it with a test. On your screen, an illness that one person in a hundred has. The first positive result moves you from one in a hundred to one in six. Then press the switch that says, test the positives a second time. Your new starting point is one in six. The ten who are ill test positive again, and only about two of the healthy ones do.
+MAYA: That's the theorem, without a single symbol. Now try it with a test. The dots on your screen are a thousand people, and ten of them are ill. The test catches all ten, and it's also wrong about fifty healthy ones. So the first positive result moves you from one in a hundred to one in six. Then press the switch that says, test the positives a second time. Your new starting point is one in six. The ten who are ill test positive again, and only about two of the healthy ones do.
 OWEN: So after two positive tests it's ten out of twelve, about eight in ten. Now I'm worried, and I should be. Yesterday's answer is today's starting point.
 MAYA: Spam filters work like this, word by word. So does medical screening.
 OWEN: What would an opponent say?
 MAYA: They'd ask where your starting point came from. With a disease you can count cases. With a question like whether a new business will survive, two careful people can start in different places, see the same evidence, and still disagree. So the rule tells you how to move, and you still have to defend where you began. Here's your exercise. Keep the illness at one in a hundred and switch the second test on. Then use the false alarm slider to find out how good the test has to be before two positives make you nine in ten sure.
-[part: The law of large numbers]
+[episode: The law of large numbers]
 [try: coinrun]
 [card: stat-lln]
 MAYA: You're at a funfair, at the machine with the claw and the toy bear. You've lost nine times. There are two euros left in your hand.
@@ -41,33 +41,33 @@ OWEN: And under the picture it gives the longest run. Seven of the same side in 
 MAYA: That's what plain luck looks like, and most people don't expect it. One warning, though. All of this assumes that each go is separate and the chances stay the same. If the claw has been loosened to make you lose, nine losses are a clue about the machine, so let the evidence move you, and walk away.
 OWEN: Fair enough. The bear stays there.
 MAYA: Now see for yourself how wild luck can look. Keep it at a hundred flips, and press Flip again until you get eight or more of the same side in a row. Count how many goes you need.
-[part: Genetic drift]
+[episode: Genetic drift]
 [try: drift]
 [card: bio-genetic-drift]
 MAYA: A small village on an island. Twenty people, and two of them are called Marlow. One Marlow moves away, and the other has no children. The name disappears, and there was nothing wrong with it.
 OWEN: And in a city?
-MAYA: In a city, hundreds of families carry that name. Some lose it while others pass it on, so the name survives, because the luck averages out. It's salt again. The village is the cup of soup, and the city is the bathtub. Genes do the same thing. Which gene reaches the next generation depends partly on who happens to have children. Biologists call it genetic drift. In a small population it can wipe out a gene, or give it to everyone, however useful or useless the gene is.
+MAYA: In a city, hundreds of families carry that name. Some lose it while others pass it on, so the name survives, because the luck averages out. A spoonful of salt ruins a cup of soup, and in a bathtub you'd never taste it. The village is the cup, and the city is the bathtub. Genes do the same thing. Which gene reaches the next generation depends partly on who happens to have children. Biologists call it genetic drift. In a small population it can wipe out a gene, or give it to everyone, however useful or useless the gene is.
 OWEN: I thought evolution was survival of the fittest.
 MAYA: That's half of it. Natural selection favours genes that help. Drift is the luck of the draw, and it runs all the time alongside selection. Motoo Kimura argued that much of the change we see in molecules is drift.
 OWEN: So if I see an odd feature on an animal, I can't just invent a reason for it.
 MAYA: Right. It may have helped its ancestors, or it may be a Marlow, only the lucky way round. Look at your screen. Twelve populations of twenty, and every one starts with the gene in half its members. In five of them, everybody ends up carrying it. In four, it's gone. Nothing about the gene made that happen. Press Run it again, and the numbers change.
 OWEN: Give me the objection.
 MAYA: Telling drift from selection in a real animal is hard work. Luck explains a lot, and you still have to check whether it explains your case. Your turn. The slider sets the size of the population. Find the smallest size at which luck no longer decides any of the twelve.
-[part: Closing example: one office]
+[episode: One office, four tricks of chance]
 [try: match-ep02]
 [card: math-base-rate]
-MAYA: Here's all of it in one office. Ten people, and everyone in it is invented. On Monday morning Sam's watch buzzes. Possible heart problem. Sam goes white, and everybody gathers round the desk. So count people first. Say a thousand healthy-looking people wear that watch, ten of them have the problem, and the watch buzzes for all ten. It also buzzes by mistake for about fifty others.
-OWEN: It's the letter from the clinic. One in six. So Sam breathes out, and still picks up the phone.
+MAYA: Here's one office where chance plays four tricks. Ten people, and all of them are invented. On Monday morning Sam's watch buzzes. Possible heart problem. Sam goes white, and everybody gathers round the desk. So count people first. Say a thousand healthy-looking people wear that watch, ten of them have the problem, and the watch buzzes for all ten. It also buzzes by mistake for about fifty others.
+OWEN: So sixty watches buzz, and only ten of them are right. One in six. The problem is rare to begin with, and that's the base rate. So Sam breathes out, and still picks up the phone.
 [card: prob-bayes]
-MAYA: The doctor asks some questions and runs a proper test. It comes back clear. So Sam started at one in a hundred, the watch pushed it up to one in six, and the doctor's test pushed it back down. Same person, three different worries, and each one was sensible at the time.
+MAYA: The doctor asks some questions and runs a proper test. It comes back clear. So Sam started at one in a hundred, the watch pushed it up to one in six, and the doctor's test pushed it back down. Same person, three different worries, and each one was sensible at the time. Moving your belief with every new piece of evidence is Bayes' rule.
 [card: stat-lln]
 OWEN: And after a night like that, Sam can't sleep.
-MAYA: So Priya recommends ginger tea. She drank it three evenings running and slept beautifully each time. Three nights are three reviews from the owner's cousins. Priya may even be right about the tea. She'd need a lot more nights, some with the tea and some without, before the luck washed out.
+MAYA: So Priya recommends ginger tea. She drank it three evenings running and slept beautifully each time. Three nights are a tiny sample, and an average only settles after many. That's the law of large numbers. Priya may even be right about the tea. She'd need a lot more nights, some with the tea and some without, before the luck washed out.
 [card: bio-genetic-drift]
 OWEN: But I bet they all drink it now.
-MAYA: Here's what happens. Half the office starts on ginger and half on mint. Both are perfectly nice. People leave, and each new person copies whoever sits nearby. Two years later, all ten drink ginger. And somebody tells the new starter that ginger won because it's better for concentration. In an office of ten, one of the two teas was going to take over, and luck picked which. In a company of ten thousand, you'd still find both in the kitchen.
+MAYA: Here's what happens. Half the office starts on ginger and half on mint. Both are perfectly nice. People leave, and each new person copies whoever sits nearby. Two years later, all ten drink ginger. And somebody tells the new starter that ginger won because it's better for concentration. In an office of ten, one of the two teas was going to take over, and luck picked which. When it happens to genes in a small population, it's called genetic drift. In a company of ten thousand, you'd still find both in the kitchen.
 OWEN: So in one office, luck frightened Sam, convinced Priya, and chose the tea. And each time there was a story ready to explain it.
 MAYA: That's how chance fools us. We're very good at stories, and luck never introduces itself.
 OWEN: What do I do on Monday morning, then, when my own watch buzzes?
-MAYA: Ask three things. How common is this to begin with? How much should this one piece of news move me? And how many times have I actually seen it happen? Last exercise. There are four short scenes on your screen. Decide which of the four ideas each one shows.
-OWEN: Count the people, mind where you started, and don't trust the cup until you've seen the bathtub. This was Clue. See you in the next one.
+MAYA: Ask three things. How common is this to begin with? How much should this one piece of news move me? And how many times have I actually seen it happen? Now it's your turn. There are four short scenes on your screen. Decide which of the four ideas each one shows.
+OWEN: Count the people, mind where you started, and don't build a story on three good nights. This was Clue. See you in the next one.

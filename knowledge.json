@@ -5240,7 +5240,7 @@
         {
           "type": "plot",
           "kind": "coinrun",
-          "caption": "A simulated fair coin. The share of heads settles near half, and long runs of one side turn up along the way."
+          "caption": "One simulated fair coin. Each mark on the lower axis is ten times the one before. At any point, about 19 in 20 fair coins are inside the shaded funnel."
         }
       ],
       "example": "You and a flatmate toss a coin each night for who does the dishes. After five losses in a row you feel owed a win, but tonight's toss is still fifty-fifty. Over a whole year the split will come close to half, because hundreds of fair tosses swamp one bad week."
