@@ -2,3 +2,7 @@
 # one-off knowledge-base builder scripts (not part of the app)
 batch_*.py
 add_*.py
+
+# podcast voice parts (rebuilt on demand)
+podcast/.parts/
+podcast/audio/*-sample.mp3

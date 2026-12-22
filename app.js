@@ -13,7 +13,7 @@ const escRe = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const truncate = (s,n) => { s=String(s==null?'':s); return s.length>n ? s.slice(0,n-1).trimEnd()+'…' : s; };
 const DAY = 86400000;
 const clamp = (v,a,b)=> v<a?a:(v>b?b:v);
-const BUILD = "v149";   // bumped each deploy; shown in the error banner so we know the running build
+const BUILD = "v150";   // bumped each deploy; shown in the error banner so we know the running build
 // visible on-screen error reporter — surfaces a real, actionable error (auto-dismisses)
 let __errBanner=null, __errSeen=new Set(), __errT=null;
 function showError(msg){
@@ -696,7 +696,8 @@ function layersOf(c){
 }
 function teaser(c){ return c.fact || c.title || ''; }
 // 'date' card kind: a date to remember. `when` (free text like "14 Jul 1789") overrides `year`.
-function cardDate(c){ return c.when || (c.year? String(c.year):''); }
+function yearText(y){ return +y<0 ? Math.abs(+y)+' BC' : String(y); }
+function cardDate(c){ return c.when || (c.year? yearText(c.year):''); }
 // a card's quiz can be a single {q,choices,answer} or an array of them; pickQuiz rotates daily
 function cardQuizzes(c){ const q=c&&c.quiz; return Array.isArray(q)?q.filter(Boolean):(q?[q]:[]); }
 function pickQuiz(c){ const qs=cardQuizzes(c); return qs.length? qs[hashStr(c.id+todayStr())%qs.length] : null; }
@@ -849,7 +850,7 @@ function cardSources(c){
 }
 function cardSourceText(c){ return cardSources(c).map(s=>(s.who||'')+' '+(s.title||'')).join(' '); }
 function fmtSource(s){
-  const bits=[]; if(s.who) bits.push(esc(s.who)); if(s.year) bits.push(s.year);
+  const bits=[]; if(s.who) bits.push(esc(s.who)); if(s.year) bits.push(yearText(s.year));
   let txt=bits.join(', '); if(s.title) txt+= (txt?' — ':'')+'<i>'+esc(s.title)+'</i>'; if(s.where) txt+=', '+esc(s.where);
   if(s.url) txt='<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+txt+'</a>';
   if(s.strength) txt+=' <span class="ksrcstr">· '+esc(s.strength)+'</span>';
@@ -1018,6 +1019,7 @@ function renderViz(root){
   });
 }
 function buildViz(fig, spec){
+  if(window.FIGS && FIGS[spec.kind]) return FIGS[spec.kind](fig, spec);   // interactive figures and maps: figures.js
   const svg=svgEl('svg',{viewBox:'0 0 '+VZ_W+' '+VZ_H,class:'kvizsvg',role:'img','aria-label':(spec.caption||('graph: '+(spec.kind||'plot')))});
   const plot=svgEl('g',{}); svg.appendChild(plot);
   // controls/state
@@ -1288,7 +1290,9 @@ function drawViz(g, spec, st, readout){
     const ncol=Math.max(1,...N.map(n=>(n.col||0)+1)), nrow=Math.max(1,...N.map(n=>(n.row||0)+1));
     const padL=12,padR=12,padT=16,padB=16, cw=(VZ_W-padL-padR)/ncol, chh=(VZ_H-padT-padB)/nrow;
     const bw=Math.min(cw-12, 132), bh=Math.min(chh-14, 46);
-    const P=N.map(n=>[padL+((n.col||0)+0.5)*cw, padT+((n.row||0)+0.5)*chh]);
+    const rowH=nrow===1?bh+14:chh;                  // a single row needs no tall empty frame
+    const P=N.map(n=>[padL+((n.col||0)+0.5)*cw, padT+((n.row||0)+0.5)*rowH]);
+    if(nrow===1&&g.ownerSVGElement) g.ownerSVGElement.setAttribute('viewBox','0 0 '+VZ_W+' '+(padT+padB+rowH).toFixed(0));
     const wrap=(s,mx)=>{ const out=[]; let cur=''; String(s).split(/\s+/).forEach(w=>{
       if((cur+' '+w).trim().length>mx){ if(cur) out.push(cur); cur=w; } else cur=(cur+' '+w).trim(); });
       if(cur) out.push(cur); return out.slice(0,2); };
@@ -1368,10 +1372,16 @@ function quizSolution(qz){ const t=quizType(qz);
   if(t==='mc') return (qz.choices&&qz.choices[qz.answer])||'';
   if(t==='num') return String(qz.answer)+(qz.unit?(' '+qz.unit):'');
   return String(qz.answer); }
+// Options are shown in a shuffled order that is stable for the day, so the redraw after answering keeps them in
+// place. data-i and st.resp stay indices into qz.choices; only the display order changes.
+function optionOrder(qz){ const day=todayStr(), key=i=>hashStr(day+'|'+(qz.q||'')+'|'+i+'|'+qz.choices[i]+'|');
+  return (qz.choices||[]).map((_,i)=>i).sort((a,b)=>key(a)-key(b)||a-b); }
+// true when the right option is the longest one, which lets a reader guess it without knowing the card
+function lengthGivesAway(qz){ if(quizType(qz)!=='mc') return false; const n=qz.choices.map(c=>String(c).length); return n[qz.answer]>Math.max(...n.filter((_,i)=>i!==qz.answer)); }
 // the answer area HTML. st={done, resp, correct}. The input (num/detail) carries id="qzInput".
 function quizFieldHtml(qz, st){
   st=st||{}; const t=quizType(qz);
-  if(t==='mc'){ return '<div class="quizopts">'+(qz.choices||[]).map((opt,i)=>{ let cls='quizopt', mark='';
+  if(t==='mc'){ return '<div class="quizopts">'+optionOrder(qz).map(i=>{ const opt=qz.choices[i]; let cls='quizopt', mark='';
       if(st.done){ if(i===qz.answer){cls+=' correct'; mark='<span class="qmark">✓</span>';} else if(i===st.resp){cls+=' wrong'; mark='<span class="qmark">✕</span>';} else cls+=' muted'; }
       return '<button class="'+cls+'" data-i="'+i+'"'+(st.done?' disabled':'')+'>'+esc(opt)+mark+'</button>'; }).join('')+'</div>'; }
   const isNum=t==='num', ph=isNum?(qz.unit?('a number ('+esc(qz.unit)+')'):'Type a number'):'Type your answer';
@@ -1424,7 +1434,8 @@ function renderDone(){
 // from a field and, on passing (≥70%), "tests you out" of that level — certifying the degree. The
 // placement test is the same machinery sampled across many fields, to seed where you start.
 let examState=null;
-function quizForCard(cid, salt){ const qs=cardQuizzes(byId[cid]); return qs.length? qs[(hashStr(cid+(salt||''))>>>0)%qs.length] : null; }
+// exams and placement prefer questions whose right answer cannot be guessed from its length
+function quizForCard(cid, salt){ let qs=cardQuizzes(byId[cid]); const fair=qs.filter(q=>!lengthGivesAway(q)); if(fair.length) qs=fair; return qs.length? qs[(hashStr(cid+(salt||''))>>>0)%qs.length] : null; }
 // the next level a field hasn't mastered yet (the one an exam would certify); null if fully mastered
 function nextExamLevel(fid){ const counts=levelsInField(fid); const present=Object.keys(counts).map(Number).sort((a,b)=>a-b);
   for(const L of present){ if(learnedAtLevel(fid,L) < Math.ceil(0.7*counts[L])) return L; } return null; }
@@ -1579,10 +1590,11 @@ function feedCandidates(){
   return out;
 }
 function renderFeed(){
-  $("feedSub").textContent = greeting()+" — what do you want to understand today?  ·  "+BUILD;
+  $("feedSub").textContent = greeting()+". What do you want to understand today?";
   feedShown=FEED_PAGE;
   renderFeedFilter(); renderFeedStatus(); renderFeedList();
 }
+function renderPodHome(){ if(typeof POD!=='undefined') safe(POD.renderHome,'podcast'); }
 function renderFeedStatus(){
   document.querySelectorAll("#feedStatus .s").forEach(s=>{
     s.classList.toggle("active", s.dataset.s===feedStatus);
@@ -1634,7 +1646,7 @@ function feedCardHtml(c, featured){
     '<div class="fctitle">'+esc(c.title)+'</div>'+
     '<div class="fchook">'+esc(teaser(c))+'</div>'+
     (locks.length?('<div class="fclock">'+ICON.lock+'Not yet unlocked · builds on '+esc(locks.map(p=>p.title).join(', '))+'</div>'):'')+
-    '<div class="fcfoot"><span class="fcdepth">▽ '+depthN+' level'+(depthN===1?'':'s')+'</span>'+
+    '<div class="fcfoot"><span class="fcdepth">▽ '+depthN+' level'+(depthN===1?'':'s')+(window.figBadge&&figBadge(c)?'<span class="fcfig">'+figBadge(c)+'</span>':'')+'</span>'+
       '<span class="fcstate '+st.cls+'">'+st.txt+'</span></div>'+
     '</button>';
 }
@@ -1685,6 +1697,7 @@ function feedQuizHtml(c, qz){
   '</div>';
 }
 function renderFeedList(){
+  renderPodHome();
   const { items, order }=buildFeedItems();
   feedOrder=order;
   if(!items.length){
@@ -1790,15 +1803,20 @@ function renderReader(){
   $("rdProg").innerHTML=Array.from({length:total},(_,i)=>'<span class="rddot'+(i<rdRevealed?' on':'')+'"></span>').join('');
   $("rdSave").classList.toggle("on",(settings.saved||[]).includes(rdId));
 
-  let body='<div class="rdField" style="--fc:'+col+'">'+(fl.icon?esc(fl.icon)+' ':'')+esc(fl.label||'')+(c.kind!=='date'&&c.year?(' · '+c.year):'')+'</div>';
+  let body='<div class="rdField" style="--fc:'+col+'">'+(fl.icon?esc(fl.icon)+' ':'')+esc(fl.label||'')+(c.kind!=='date'&&c.year?(' · '+yearText(c.year)):'')+'</div>';
   if(c.kind==='date') body+='<div class="rddate" style="--fc:'+col+'">'+esc(cardDate(c))+'</div>';
   body+='<h1 class="rdTitle">'+esc(c.title)+'</h1>';
   if(isNew(rdId) && !prereqsMet(c)){ const lk=lockedBy(c);
-    body+='<div class="rdlocked">'+ICON.lock+'<div class="rdlockedtxt"><div class="rdlockedrow">'+lk.map(p=>cardLinkChip(p.id,true)).join('')+'</div><div class="rdlockednote">Builds on the above — best learned first, but read on if you like.</div></div></div>'; }
+    body+='<div class="rdlocked"><span class="rdlockednote">Builds on</span>'+lk.map(p=>cardLinkChip(p.id,false)).join('')+'</div>'; }
+  if(typeof POD!=='undefined') body+=POD.chip(rdId);
+  // a figure sits right under the one-line gist; equations wait until the words have introduced them
+  const isEq=m=>m&&m.type==='equation', media=Array.isArray(c.media)?c.media:[], fh=mediaHtml({media:media.filter(m=>!isEq(m))}), eh=mediaHtml({media:media.filter(isEq)});
+  const figs=fh?'<div class="rdMedia rdFig" data-card="'+esc(rdId)+'">'+fh+'</div>':'';
+  const ex=c.example?'<div class="rdExample"><div class="rdLabel">In everyday life</div><p>'+esc(c.example)+'</p></div>':'';
   for(let i=0;i<Math.min(rdRevealed,L);i++){ const l=layers[i];
-    body+='<div class="rdLayer d-'+esc(l.d||'')+'"><div class="rdLabel">'+esc(l.t||'')+'</div>'+paras(l.body||'')+'</div>'; }
-  // figures & equations are core to the concept — show them straight away, not behind the final peel
-  const mh=mediaHtml(c); if(mh) body+='<div class="rdMedia">'+mh+'</div>';
+    body+='<div class="rdLayer d-'+esc(l.d||'')+'"><div class="rdLabel">'+esc(l.t||'')+'</div>'+paras(l.body||'')+'</div>'; if(i===0) body+=figs; if(i===Math.min(1,L-1)&&c.example) body+=ex; }
+  if(!L) body+=figs;
+  if(eh) body+='<div class="rdMedia">'+eh+'</div>';
   // "Use it / contest it" gets its own peel, separate from the explanatory text
   if(hasUC && rdRevealed>=L+1) body+='<div class="rdEnd">'+debateBox(c)+'</div>';
   // final peel: source, related, quiz, actions
@@ -1809,9 +1827,11 @@ function renderReader(){
     else body+='<div class="rddone">'+(isLearned(rdId)?('✓ In your deck · next review '+relDue(progress[rdId].due)):'In progress')+'</div>';
     body+='<div class="rdnav"><button class="btn plain sm" id="rdPrev">‹ Prev</button><button class="btn plain sm" id="rdNext">Next ›</button></div>';
   }
+  const keep=$("rdBody").querySelector('.rdFig');                  // peeling a layer must not reset a figure in use
   $("rdBody").innerHTML=body;
+  const slot=$("rdBody").querySelector('.rdFig'); if(keep&&slot&&keep.dataset.card===rdId) slot.replaceWith(keep);
   // tap anywhere on the card to peel the next layer (links / buttons excepted)
-  $("rdBody").onclick = (rdRevealed<total) ? (e=>{ if(rdSwiping||e.target.closest('a')||e.target.closest('button')||e.target.closest('.kviz')) return; rdRevealed++; renderReader(); }) : null;
+  $("rdBody").onclick = (rdRevealed<total) ? (e=>{ if(rdSwiping||e.target.closest('a')||e.target.closest('button')||e.target.closest('.rdFig')) return; rdRevealed++; renderReader(); }) : null;
   renderMath($("rdBody"));
   renderViz($("rdBody"));
   decorateGlossary($("rdBody"));
@@ -1822,6 +1842,7 @@ function renderReader(){
     ? '<button class="btn wide rddeeper" id="rdDeeper"><span>'+(rdRevealed>=L?'Reveal':'Go deeper')+'</span><span class="rddsub">'+esc(stepTitle(rdRevealed))+' · '+(rdRevealed+1)+' of '+total+'</span></button>'
     : '';
   const dp=$("rdDeeper"); if(dp) dp.onclick=()=>{ rdRevealed++; renderReader(); };
+  const pc=$("rdBody").querySelector('.podchip'); if(pc) pc.onclick=(e)=>{ e.stopPropagation(); POD.open(pc.dataset.ep,+pc.dataset.at,true); };
   const lr=$("rdLearn"); if(lr) lr.onclick=()=>{ schedule(rdId,2,true); persistAll(); toast("Added to your web — "+esc(c.title)); renderReader(); };
   const nn=$("rdNext"); if(nn) nn.onclick=readerNext;
   const pv=$("rdPrev"); if(pv) pv.onclick=readerPrev;
@@ -2046,7 +2067,7 @@ function renderSpar(m){
       } else {
         const triedC=rc.tries.filter(t=>t.choice!=null).map(t=>t.choice);
         html+='<div class="sparmovetip">Pick the right one</div><div class="quizopts">'+
-          rec.choices.map((ch,ci)=> triedC.indexOf(ci)>=0?'':'<button class="quizopt rcopt" data-c="'+ci+'">'+esc(ch)+'</button>').join('')+'</div>';
+          optionOrder({q:rec.demand,choices:rec.choices}).map(ci=> triedC.indexOf(ci)>=0?'':'<button class="quizopt rcopt" data-c="'+ci+'">'+esc(rec.choices[ci])+'</button>').join('')+'</div>';
       }
       html+='</div>';
     } }
@@ -2739,7 +2760,7 @@ function wireSettings(){
 }
 function renderAbout(){ $("aboutBody").innerHTML='<p style="font-size:14px;color:var(--l2);line-height:1.55;margin:14px 0;">'+
   '<b>Clue</b> is a place to follow ideas as far as you like. Scroll the feed, pull a thread, and watch your web of understanding grow — no streaks, no targets, no homework. What you learn quietly resurfaces so it sticks, and you can assemble the facts into a case in Debate mode.</p>'+
-  '<p style="font-size:14px;color:var(--l2);line-height:1.55;">'+KN.cards.length+' cards across '+KN.fields.length+' fields in this build. Content is a curated seed — verify and expand it in <b>knowledge.json</b>.</p>'; }
+  '<p style="font-size:14px;color:var(--l2);line-height:1.55;">'+KN.cards.length+' cards across '+KN.fields.length+' fields in this build ('+BUILD+'). Content is a curated seed — verify and expand it in <b>knowledge.json</b>.</p>'; }
 async function doExport(){ const blob=new Blob([JSON.stringify({ _app:"clue", _v:1, when:new Date().toISOString(), settings, progress },null,2)],{type:"application/json"});
   const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download="debate-backup-"+todayStr()+".json"; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1000); toast("Backup downloaded"); }
 function doImport(e){ const f=e.target.files&&e.target.files[0]; if(!f) return; const r=new FileReader();
@@ -2984,7 +3005,7 @@ async function init(){
   // and auto-opening the immersive reader — pushed iOS Safari past its memory limit (a fatal
   // "a problem repeatedly occurred" renderer crash). Web/Me/Debate now render lazily on first
   // open (showTab already wraps those in safe()), so the load path is just the lightweight feed.
-  safe(renderFeed,'feed'); safe(updateRotateGuard,'rotate');
+  safe(renderFeed,'feed'); safe(updateRotateGuard,'rotate'); if(typeof POD!=='undefined') POD.load();
   if(ok && !settings.onboarded){ renderOnboarding(1); $("onboardWrap").classList.add("show"); }
   hideSplash();
 }

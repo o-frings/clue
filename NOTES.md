@@ -58,6 +58,14 @@ updates the day-streak and the activity map on the first action of each day.
 use 2× attribute resolution scaled down by CSS for crispness — no devicePixelRatio
 juggling. Colours pulled from CSS custom properties at draw time (theme-aware).
 
+## Figures, maps, podcast (v150)
+
+- `figures.js` — interactive figures and maps, one function per `kind` in `window.FIGS`; `buildViz()` hands over to it. A card uses one with `media:[{type:'plot', kind:'dilemma', caption}]`. Kinds: dilemma, commons, freeride, armsrace, drift, superpose, twoslit, islm, tiles, screening (false alarms among 1,000 people), coinrun (coin flips), map (`map:'hu'|'hormuz'|'malacca'|'sykes'`).
+- `maps.json` — prepared outlines from Natural Earth (public domain), de facto borders.
+- `podcast.js` plus `podcast/` — the player, scripts and builder; see `podcast/README.md`. `sw.js` serves saved episodes from the `clue-audio` cache, which survives version bumps.
+- Quiz options are shuffled at display time by `optionOrder()`; `answer` stays the index into `choices`. Write wrong answers about as long as the right one: `lengthGivesAway()` keeps guessable questions out of exams where a card has another.
+- `example` on a card (593 cards) is an everyday example of 18 to 60 words, shown as "In everyday life" after the second layer. Write one for every new abstract concept.
+
 ## Dormant cloud (`SUPA` in app.js)
 
 Blank keys ⇒ `cloudConfigured()` false ⇒ everything local, the Account panel says

@@ -9,8 +9,10 @@
  * new service worker; the new SW then re-fetches the shell with cache:"reload" and deletes the old
  * cache on activate, so the update lands on next open.
  */
-const CACHE = "clue-v149";
-const SHELL = ["./", "./index.html", "./app.css", "./app.js", "./manifest.webmanifest", "./icon-1024.png", "./knowledge.json", "./evidence.json", "./glossary.json"];
+const CACHE = "clue-v150";
+const SHELL = ["./", "./index.html", "./app.css", "./app.js", "./figures.js", "./podcast.js", "./maps.json", "./podcast/index.json", "./manifest.webmanifest", "./icon-1024.png", "./knowledge.json", "./evidence.json", "./glossary.json"];
+// episodes the listener chose to keep offline (podcast.js writes them); survives version bumps
+const AUDIO = "clue-audio";
 // the big data files: serve cache-first (no per-load re-download); refreshed on each version bump
 const DATA = /\/(knowledge|evidence|glossary)\.json(\?|$)/;
 
@@ -28,7 +30,7 @@ self.addEventListener("install", (e) => {
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== AUDIO).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -36,6 +38,20 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
+  // Episodes: the saved copy if there is one, else straight from the network (never cached implicitly).
+  // Safari asks for audio in byte ranges and rejects a plain 200, so ranges are cut from the saved file.
+  if (/\/podcast\/audio\//.test(req.url)) {
+    e.respondWith(caches.open(AUDIO).then((c) => c.match(req.url)).then(async (hit) => {
+      if (!hit) return fetch(req);
+      const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get("range") || "");
+      if (!m || (!m[1] && !m[2])) return hit;
+      const b = await hit.blob(), n = b.size;
+      const from = m[1] ? +m[1] : Math.max(0, n - +m[2]), to = m[1] && m[2] ? Math.min(+m[2], n - 1) : n - 1;
+      if (from >= n || from > to) return new Response(null, { status: 416, headers: { "Content-Range": "bytes */" + n } });
+      return new Response(b.slice(from, to + 1), { status: 206, headers: { "Content-Type": "audio/mpeg", "Accept-Ranges": "bytes", "Content-Range": "bytes " + from + "-" + to + "/" + n, "Content-Length": String(to - from + 1) } });
+    }));
+    return;
+  }
   // Third-party libs we want available offline (KaTeX): cache-first, best-effort.
   // Opaque cross-origin responses can't be inspected, so just cache whatever comes back.
   if (/\/katex@/.test(req.url)) {

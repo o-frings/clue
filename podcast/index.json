@@ -1,0 +1,938 @@
+{
+ "episodes": [
+  {
+   "id": "ep01",
+   "title": "Why Sensible People Get Bad Outcomes",
+   "sample": false,
+   "audio": "podcast/audio/ep01.mp3",
+   "bytes": 3698352,
+   "dur": 616.4,
+   "v": "91c4a9e4",
+   "cards": [
+    "game-prisoners-dilemma",
+    "sys-commons",
+    "poli-collective-action",
+    "ir-security-dilemma"
+   ],
+   "turns": [
+    {
+     "s": "Owen",
+     "t": "Two suspects sit in separate rooms. Each can stay silent or betray the other, and the price is years of your life. If you both stay silent, you each serve one year. If you both betray, you each serve two. And if only one of you betrays, that one walks free today, and the other serves three years.",
+     "card": "game-prisoners-dilemma",
+     "at": 0.0
+    },
+    {
+     "s": "Maya",
+     "t": "Let me try. Say my partner stays silent. If I stay silent too, I lose a year. If I betray, I sleep in my own bed tonight. So I betray.",
+     "card": "game-prisoners-dilemma",
+     "at": 17.47
+    },
+    {
+     "s": "Owen",
+     "t": "And if your partner betrays you?",
+     "card": "game-prisoners-dilemma",
+     "at": 28.03
+    },
+    {
+     "s": "Maya",
+     "t": "Then silence costs me three years and betraying costs me two. I betray again. Whatever they do, betraying gets me home sooner.",
+     "card": "game-prisoners-dilemma",
+     "at": 30.14
+    },
+    {
+     "s": "Owen",
+     "t": "Your partner thinks the same way. You both betray, and you both serve two years. If you had both kept quiet, you would be home after one.",
+     "card": "game-prisoners-dilemma",
+     "at": 39.26
+    },
+    {
+     "s": "Maya",
+     "t": "So nobody made a mistake, and being clever cost each of us a whole extra year.",
+     "card": "game-prisoners-dilemma",
+     "at": 47.54
+    },
+    {
+     "s": "Owen",
+     "t": "Good for each, bad for all. That's the pattern in all four cases today. I'm Owen, this is Maya, and you're listening to Clue.",
+     "card": "game-prisoners-dilemma",
+     "at": 53.14
+    },
+    {
+     "s": "Maya",
+     "t": "Where would I meet it outside a police station?",
+     "card": "game-prisoners-dilemma",
+     "at": 61.01
+    },
+    {
+     "s": "Owen",
+     "t": "Picture two cafés on one street, both selling coffee for three euros. One drops to two fifty to win customers, so the other follows. A week later each has its old customers back, and both earn less on every cup.",
+     "card": "game-prisoners-dilemma",
+     "at": 63.77
+    },
+    {
+     "s": "Maya",
+     "t": "And neither dares to be the first to put the price back up, because then you're standing there alone with the expensive coffee. People do cooperate, though. I don't betray my neighbours every morning.",
+     "card": "game-prisoners-dilemma",
+     "at": 77.04
+    },
+    {
+     "s": "Owen",
+     "t": "And that's the strongest objection. You'll meet your neighbours again tomorrow, and if you let them down, nobody waters your plants in August. Real life is rarely one round between strangers, and repetition, reputation and talking can all rescue cooperation.",
+     "card": "game-prisoners-dilemma",
+     "at": 88.37
+    },
+    {
+     "s": "Maya",
+     "t": "So the trap bites hardest when it's one round, with no names and no conversation.",
+     "card": "game-prisoners-dilemma",
+     "at": 103.27
+    },
+    {
+     "s": "Owen",
+     "t": "Now a village with a shared pasture. Each family keeps all the milk from one more cow. The price is a little less grass, and the whole village shares that.",
+     "card": "sys-commons",
+     "at": 108.89
+    },
+    {
+     "s": "Maya",
+     "t": "So I get more milk on my table, and I barely notice the missing grass. And all my neighbours are thinking the same.",
+     "card": "sys-commons",
+     "at": 117.72
+    },
+    {
+     "s": "Owen",
+     "t": "Until the grass is gone, and nobody can keep a single cow.",
+     "card": "sys-commons",
+     "at": 124.99
+    },
+    {
+     "s": "Maya",
+     "t": "That's the shared kitchen at work. Everyone leaves just one cup in the sink, and by Friday there isn't a clean cup in the building.",
+     "card": "sys-commons",
+     "at": 129.05
+    },
+    {
+     "s": "Owen",
+     "t": "Same pattern. The clean cups are the grass. In 1968, Hardin argued that a shared pasture is doomed for exactly this reason.",
+     "card": "sys-commons",
+     "at": 137.21
+    },
+    {
+     "s": "Maya",
+     "t": "Is that what always happens to real pastures?",
+     "card": "sys-commons",
+     "at": 146.14
+    },
+    {
+     "s": "Owen",
+     "t": "No. Elinor Ostrom documented many places where it didn't. Alpine pastures in Switzerland, irrigation networks in Spain, village forests in Japan. Communities there kept a shared resource going under rules they wrote themselves. She won the Nobel in 2009.",
+     "card": "sys-commons",
+     "at": 149.06
+    },
+    {
+     "s": "Maya",
+     "t": "What did they have that Hardin's herders didn't?",
+     "card": "sys-commons",
+     "at": 165.6
+    },
+    {
+     "s": "Owen",
+     "t": "Hardin's herders each act alone. Ostrom's communities talk, they watch each other, and the penalties grow if someone keeps cheating. They also have clear boundaries on who may use the resource at all.",
+     "card": "sys-commons",
+     "at": 168.26
+    },
+    {
+     "s": "Maya",
+     "t": "So it's a well-run laundry room in a block of flats. Residents only. A sign-up sheet everyone can see. Steal a slot once and you get a note on your door, and if you keep doing it you lose your key.",
+     "card": "sys-commons",
+     "at": 179.28
+    },
+    {
+     "s": "Owen",
+     "t": "That's all three of those rules in one laundry room.",
+     "card": "sys-commons",
+     "at": 191.66
+    },
+    {
+     "s": "Maya",
+     "t": "Then her answer to Hardin is that the tragedy needs silence. Once the herders can talk and make rules that stick, they have a way out.",
+     "card": "sys-commons",
+     "at": 194.64
+    },
+    {
+     "s": "Owen",
+     "t": "That's it. On your screen, give each family five cows and watch the grass run out. Then switch the village rules on, and every family still has its three cows after thirty years. It's a toy model, so read the shape of the curve and ignore the exact years.",
+     "card": "sys-commons",
+     "at": 203.04
+    },
+    {
+     "s": "Maya",
+     "t": "This one sounds useful in an argument, because both sides can claim it.",
+     "card": "sys-commons",
+     "at": 217.92
+    },
+    {
+     "s": "Owen",
+     "t": "It is. Someone who wants regulation can cite Hardin, and someone who wants local self-government can cite Ostrom. If you use it, give both halves, because a good opponent will supply the missing one.",
+     "card": "sys-commons",
+     "at": 222.6
+    },
+    {
+     "s": "Maya",
+     "t": "Then I'll remember them as a pair.",
+     "card": "sys-commons",
+     "at": 234.55
+    },
+    {
+     "s": "Owen",
+     "t": "Forty flats, one broken front door. Somebody has to spend an evening writing to the landlord. Everyone wants that letter sent, and everyone hopes a neighbour will do it.",
+     "card": "poli-collective-action",
+     "at": 236.88
+    },
+    {
+     "s": "Maya",
+     "t": "I have lived in that building. I get the new door whether I write the letter or watch television.",
+     "card": "poli-collective-action",
+     "at": 246.5
+    },
+    {
+     "s": "Owen",
+     "t": "Mancur Olson described it in 1965. Every member of a group would gain if the group acted, and a large group will often do nothing. If you're one of millions, your own effort makes no visible difference. So you wait for the others, and the others are waiting for you.",
+     "card": "poli-collective-action",
+     "at": 252.46
+    },
+    {
+     "s": "Maya",
+     "t": "Give me a big one.",
+     "card": "poli-collective-action",
+     "at": 267.72
+    },
+    {
+     "s": "Owen",
+     "t": "Sugar in the United States. Import quotas keep the domestic price high. A few thousand producers each gain a lot from that, so they organise and lobby hard. More than 300 million consumers each lose a few dollars a year.",
+     "card": "poli-collective-action",
+     "at": 269.83
+    },
+    {
+     "s": "Maya",
+     "t": "That's about the price of a coffee. Nobody gives up a free evening to protest over a coffee.",
+     "card": "poli-collective-action",
+     "at": 283.32
+    },
+    {
+     "s": "Owen",
+     "t": "So the small group with a lot at stake beats the enormous group with a little at stake.",
+     "card": "poli-collective-action",
+     "at": 289.06
+    },
+    {
+     "s": "Maya",
+     "t": "I'd have guessed the opposite. In a vote, 300 million beats a few thousand every time.",
+     "card": "poli-collective-action",
+     "at": 293.66
+    },
+    {
+     "s": "Owen",
+     "t": "In a vote, yes. Organising comes before the vote, and organising is the part with a cost. Try the example on your screen. Joining in costs you ten euros, and success is worth a thousand euros, split between everyone. In a group of twenty, you get fifty euros back. In a group of a million, you get back a tenth of a cent.",
+     "card": "poli-collective-action",
+     "at": 300.58
+    },
+    {
+     "s": "Maya",
+     "t": "So I would be paying ten euros to get back less than a cent. I'd stay at home too. What gets a big group moving, then? Unions exist. Charities exist.",
+     "card": "poli-collective-action",
+     "at": 320.47
+    },
+    {
+     "s": "Owen",
+     "t": "Olson's own answer is a selective incentive, which is a benefit only members receive. Think of a discount that comes with your membership card. Social pressure helps, and so does leadership. And Ostrom's point from the pasture returns, because people who deal with each other repeatedly behave differently.",
+     "card": "poli-collective-action",
+     "at": 331.06
+    },
+    {
+     "s": "Maya",
+     "t": "So free-riding is a hurdle, and groups do clear it when members get something for turning up, or when they know each other.",
+     "card": "poli-collective-action",
+     "at": 348.38
+    },
+    {
+     "s": "Owen",
+     "t": "Now two countries. State A fears an attack, so it builds more ships. It means them for defence. State B sees the ships and can't read A's mind.",
+     "card": "ir-security-dilemma",
+     "at": 355.44
+    },
+    {
+     "s": "Maya",
+     "t": "So B builds ships too, just in case.",
+     "card": "ir-security-dilemma",
+     "at": 364.68
+    },
+    {
+     "s": "Owen",
+     "t": "And A looks across the water and feels less safe than when it started. So it builds again. It's called the security dilemma.",
+     "card": "ir-security-dilemma",
+     "at": 367.75
+    },
+    {
+     "s": "Maya",
+     "t": "It's a noisy restaurant. One table speaks up to be heard, so the next table speaks up too, and soon everyone is shouting and nobody hears any better.",
+     "card": "ir-security-dilemma",
+     "at": 375.0
+    },
+    {
+     "s": "Owen",
+     "t": "And nobody in the room wanted it loud. That's a good comparison.",
+     "card": "ir-security-dilemma",
+     "at": 385.13
+    },
+    {
+     "s": "Maya",
+     "t": "Only here the bill is bigger. Both countries spent money they could have put into schools and hospitals, and people on both sides sleep worse than before.",
+     "card": "ir-security-dilemma",
+     "at": 389.21
+    },
+    {
+     "s": "Owen",
+     "t": "With nobody planning a war. What drives it is that no authority stands above states, so none of them can be sure what the others intend. If your neighbour frightens you, you can call the police. A country has nobody to call. A shield and a sword look the same from across the border.",
+     "card": "ir-security-dilemma",
+     "at": 398.09
+    },
+    {
+     "s": "Maya",
+     "t": "Is there a version where they don't look the same?",
+     "card": "ir-security-dilemma",
+     "at": 413.95
+    },
+    {
+     "s": "Owen",
+     "t": "Robert Jervis worked on that in 1978. The dilemma weakens when defence can be told apart from attack, for example when troops sit deep in the rear, well away from the border. Think of your own street. A higher fence tells the neighbours you want to be left alone. A catapult aimed at their kitchen tells them something else. The dilemma also weakens when defending is easier than attacking. Hotlines, inspections and arms control help too, because they make intentions easier to read.",
+     "card": "ir-security-dilemma",
+     "at": 416.64
+    },
+    {
+     "s": "Maya",
+     "t": "On the screen that's the second slider. When the other side can see it's defensive, the two lines stop climbing.",
+     "card": "ir-security-dilemma",
+     "at": 444.07
+    },
+    {
+     "s": "Owen",
+     "t": "Now test it. What would a hard-nosed opponent say?",
+     "card": "ir-security-dilemma",
+     "at": 451.56
+    },
+    {
+     "s": "Maya",
+     "t": "That some countries really are planning an attack. If I call every build-up a misunderstanding, I'm handing the aggressor an excuse.",
+     "card": "ir-security-dilemma",
+     "at": 454.97
+    },
+    {
+     "s": "Owen",
+     "t": "That's the best objection there is. The dilemma explains how fear alone can start a spiral. It can't tell you which build-up is fear and which is a plan.",
+     "card": "ir-security-dilemma",
+     "at": 463.39
+    },
+    {
+     "s": "Maya",
+     "t": "So I need to look at the evidence each time. Can we try all of this on something from an ordinary week?",
+     "card": "ir-security-dilemma",
+     "at": 472.46
+    },
+    {
+     "s": "Owen",
+     "t": "The school run. It's an invented street, and you may recognise it. Twenty families, one school, ten minutes away on foot. Everyone would like a quiet road where children can walk.",
+     "card": "game-prisoners-dilemma",
+     "at": 478.32
+    },
+    {
+     "s": "Maya",
+     "t": "And this morning the road is full of cars, so I drive my child, because that feels safer.",
+     "card": "game-prisoners-dilemma",
+     "at": 489.34
+    },
+    {
+     "s": "Owen",
+     "t": "And your car is one more reason for the next family to drive. That's the two prisoners. Driving is the better choice for you whatever the others do, and a street where everyone drives is worse for all of you.",
+     "card": "game-prisoners-dilemma",
+     "at": 495.55
+    },
+    {
+     "s": "Maya",
+     "t": "So every parent made the caring choice, and together we built the dangerous road.",
+     "card": "game-prisoners-dilemma",
+     "at": 506.66
+    },
+    {
+     "s": "Owen",
+     "t": "Now stand at the school gate. There's room for a few cars to stop.",
+     "card": "sys-commons",
+     "at": 511.8
+    },
+    {
+     "s": "Maya",
+     "t": "That's the pasture. One more car hardly matters, so everyone adds one, and by half past eight nobody can move.",
+     "card": "sys-commons",
+     "at": 516.12
+    },
+    {
+     "s": "Owen",
+     "t": "Somebody could ask the council for a safe crossing. That costs a few evenings of forms and meetings.",
+     "card": "poli-collective-action",
+     "at": 524.06
+    },
+    {
+     "s": "Maya",
+     "t": "And all twenty families are waiting for one of the others to start. It's the broken front door again.",
+     "card": "poli-collective-action",
+     "at": 530.21
+    },
+    {
+     "s": "Owen",
+     "t": "Then one family buys a bigger car, just to feel safer.",
+     "card": "ir-security-dilemma",
+     "at": 536.54
+    },
+    {
+     "s": "Maya",
+     "t": "And from the seat of a small one, that looks like a threat. So the next family buys a big one too. Now every car is heavier, and the children on the pavement are in more danger than when it started.",
+     "card": "ir-security-dilemma",
+     "at": 540.34
+    },
+    {
+     "s": "Owen",
+     "t": "One street, all four problems, and you won't find a bad parent anywhere on it.",
+     "card": "ir-security-dilemma",
+     "at": 552.34
+    },
+    {
+     "s": "Maya",
+     "t": "How does the street get out?",
+     "card": "ir-security-dilemma",
+     "at": 557.42
+    },
+    {
+     "s": "Owen",
+     "t": "With the tools we've already met. These families see each other every morning, so a promise counts for something. They talk, and they start a walking group. One adult walks ten children to school, and the adults take turns on a list everyone can see.",
+     "card": "ir-security-dilemma",
+     "at": 559.54
+    },
+    {
+     "s": "Maya",
+     "t": "That's the sign-up sheet from the laundry room. And I get something for joining, because on the days it isn't my turn, I drink my coffee in peace.",
+     "card": "ir-security-dilemma",
+     "at": 573.38
+    },
+    {
+     "s": "Owen",
+     "t": "There's your members-only benefit. And with ten fewer cars on the road, walking feels safer, so the next family joins.",
+     "card": "ir-security-dilemma",
+     "at": 581.78
+    },
+    {
+     "s": "Maya",
+     "t": "The spiral starts running backwards.",
+     "card": "ir-security-dilemma",
+     "at": 589.22
+    },
+    {
+     "s": "Owen",
+     "t": "It can. It needs the first few families to start together, because one child walking alone through heavy traffic changes nothing.",
+     "card": "ir-security-dilemma",
+     "at": 592.13
+    },
+    {
+     "s": "Maya",
+     "t": "So when I see a bad result, my first question is whether anyone actually wanted it.",
+     "card": "ir-security-dilemma",
+     "at": 599.95
+    },
+    {
+     "s": "Owen",
+     "t": "And the second is what would make the sensible choice the good one. Four questions are waiting on your screen. Try them before you look back at the cards.",
+     "card": "ir-security-dilemma",
+     "at": 605.69
+    },
+    {
+     "s": "Maya",
+     "t": "This was Clue. See you in the next one.",
+     "card": "ir-security-dilemma",
+     "at": 613.27
+    }
+   ]
+  },
+  {
+   "id": "ep02",
+   "title": "Why Chance Fools Us",
+   "sample": false,
+   "audio": "podcast/audio/ep02.mp3",
+   "bytes": 3404880,
+   "dur": 567.5,
+   "v": "4b669e54",
+   "cards": [
+    "math-base-rate",
+    "prob-bayes",
+    "stat-lln",
+    "bio-genetic-drift"
+   ],
+   "turns": [
+    {
+     "s": "Owen",
+     "t": "A letter arrives from the clinic. You took a routine test for a rare disease, the test is very accurate, and it came back positive. How worried should you be?",
+     "card": "math-base-rate",
+     "at": 0.0
+    },
+    {
+     "s": "Maya",
+     "t": "Very. If the test is that good, I've almost certainly got it.",
+     "card": "math-base-rate",
+     "at": 9.53
+    },
+    {
+     "s": "Owen",
+     "t": "Let's count people. Take a thousand people who had the same test. The disease is rare, so ten of them are ill, and the test catches all ten.",
+     "card": "math-base-rate",
+     "at": 14.21
+    },
+    {
+     "s": "Maya",
+     "t": "Fine. Ten correct letters.",
+     "card": "math-base-rate",
+     "at": 22.68
+    },
+    {
+     "s": "Owen",
+     "t": "The other 990 are healthy. The test is wrong about five healthy people in every hundred, which sounds small. Five in every hundred of 990 is about fifty people.",
+     "card": "math-base-rate",
+     "at": 25.61
+    },
+    {
+     "s": "Maya",
+     "t": "So fifty healthy people get the frightening letter, and ten ill people get it. Sixty letters, and only ten of them are true.",
+     "card": "math-base-rate",
+     "at": 36.74
+    },
+    {
+     "s": "Owen",
+     "t": "Which means your chance of being ill is about one in six.",
+     "card": "math-base-rate",
+     "at": 44.93
+    },
+    {
+     "s": "Maya",
+     "t": "I went from certain to one in six, and the test didn't change at all. I just forgot how many healthy people there were.",
+     "card": "math-base-rate",
+     "at": 48.31
+    },
+    {
+     "s": "Owen",
+     "t": "That's chance fooling you, and it's our subject today. I'm Owen, this is Maya, and you're listening to Clue. How common something is to begin with has a name. It's the base rate, and forgetting it is the base-rate fallacy.",
+     "card": "math-base-rate",
+     "at": 55.34
+    },
+    {
+     "s": "Maya",
+     "t": "It's my smoke alarm. It has gone off maybe thirty times since I moved in, and every single time it was toast.",
+     "card": "math-base-rate",
+     "at": 67.94
+    },
+    {
+     "s": "Owen",
+     "t": "And it's a good alarm. It would catch a real fire. But you make toast every morning, and your kitchen almost never burns, so nearly every beep is breakfast.",
+     "card": "math-base-rate",
+     "at": 75.05
+    },
+    {
+     "s": "Maya",
+     "t": "So should I ignore the letter? Because I'm not ignoring the smoke alarm.",
+     "card": "math-base-rate",
+     "at": 84.05
+    },
+    {
+     "s": "Owen",
+     "t": "Don't ignore either. One in six is far higher than the one in a hundred you started with, so you go back and get checked. And if you had symptoms before the test, you belong to a group where the disease is more common, and the same letter means much more.",
+     "card": "math-base-rate",
+     "at": 88.94
+    },
+    {
+     "s": "Maya",
+     "t": "Do doctors get this right?",
+     "card": "math-base-rate",
+     "at": 102.98
+    },
+    {
+     "s": "Owen",
+     "t": "Often they don't. Kahneman and Tversky showed that even doctors fall for it. Gerd Gigerenzer found something that helps a lot, and we just used it. Count people. Ten out of sixty is easy to see, and percentages hide it.",
+     "card": "math-base-rate",
+     "at": 105.1
+    },
+    {
+     "s": "Maya",
+     "t": "On my screen each dot is one person. When I make the disease more common, the true letters take over.",
+     "card": "math-base-rate",
+     "at": 118.46
+    },
+    {
+     "s": "Owen",
+     "t": "Now it's three in the morning, and something crashes in your kitchen.",
+     "card": "prob-bayes",
+     "at": 125.33
+    },
+    {
+     "s": "Maya",
+     "t": "I have a cat. I'm going back to sleep.",
+     "card": "prob-bayes",
+     "at": 128.81
+    },
+    {
+     "s": "Owen",
+     "t": "And if you had no cat?",
+     "card": "prob-bayes",
+     "at": 131.98
+    },
+    {
+     "s": "Maya",
+     "t": "Then I'm sitting up with my heart pounding and my phone in my hand. It's the same noise, though.",
+     "card": "prob-bayes",
+     "at": 134.09
+    },
+    {
+     "s": "Owen",
+     "t": "The same noise, and two sensible reactions, because you started from different places. What you believed before the crash is called the prior. What you believe after it is the posterior. Bayes' theorem is the rule for getting from one to the other.",
+     "card": "prob-bayes",
+     "at": 139.87
+    },
+    {
+     "s": "Maya",
+     "t": "So the crash pushes me from wherever I was standing.",
+     "card": "prob-bayes",
+     "at": 153.72
+    },
+    {
+     "s": "Owen",
+     "t": "And how hard it pushes depends on one question. How much more likely is this noise if there's a burglar than if there's only a cat?",
+     "card": "prob-bayes",
+     "at": 157.3
+    },
+    {
+     "s": "Maya",
+     "t": "Cats knock things over all the time, so it barely moves me. A man's voice in the kitchen would move me a lot.",
+     "card": "prob-bayes",
+     "at": 164.09
+    },
+    {
+     "s": "Owen",
+     "t": "That's the theorem, without a single symbol. Now go back to the letter. You were at one in a hundred. The first positive test moved you to one in six. Suppose you take a second, separate test, and it's positive too.",
+     "card": "prob-bayes",
+     "at": 170.81
+    },
+    {
+     "s": "Maya",
+     "t": "Now I start from one in six.",
+     "card": "prob-bayes",
+     "at": 183.89
+    },
+    {
+     "s": "Owen",
+     "t": "Yes. Yesterday's answer is today's starting point. Press the second test on your screen. Of the sixty people with a letter, the ten who are ill test positive again, and only two or three of the healthy ones do.",
+     "card": "prob-bayes",
+     "at": 186.34
+    },
+    {
+     "s": "Maya",
+     "t": "So after two letters it's about eight in ten. Now I'm worried, and I should be.",
+     "card": "prob-bayes",
+     "at": 198.82
+    },
+    {
+     "s": "Owen",
+     "t": "Spam filters work like this, word by word. So does medical screening.",
+     "card": "prob-bayes",
+     "at": 204.1
+    },
+    {
+     "s": "Maya",
+     "t": "What would an opponent say?",
+     "card": "prob-bayes",
+     "at": 209.14
+    },
+    {
+     "s": "Owen",
+     "t": "They'd ask where your starting point came from. With a disease you can count cases. With a question like whether a new business will survive, two careful people can start in different places, see the same evidence, and still disagree.",
+     "card": "prob-bayes",
+     "at": 211.25
+    },
+    {
+     "s": "Maya",
+     "t": "So the rule tells me how to move, and I still have to defend where I began.",
+     "card": "prob-bayes",
+     "at": 224.3
+    },
+    {
+     "s": "Owen",
+     "t": "You're at a funfair, at the machine with the claw and the toy bear. You've lost nine times. There are two euros left in your hand.",
+     "card": "stat-lln",
+     "at": 228.91
+    },
+    {
+     "s": "Maya",
+     "t": "One more go. It has to pay out soon. I'm due.",
+     "card": "stat-lln",
+     "at": 236.9
+    },
+    {
+     "s": "Owen",
+     "t": "If each go is a separate piece of luck, the machine has no idea that you've lost nine times. Your tenth go is exactly as good as your first. The feeling of being due is the gambler's fallacy.",
+     "card": "stat-lln",
+     "at": 241.15
+    },
+    {
+     "s": "Maya",
+     "t": "But things do even out in the end. Flip a coin long enough and you get half heads.",
+     "card": "stat-lln",
+     "at": 252.65
+    },
+    {
+     "s": "Owen",
+     "t": "That's true, and it's called the law of large numbers. Over many goes, the average settles close to the real chance. Here's how both can be right. Say you flip five tails in a row. The coin never pays those back. You keep flipping, and after a thousand more flips, five extra tails are too few to notice.",
+     "card": "stat-lln",
+     "at": 258.02
+    },
+    {
+     "s": "Maya",
+     "t": "They get diluted. A spoonful of salt ruins a cup of soup, and in a bathtub you'd never taste it.",
+     "card": "stat-lln",
+     "at": 276.24
+    },
+    {
+     "s": "Owen",
+     "t": "Keep that picture. The salt is still there, and the bath is just bigger.",
+     "card": "stat-lln",
+     "at": 283.08
+    },
+    {
+     "s": "Maya",
+     "t": "Then small samples are the salty cups. I do this with restaurants. Three reviews, all five stars, and I think I've found the best noodles in town.",
+     "card": "stat-lln",
+     "at": 287.86
+    },
+    {
+     "s": "Owen",
+     "t": "Three reviews might be the owner's cousins. A place with nine hundred reviews and four and a half stars has told you far more.",
+     "card": "stat-lln",
+     "at": 297.84
+    },
+    {
+     "s": "Maya",
+     "t": "On my screen I flip a hundred coins, and there are six or seven of the same in a row. It looks rigged.",
+     "card": "stat-lln",
+     "at": 305.45
+    },
+    {
+     "s": "Owen",
+     "t": "That's what plain luck looks like, and most people don't expect it. One warning, though. All of this assumes that each go is separate and the chances stay the same. If the claw has been loosened to make you lose, nine losses are a clue about the machine.",
+     "card": "stat-lln",
+     "at": 312.24
+    },
+    {
+     "s": "Maya",
+     "t": "And then the cat rule takes over. The evidence should move me, and I should walk away.",
+     "card": "stat-lln",
+     "at": 325.8
+    },
+    {
+     "s": "Owen",
+     "t": "A small village on an island. Twenty people, and two of them are called Marlow. One Marlow moves away, and the other has no children.",
+     "card": "bio-genetic-drift",
+     "at": 331.39
+    },
+    {
+     "s": "Maya",
+     "t": "So the name disappears, and there was nothing wrong with it.",
+     "card": "bio-genetic-drift",
+     "at": 339.48
+    },
+    {
+     "s": "Owen",
+     "t": "Nothing at all. In a city, hundreds of families carry that name, and some lose it while others pass it on. The name survives, because the luck averages out.",
+     "card": "bio-genetic-drift",
+     "at": 343.22
+    },
+    {
+     "s": "Maya",
+     "t": "That's the bathtub again. The village is the cup.",
+     "card": "bio-genetic-drift",
+     "at": 352.8
+    },
+    {
+     "s": "Owen",
+     "t": "Genes do the same thing. Which gene reaches the next generation depends partly on who happens to have children. Biologists call it genetic drift. In a small population it can wipe out a gene, or give it to everyone, however useful or useless the gene is.",
+     "card": "bio-genetic-drift",
+     "at": 356.69
+    },
+    {
+     "s": "Maya",
+     "t": "I thought evolution was survival of the fittest.",
+     "card": "bio-genetic-drift",
+     "at": 371.78
+    },
+    {
+     "s": "Owen",
+     "t": "That's half of it. Natural selection favours genes that help. Drift is the luck of the draw, and it runs all the time alongside selection. Motoo Kimura argued that much of the change we see in molecules is drift.",
+     "card": "bio-genetic-drift",
+     "at": 375.19
+    },
+    {
+     "s": "Maya",
+     "t": "So if I see an odd feature on an animal, I can't just invent a reason for it.",
+     "card": "bio-genetic-drift",
+     "at": 387.58
+    },
+    {
+     "s": "Owen",
+     "t": "Right. It may have helped its ancestors, or it may be a Marlow, only the lucky way round. On your screen, twelve populations start out identical. Keep them at twenty, run it, and watch them end up in opposite places. Then make them large.",
+     "card": "bio-genetic-drift",
+     "at": 392.66
+    },
+    {
+     "s": "Maya",
+     "t": "With twenty, some lose the gene and in others everybody ends up with it. With twenty thousand, hardly anything moves.",
+     "card": "bio-genetic-drift",
+     "at": 407.59
+    },
+    {
+     "s": "Owen",
+     "t": "And the objection to keep in mind is that telling drift from selection in a real animal is hard work. Luck explains a lot, and you still have to check whether it explains your case.",
+     "card": "bio-genetic-drift",
+     "at": 416.06
+    },
+    {
+     "s": "Maya",
+     "t": "Give me one place where I'd meet all four in the same week.",
+     "card": "bio-genetic-drift",
+     "at": 426.1
+    },
+    {
+     "s": "Owen",
+     "t": "A small office, ten people. It's invented, and so is everyone in it. On Monday morning Sam's watch buzzes. Possible heart problem.",
+     "card": "math-base-rate",
+     "at": 429.77
+    },
+    {
+     "s": "Maya",
+     "t": "Sam goes white. Everybody gathers round the desk.",
+     "card": "math-base-rate",
+     "at": 438.72
+    },
+    {
+     "s": "Owen",
+     "t": "Count people first. Say a thousand healthy-looking people wear that watch, ten of them have the problem, and the watch buzzes for all ten. It also buzzes by mistake for about fifty others.",
+     "card": "math-base-rate",
+     "at": 442.78
+    },
+    {
+     "s": "Maya",
+     "t": "It's the letter from the clinic. One in six. So Sam breathes out, and still picks up the phone.",
+     "card": "math-base-rate",
+     "at": 453.7
+    },
+    {
+     "s": "Owen",
+     "t": "The doctor asks some questions and runs a proper test. It comes back clear.",
+     "card": "prob-bayes",
+     "at": 460.63
+    },
+    {
+     "s": "Maya",
+     "t": "So Sam started at one in a hundred, the watch pushed it up to one in six, and the doctor's test pushed it back down. Same person, three different worries, and each one was sensible at the time.",
+     "card": "prob-bayes",
+     "at": 465.34
+    },
+    {
+     "s": "Owen",
+     "t": "Sam hasn't slept, so Priya recommends ginger tea. She drank it three evenings running and slept beautifully each time.",
+     "card": "stat-lln",
+     "at": 477.91
+    },
+    {
+     "s": "Maya",
+     "t": "Three nights. That's three reviews from the owner's cousins.",
+     "card": "stat-lln",
+     "at": 485.42
+    },
+    {
+     "s": "Owen",
+     "t": "Priya may even be right about the tea. She'd need a lot more nights, some with the tea and some without, before the luck washed out.",
+     "card": "stat-lln",
+     "at": 489.67
+    },
+    {
+     "s": "Maya",
+     "t": "But I bet they all drink it now.",
+     "card": "bio-genetic-drift",
+     "at": 497.11
+    },
+    {
+     "s": "Owen",
+     "t": "Here's what happens. Half the office starts on ginger and half on mint. Both are perfectly nice. People leave, and each new person copies whoever sits nearby. Two years later, all ten drink ginger.",
+     "card": "bio-genetic-drift",
+     "at": 499.46
+    },
+    {
+     "s": "Maya",
+     "t": "And somebody tells the new starter that ginger won because it's better for concentration.",
+     "card": "bio-genetic-drift",
+     "at": 512.09
+    },
+    {
+     "s": "Owen",
+     "t": "Somebody always does. In an office of ten, one of the two teas was going to take over, and luck picked which. In a company of ten thousand, you'd still find both in the kitchen.",
+     "card": "bio-genetic-drift",
+     "at": 517.27
+    },
+    {
+     "s": "Maya",
+     "t": "So in one office, luck frightened Sam, convinced Priya, and chose the tea. And each time there was a story ready to explain it.",
+     "card": "bio-genetic-drift",
+     "at": 527.52
+    },
+    {
+     "s": "Owen",
+     "t": "That's how chance fools us. We're very good at stories, and luck never introduces itself.",
+     "card": "bio-genetic-drift",
+     "at": 536.33
+    },
+    {
+     "s": "Maya",
+     "t": "What do I do on Monday morning, then, when my own watch buzzes?",
+     "card": "bio-genetic-drift",
+     "at": 542.09
+    },
+    {
+     "s": "Owen",
+     "t": "Ask three things. How common is this to begin with? How much should this one piece of news move me? And how many times have I actually seen it happen?",
+     "card": "bio-genetic-drift",
+     "at": 545.9
+    },
+    {
+     "s": "Maya",
+     "t": "Count the people, mind where you started, and don't trust the cup until you've seen the bathtub.",
+     "card": "bio-genetic-drift",
+     "at": 554.21
+    },
+    {
+     "s": "Owen",
+     "t": "Four questions are waiting on your screen. Try them before you look back at the cards.",
+     "card": "bio-genetic-drift",
+     "at": 559.8
+    },
+    {
+     "s": "Maya",
+     "t": "This was Clue. See you in the next one.",
+     "card": "bio-genetic-drift",
+     "at": 564.36
+    }
+   ]
+  }
+ ]
+}
