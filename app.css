@@ -981,6 +981,10 @@
   .figmap .mpin{ fill:var(--ink); stroke:var(--card); stroke-width:1; }
   .figmap .mdot.e{ fill:var(--accent); } .figmap .mdot.w{ fill:var(--blue); }
   .figmap .mline{ stroke:var(--ink); stroke-width:1.8; stroke-dasharray:5 3; }
+  .figmap .mset,.mapkey i{ --c:var(--accent); } .figmap .mset.b,.mapkey i.b{ --c:var(--blue); } .figmap .mset.c,.mapkey i.c{ --c:#a88b3c; } .figmap .mset.d,.mapkey i.d{ --c:var(--green); }
+  .figmap .mset{ fill:color-mix(in srgb,var(--c) 58%,var(--card)); stroke:var(--card); stroke-width:.8; } .figmap .mset.zone{ stroke:none; }
+  .mapkey{ display:flex; flex-wrap:wrap; justify-content:center; gap:4px 14px; font-size:13px; color:var(--l2); } .mapkey:empty{ display:none; }
+  .mapkey i{ display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; background:color-mix(in srgb,var(--c) 58%,var(--card)); }
   .figmap .mroute{ fill:none; stroke:var(--accent); stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:.1 7; animation:mroute 1.1s linear infinite; }
   .figmap .mroute.alt{ stroke:var(--blue); stroke-dasharray:5 5; stroke-width:1.8; animation:none; }
   @keyframes mroute{ from{ stroke-dashoffset:7.1; } to{ stroke-dashoffset:0; } }

@@ -195,7 +195,7 @@ FIGS.tiles=function(fig,spec){ const w=h('div','figtiles'); (spec.items||[]).for
 let mapsP=null; const maps=()=> mapsP||(mapsP=fetch('maps.json').then(r=>{ if(!r.ok) throw 0; return r.json(); }).catch(e=>{ mapsP=null; throw e; }));
 FIGS.map=function(fig,spec){
   const S=shell(fig,spec,220); S.svg.classList.add('figmap'); S.read.textContent='Loading the map…';
-  maps().then(all=>{ const m=all[spec.map]; if(!m) throw 0; S.svg.setAttribute('viewBox','0 0 '+m.w+' '+m.h); let extra=spec.map!=='malacca';
+  maps().then(all=>{ if(all.views[spec.map]) return drawView(S,all,all.views[spec.map]); const m=all[spec.map]; if(!m) throw 0; S.svg.setAttribute('viewBox','0 0 '+m.w+' '+m.h); let extra=spec.map!=='malacca';
     const halo=(x,y,t,cls,an)=>{ const e=svgEl('text',{x,y,class:cls,'text-anchor':an||'middle'}); e.textContent=t; S.g.appendChild(e); };
     const route=(p,cls)=>S.g.appendChild(svgEl('path',{d:p.map((q,i)=>(i?'L':'M')+q[0]+' '+q[1]).join(''),class:cls}));
     function draw(){ clear(S.g); S.g.appendChild(svgEl('path',{d:m.land,class:'mland'})); if(m.hl) S.g.appendChild(svgEl('path',{d:m.hl,class:'mhl'}));
@@ -212,6 +212,17 @@ FIGS.map=function(fig,spec){
     if(T) S.toggle(T,extra,v=>{ extra=v; draw(); }); draw();
   }).catch(()=>{ S.svg.remove(); S.read.textContent='The map could not be loaded.'; });
 };
+// shaded maps: one base outline per region, and per view the countries, zones and line to pick out
+function drawView(S,all,v){ const b=all[v.base], el=(n,at,t)=>{ const e=svgEl(n,at); if(t) e.textContent=t; S.g.appendChild(e); }; let on=0;
+  S.svg.setAttribute('viewBox','0 0 '+b.w+' '+b.h); const key=document.createElement('div'); key.className='mapkey'; S.read.after(key);
+  function draw(){ const st=v.steps[on], cls={}; for(const k in st.on) st.on[k].forEach(c=>cls[c]=k); clear(S.g);
+    el('path',{d:b.land,class:'mland'}); for(const c in b.c) el('path',{d:b.c[c],class:cls[c]?'mset '+cls[c]:'mland'});
+    for(const k in st.zones||{}) el('path',{d:b.zones[st.zones[k]],class:'mset zone '+k});
+    if(st.line){ const l=b.lines[st.line]; el('path',{d:l.reduce((s,n,i)=>s+(i%2?' ':i?'L':'M')+n,''),fill:'none',class:'mline'}); }
+    v.labels.forEach(l=>el('text',{x:l[1],y:l[2],'text-anchor':'middle',class:/[a-z]/.test(l[0])?'msea':'mlab'},l[0]));
+    v.pts.forEach(p=>{ el('circle',{cx:p[1],cy:p[2],r:2.6,class:'mpin'}); el('text',{x:p[1]+(p[3]==='start'?6:p[3]==='end'?-6:0),y:p[2]+(p[3]==='middle'?-6:3.5),'text-anchor':p[3],class:'mpt'},p[0]); });
+    S.read.textContent=st.read; key.innerHTML=(st.key||[]).map(k=>'<span><i class="'+k[0]+'"></i>'+k[1]+'</span>').join(''); }
+  if(v.toggle) S.toggle(v.toggle,false,x=>{ on=x?1:0; draw(); }); draw(); }
 // kinds that respond to the reader, for the feed badge
 window.figBadge=function(c){ const m=(c.media||[]).filter(x=>x&&x.type==='plot'); if(!m.length) return ''; if(m.some(x=>x.kind==='map')) return 'Map'; return m.some(x=>(x.controls||[]).length||x.kind==='descent'||(FIGS[x.kind]&&x.kind!=='tiles'))?'Interactive':'Figure'; };
 })();
