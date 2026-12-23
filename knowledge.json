@@ -15111,7 +15111,7 @@
           "q": "A regression model makes 3 predictions with errors (prediction minus truth) of -2, 4, and 0. Using mean squared error L = (1/n) * sum of (y-hat - y)^2, what is the loss?",
           "type": "num",
           "answer": 6.6667,
-          "tol": 0.01
+          "tol": 0.05
         },
         {
           "q": "Two models have the same total absolute error, but model A makes one huge mistake while model B spreads the error evenly across many small misses. Under mean squared error, which is judged worse and why?",
@@ -31608,7 +31608,7 @@
           "type": "num",
           "q": "Page X has a single inbound link from page Y. Y has PageRank 0.6 and 3 outbound links. With damping factor d=0.85 and N=10 total pages, compute PR(X) = (1-d)/N + d*(PR(Y)/L(Y)).",
           "answer": 0.185,
-          "tol": 0.002
+          "tol": 0.005
         },
         {
           "q": "In the random-surfer model, what does a page's PageRank represent?",

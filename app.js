@@ -13,7 +13,7 @@ const escRe = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const truncate = (s,n) => { s=String(s==null?'':s); return s.length>n ? s.slice(0,n-1).trimEnd()+'…' : s; };
 const DAY = 86400000;
 const clamp = (v,a,b)=> v<a?a:(v>b?b:v);
-const BUILD = "v156";   // bumped each deploy; shown in the error banner so we know the running build
+const BUILD = "v157";   // bumped each deploy; shown in the error banner so we know the running build
 // visible on-screen error reporter — surfaces a real, actionable error (auto-dismisses)
 let __errBanner=null, __errSeen=new Set(), __errT=null;
 function showError(msg){
@@ -1370,20 +1370,51 @@ function afterCardAction(){ advancePhase(); persistAll(); checkAchievements(); r
 // ===== quiz types: mc (multiple-choice, default) · num (type a number) · detail (type the answer) =====
 function quizType(qz){ return (qz && qz.type) || 'mc'; }
 function normAns(s){ return String(s==null?'':s).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9%]+/g,' ').trim(); }
+// what a typed number can mean. Comma and point both work as the decimal sign. "1,250" can be 1.25 or 1250, so both count.
+function decReadings(t){
+  t=t.replace(/[.,]+$/,''); const seps=t.match(/[.,]/g)||[], last=seps[seps.length-1];
+  if(!seps.length) return [Number(t)];
+  if(new Set(seps).size===2) return seps.indexOf(last)<seps.length-1?[]:[Number(t.split(last==='.'?',':'.').join('').replace(last,'.'))];   // 1.234,5 and 1,234.5
+  if(seps.length>1) return /^\d{1,3}([.,]\d{3})+$/.test(t)?[Number(t.replace(/[.,]/g,''))]:[];
+  const out=[Number(t.replace(',','.'))]; if(/^[1-9]\d{0,2}[.,]\d{3}$/.test(t)) out.push(Number(t.replace(/[.,]/,'')));
+  return out;
+}
+const plainMinus=s=>String(s==null?'':s).replace(/[\u2010-\u2015\u2212\uFE63\uFF0D]/g,'-').replace(/\bminus\s*/gi,'-');
+// all readings of an answer such as "−2,5", "$20,000", "x = 3", "1/6" or "11 %"; empty when there is no number in it
+function numReadings(s){
+  const m=plainMinus(s).replace(/^.*=/,'').replace(/[\s'’$€£¥]/g,'').match(/^[^\d.,+-]*([+-]?)(\d[\d.,]*|[.,]\d+)(?:e([+-]?\d+))?(?:\/(\d[\d.,]*))?(%?)/i); if(!m) return [];
+  let v=decReadings(m[2]); if(m[3]) v=v.map(x=>x*Math.pow(10,+m[3])); if(m[4]){ const d=decReadings(m[4]); v=v.flatMap(x=>d.map(y=>x/y)); }
+  return v.map(x=>m[1]==='-'?-x:x).filter(isFinite).map(x=>({v:x,pct:!!m[5]}));
+}
+// formulas: "F = m·a" equals "F=ma", "½ m v²" equals "1/2mv^2"
+function normFormula(s){ return plainMinus(s).toLowerCase().normalize('NFKD').replace(/\u2044/g,'/').replace(/(\d),(\d)/g,'$1.$2').replace(/[\s*·×⋅^()]/g,''); }
 // grade a response. mc: resp is the chosen index. num: resp is a string/number (tolerance, default ±2%).
 // detail: resp is free text, matched leniently against qz.answer + qz.accept[].
 function gradeQuizAnswer(qz, resp){
   const t=quizType(qz);
-  if(t==='num'){ const v=parseFloat(String(resp).replace(/[, ]/g,'')); if(!isFinite(v)) return false;
-    const a=Number(qz.answer); const tol=(qz.tol!=null)?Math.abs(qz.tol):Math.max(1e-9, Math.abs(a)*0.02); return Math.abs(v-a)<=tol+1e-9; }
+  if(t==='num'){ const a=Number(qz.answer), share=Math.abs(a)<=1&&!/%|percent/i.test(qz.unit||'');   // "11%" is a right way to write 0.11
+    const tol=(qz.tol!=null)?Math.abs(qz.tol):Math.max(1e-9, Math.abs(a)*0.02);
+    return numReadings(resp).some(r=>Math.abs((r.pct&&share?r.v/100:r.v)-a)<=tol+1e-9); }
   if(t==='detail'){ const got=normAns(resp); if(!got) return false;
+    const ans=plainMinus(qz.answer); if(/-/.test(ans)&&/^[\s\d,()[\]-]+$/.test(ans)) return (plainMinus(resp).match(/-?\d+/g)||[]).join()===ans.match(/-?\d+/g).join();   // number pairs: the signs count
+    const f=normFormula(resp), fs=[qz.answer].concat(qz.accept||[]).filter(x=>x!=null).map(normFormula); if(/=|\^/.test(qz.answer)) return fs.includes(f.replace(/^[^=]*=/,''))||fs.some(x=>x===f||(x.length>3&&f.includes(x)));
     const accept=[qz.answer].concat(qz.accept||[]).filter(x=>x!=null).map(normAns).filter(Boolean);
     return accept.some(a=> a===got || (a.length>3 && got.includes(a)) || (got.length>3 && a.includes(got)) ); }
   return Number(resp)===Number(qz.answer);
 }
+function fmtNum(n){ const p=String(n).replace('-','−').split('.'); if(Math.abs(n)>=1e4) p[0]=p[0].replace(/\B(?=(\d{3})+$)/g,'\u202f'); return p.join('.'); }
+// a typed answer. Number pads on phones have no minus key, so numbers get a ± button.
+function answerInput(id,isNum,ph){ const i='<input id="'+id+'" class="qzin" type="text" inputmode="'+(isNum?'decimal':'text')+'" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+ph+'">';
+  return isNum?'<div class="qznum">'+i+'<button type="button" class="qzsign" aria-label="Switch between plus and minus">±</button></div>':i; }
+// calls cb(text) on the button or Enter; asks again when a number question gets no number
+function wireAnswer(inp,btn,isNum,cb){
+  const go=()=>{ const r=inp.value||''; if(!r.trim()) return; if(isNum&&!numReadings(r).length){ toast('Type a number, for example 2.5 or −3.'); return; } cb(r); };
+  btn.onclick=go; inp.onkeydown=(e)=>{ if(e.key==='Enter'){ e.preventDefault(); go(); } };
+  const s=inp.parentNode.querySelector('.qzsign'); if(s){ s.onmousedown=e=>e.preventDefault(); s.onclick=()=>{ const v=plainMinus(inp.value).trim(); inp.value=v[0]==='-'?v.slice(1).trim():'−'+v; inp.focus(); inp.setSelectionRange(inp.value.length,inp.value.length); }; }
+}
 function quizSolution(qz){ const t=quizType(qz);
   if(t==='mc') return (qz.choices&&qz.choices[qz.answer])||'';
-  if(t==='num') return String(qz.answer)+(qz.unit?(' '+qz.unit):'');
+  if(t==='num') return fmtNum(qz.answer)+(qz.unit?(' '+qz.unit):'');
   return String(qz.answer); }
 // Options are shown in a shuffled order that is stable for the day, so the redraw after answering keeps them in
 // place. data-i and st.resp stay indices into qz.choices; only the display order changes.
@@ -1398,7 +1429,7 @@ function quizFieldHtml(qz, st){
       if(st.done){ if(i===qz.answer){cls+=' correct'; mark='<span class="qmark">✓</span>';} else if(i===st.resp){cls+=' wrong'; mark='<span class="qmark">✕</span>';} else cls+=' muted'; }
       return '<button class="'+cls+'" data-i="'+i+'"'+(st.done?' disabled':'')+'>'+esc(opt)+mark+'</button>'; }).join('')+'</div>'; }
   const isNum=t==='num', ph=isNum?(qz.unit?('a number ('+esc(qz.unit)+')'):'Type a number'):'Type your answer';
-  if(!st.done){ return '<div class="quiztype"><input id="qzInput" class="qzin" type="text" inputmode="'+(isNum?'decimal':'text')+'" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+ph+'"><button class="btn wide sm qzcheck" id="qzCheck">Check</button></div>'; }
+  if(!st.done){ return '<div class="quiztype">'+answerInput('qzInput',isNum,ph)+'<button class="btn wide sm qzcheck" id="qzCheck">Check</button></div>'; }
   const v=esc(String(st.resp==null?'':st.resp));
   return '<div class="quiztype done"><div class="qzin '+(st.correct?'correct':'wrong')+'">'+(v||'—')+(st.correct?' <span class="qmark">✓</span>':' <span class="qmark">✕</span>')+'</div>'+
     (st.correct?'':'<div class="qzsol">Answer: <b>'+esc(quizSolution(qz))+'</b></div>')+'</div>';
@@ -1408,8 +1439,7 @@ function wireQuizField(scope, qz, cb){
   const t=quizType(qz), root=scope||document;
   if(t==='mc'){ root.querySelectorAll('.quizopt').forEach(b=> b.onclick=()=>{ const i=+b.dataset.i; cb(i, gradeQuizAnswer(qz,i)); }); return; }
   const inp=$("qzInput"), btn=$("qzCheck"); if(!inp||!btn) return;
-  const go=()=>{ const resp=inp.value||''; if(!String(resp).trim()) return; cb(resp, gradeQuizAnswer(qz,resp)); };
-  btn.onclick=go; inp.onkeydown=(e)=>{ if(e.key==='Enter'){ e.preventDefault(); go(); } };
+  wireAnswer(inp,btn,t==='num',resp=>cb(resp, gradeQuizAnswer(qz,resp)));
   try{ inp.focus(); }catch(e){}
 }
 function renderQuiz(){
@@ -2071,7 +2101,7 @@ function renderSpar(m){
         return '<button class="sparmove" data-i="'+i+'">'+esc(sparLabel(mv.label))+'</button>'; }).join('')+'</div>';
     } else { const rec=roundRecall(rd,r), rc=rcOf(r); if(rec && !rc.done){
       html+='<div class="sparrc">';
-      const inputHtml='<div class="quiztype"><input id="rcInput" class="qzin" type="text" inputmode="'+(rec.qz.type==='num'?'decimal':'text')+'" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a name, number or date"><button class="btn wide sm qzcheck" id="rcCheck">Cite it</button></div>';
+      const inputHtml='<div class="quiztype">'+answerInput('rcInput',rec.qz.type==='num',rec.qz.type==='num'?'Type a number':'Type a name, number or date')+'<button class="btn wide sm qzcheck" id="rcCheck">Cite it</button></div>';
       if(spar.tier==='pro'){
         html+='<div class="sparmovetip">Cite the fact — no options, no hints</div>'+inputHtml;
         if((rc.tries||[]).length>=2) html+='<button class="rcreveal" id="rcConcede">Can’t recall it? Concede the bout</button>';
@@ -2090,7 +2120,7 @@ function renderSpar(m){
   document.querySelectorAll("#dbBody .sparmove").forEach(b=> b.onclick=()=>sparPick(m, +b.dataset.i));
   document.querySelectorAll("#dbBody .svtac, #dbBody .blandchip").forEach(b=> b.onclick=()=>openCard(b.dataset.id));
   document.querySelectorAll("#dbBody .rcopt").forEach(b=> b.onclick=()=>sparRecallPick(m, +b.dataset.c));
-  const rcI=$("rcInput"), rcC=$("rcCheck"); if(rcI&&rcC){ const go=()=>sparRecallSubmit(m, rcI.value||''); rcC.onclick=go; rcI.onkeydown=(e)=>{ if(e.key==='Enter'){ e.preventDefault(); go(); } }; }
+  const rcI=$("rcInput"), rcC=$("rcCheck"); if(rcI&&rcC) wireAnswer(rcI,rcC,rcI.inputMode==='decimal',r=>sparRecallSubmit(m,r));
   const rcR=$("rcReveal"); if(rcR) rcR.onclick=()=>sparReveal(m);
   const rcCon=$("rcConcede"); if(rcCon) rcCon.onclick=()=>sparConcede(m);
   const rm=$("sparRematch"); if(rm){ const tier=spar.tier, side=spar.side; rm.onclick=()=>startSpar(m, tier, side); }
