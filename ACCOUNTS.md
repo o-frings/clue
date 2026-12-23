@@ -41,6 +41,10 @@ it talks to Supabase over the network.
 Then bump the service-worker cache (`clue-vN`) in [`sw.js`](sw.js) and push — the
 **Account & sync** section in **Me → settings** becomes a live sign-in.
 
+## Sign-in stopped working
+
+If the app says the account server is not answering, look up the project address: `dig +short giupopvtpthqnidagfsi.supabase.co`. No output means that the project is paused or deleted. Supabase pauses free projects after about a week without database activity. Open the project in the Supabase dashboard and restore it; the address and key stay the same, so the app needs no change. If the project is gone, create a new one with the steps above and replace the `SUPA` values in `app.js`. This happened on 2026-12-23.
+
 ## Data rights
 
 - **Export / restore** already exist in Me → Your data.

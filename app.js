@@ -13,7 +13,7 @@ const escRe = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const truncate = (s,n) => { s=String(s==null?'':s); return s.length>n ? s.slice(0,n-1).trimEnd()+'…' : s; };
 const DAY = 86400000;
 const clamp = (v,a,b)=> v<a?a:(v>b?b:v);
-const BUILD = "v155";   // bumped each deploy; shown in the error banner so we know the running build
+const BUILD = "v156";   // bumped each deploy; shown in the error banner so we know the running build
 // visible on-screen error reporter — surfaces a real, actionable error (auto-dismisses)
 let __errBanner=null, __errSeen=new Set(), __errT=null;
 function showError(msg){
@@ -165,6 +165,10 @@ const SUPA = { url: "https://giupopvtpthqnidagfsi.supabase.co", key: "sb_publish
 const CLOUD_KEYS = ["settings","progress"];     // draft/UI-only keys stay device-local
 let sb=null, cloudUser=null, _syncMeta={}, _pushTimers={};
 
+// The account layer waits until the app has loaded: init() saves once at launch, and with an account already
+// connected that save would make an old local copy look newer than the progress in the account.
+let appLoaded; const appReady=new Promise(r=>{ appLoaded=r; });
+let _syncing=false; const _late=new Set();      // saves made during the first comparison with the account wait for its result
 function cloudConfigured(){ return !!(SUPA.url && SUPA.key); }
 function cloudReady(){ return !!(sb && cloudUser); }
 function cloudAvailable(){ return !!sb; }
@@ -173,6 +177,7 @@ async function _persistMeta(){ await _localSet("_syncMeta", _syncMeta); }
 // Called once the Supabase SDK script has loaded (index.html invokes window.__cloudInit).
 window.__cloudInit = async function(){
   if(sb || !cloudConfigured() || !window.supabase) return;
+  await appReady; if(sb) return;
   try{
     sb = window.supabase.createClient(SUPA.url, SUPA.key, {
       auth:{ persistSession:true, autoRefreshToken:true, detectSessionInUrl:true }
@@ -189,9 +194,10 @@ async function handleAuth(user){
   cloudUser = user || null;
   renderAccount();
   if(cloudUser && cloudUser.id !== was){
-    await ensureProfile();
-    await cloudReconcile();
-    renderAccount();
+    _syncing=true;
+    try{ await ensureProfile(); await cloudReconcile(); } finally{ _syncing=false; }
+    for(const k of _late) cloudMark(k, await sget(k));
+    _late.clear(); renderAccount();
   }
 }
 
@@ -212,7 +218,12 @@ async function cloudLogin(email){
     renderAccount();
     const ci=$("acctCode"); if(ci){ ci.value=""; ci.focus(); }
     toast("Check your email for a 6-digit code.", true);
-  }catch(e){ toast("Sign-in failed: "+((e&&e.message)||e)); }
+  }catch(e){ toast(cloudDown(e)||"Sign-in failed: "+((e&&e.message)||e)); }
+}
+// No answer at all from the account server (a paused Supabase project loses its address): say so plainly.
+function cloudDown(e){
+  if(!e || !(e.name==="AuthRetryableFetchError" || e instanceof TypeError)) return "";
+  return navigator.onLine===false ? "You are offline. Connect to sign in." : "The account server is not answering. Your progress is safe on this device.";
 }
 let _pendingEmail="";
 async function cloudVerify(code){
@@ -223,7 +234,7 @@ async function cloudVerify(code){
     const { error } = await sb.auth.verifyOtp({ email:_pendingEmail, token:code, type:"email" });
     if(error) throw error;
     _pendingEmail="";   // onAuthStateChange takes over from here
-  }catch(e){ toast("That code didn’t work — check it or send a new one."); }
+  }catch(e){ toast(cloudDown(e)||"That code didn’t work — check it or send a new one."); }
 }
 async function cloudLogout(){
   if(sb){ try{ await sb.auth.signOut(); }catch(e){} }
@@ -267,6 +278,7 @@ async function ensureProfile(){
 // Mark a key dirty and debounce-push it. Called on every sset.
 function cloudMark(k,v){
   if(k==="_syncMeta" || !cloudReady() || CLOUD_KEYS.indexOf(k)<0) return;
+  if(_syncing){ _late.add(k); return; }
   _syncMeta[k]=Date.now(); _persistMeta();
   clearTimeout(_pushTimers[k]); const ts=_syncMeta[k];
   _pushTimers[k]=setTimeout(()=>cloudPush(k,v,ts), 1200);
@@ -3018,4 +3030,4 @@ if("serviceWorker" in navigator){
   window.addEventListener("load",()=>{ navigator.serviceWorker.register("sw.js").then(r=>{ try{ r.update(); }catch(_){} }).catch(()=>{}); });
 }
 try{ console.log("Clue "+BUILD); }catch(_){}
-init();
+init().finally(appLoaded);

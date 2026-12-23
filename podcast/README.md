@@ -21,4 +21,20 @@ Episodes are about two minutes long, explain one card each and stand alone. Five
 
 `python build_episode.py ep01 --dry` checks a script. `--only 1` records one episode, and leaving it off records the whole series. `--text` updates titles and exercises and leaves the audio alone. Recorded lines are kept in `.parts/`, so after an edit only the changed lines are recorded again. Record one episode and get it approved before a new series or a voice change.
 
-The voices come from Microsoft's online service through edge-tts, an unofficial client. Check the terms before publishing audio made with it.
+## Voices and licence
+
+The voices are Azure Speech prebuilt neural voices: Andrew is Owen and Ava is Maya. Microsoft's [product terms](https://www.microsoft.com/licensing/terms/productoffering/MicrosoftAzure/MCA) (read on 2026-12-23) say: "For Customers of the paid tier TTS Service only, Customer may use the audio output of prebuilt neural voices generated using the TTS Service, including for commercial purposes." Record with a paid Speech resource, pricing tier S0. The free tier F0 does not come with this right.
+
+Microsoft also asks that listeners are told the voices are synthetic. The player shows that line above every transcript; keep it.
+
+The first ten episodes were made with the Edge browser voices, which come without a right to publish. They were taken off the site on 2026-12-23. Copies are in `.edge/`, which git ignores. Do not publish them.
+
+## Set up Azure Speech
+
+1. In the Azure portal, create a Speech resource with pricing tier Standard S0. Note its region, for example `westeurope`.
+2. Copy one of its two keys, then store it in the macOS keychain: `security add-generic-password -a tts -s azure-speech -w`. The command asks for the key, so it stays out of the shell history. On another system, set `AZURE_SPEECH_KEY`. Never put the key in a file here, because the repository is public.
+3. If the region is not `westeurope`, change `region` in `series.json`.
+4. Run `python build_episode.py --check`. It tests the key and both voices and records nothing.
+5. Record one episode with `python build_episode.py ep01 --only 1` and listen to it before the rest. The shelf in the app comes back by itself once `index.json` lists an episode.
+
+Azure bills by the character. `--dry` prints the count for each episode.

@@ -22,7 +22,7 @@ async function load(){ try{ const r=await fetch('podcast/index.json'); if(!r.ok)
 // up to v153 a series was one recording with parts: keep the ticks, drop the rest
 function migrate(){ const p=settings.pod||{}; let ch=false; series.forEach(x=>{ const o=p[x.id]; if(!o) return; eps.filter(e=>e.series===x.id).forEach(e=>{ if(o.done||(o.h||[]).includes(e.n-1)) st(e.id).done=true; }); delete p[x.id]; ch=true; }); if(ch) persistAll(); }
 // saved recordings that no episode uses any more
-async function prune(){ if(!eps.length||typeof caches==='undefined'||!await caches.has(AUDIO_CACHE)) return; const c=await caches.open(AUDIO_CACHE); for(const k of await c.keys()) if(!eps.some(e=>new URL(k.url).pathname.endsWith('/'+e.audio))) await c.delete(k); }
+async function prune(){ if(typeof caches==='undefined'||!await caches.has(AUDIO_CACHE)) return; const c=await caches.open(AUDIO_CACHE); for(const k of await c.keys()) if(!eps.some(e=>new URL(k.url).pathname.endsWith('/'+e.audio))) await c.delete(k); }
 function renderHome(){ const w=$('podHome'); if(!w) return; const show=eps.length&&feedFilter==='all'&&feedStatus==='all'; w.innerHTML='';
   if(!show) return;
   w.innerHTML=series.map(x=>{ const L=eps.filter(e=>e.series===x.id), e=L.find(e=>!st(e.id).done)||L[0]; if(!e) return ''; const s=st(e.id), all=L.every(e=>st(e.id).done), pc=Math.min(100,(s.t||0)/e.dur*100), mid=pc>3&&!s.done;
@@ -52,7 +52,7 @@ function ensure(){ if($('pod')) return;
 }
 function open(id,at,start,quiet){ const e=eps.find(x=>x.id===id); if(!e) return; ensure();
   if(ep!==e){ if(ep) keep(true); ep=e; cur=-1; card=null; quiz=null; $('podTry').innerHTML=$('podQs').innerHTML=''; $('podTitle').textContent=show1(e); want=null; au.src=url(e); rate(settings.podRate||1);
-    $('podScript').innerHTML=e.turns.map((t,i)=>'<button class="podline '+(t.s==='Maya'?'m':'o')+'" data-i="'+i+'"><b>'+esc(t.s)+'</b>'+esc(t.t)+'</button>').join('');
+    $('podScript').innerHTML='<p class="podnote">The voices are computer-generated.</p>'+e.turns.map((t,i)=>'<button class="podline '+(t.s==='Maya'?'m':'o')+'" data-i="'+i+'"><b>'+esc(t.s)+'</b>'+esc(t.t)+'</button>').join('');
     $('podScript').querySelectorAll('.podline').forEach(b=>b.onclick=()=>{ seek(e.turns[+b.dataset.i].at); play(); });
     $('podPartBtn').innerHTML='<span>'+e.n+' of '+sibs(e).length+'</span><b>'+esc(e.title)+'</b>'+I.down; $('podMiniT').textContent=e.title;
     media(); saved(); if(at==null) at=st(id).t||0; }

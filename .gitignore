@@ -5,3 +5,6 @@ add_*.py
 
 # podcast voice parts (rebuilt on demand)
 podcast/.parts/
+
+# recordings that may not be published (made with the Edge voices)
+podcast/.edge/
