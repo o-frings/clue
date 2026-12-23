@@ -980,6 +980,21 @@
   .figtile:last-child{ border-bottom:none; }
   .figtile b{ font-size:24px; font-weight:var(--fw-bold); letter-spacing:-.6px; color:var(--accent); white-space:nowrap; } .figtile span{ font-size:14px; color:var(--l2); text-align:right; }
   .kviz .kvizread:empty{ display:none; }
+  /* figures for the formal sciences: tap cells, truth tables, step lists */
+  .fcells{ display:grid; gap:6px; } .kviz .fcell{ min-height:44px; padding:6px 2px; border:none; border-radius:12px; background:var(--row); color:var(--ink); font-family:inherit; font-size:15px; font-weight:600; cursor:pointer; font-variant-numeric:tabular-nums; }
+  .kviz .fcell.hl{ background:var(--accent-soft); } .kviz .fcell.on{ background:var(--accent); color:#fff; } .fcell.two{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; } .fcell.two span{ font-size:11px; font-weight:500; color:var(--l2); line-height:1.15; } .fcell.two.on span{ color:#fff; }
+  .kviz .fhead{ min-height:36px; border:none; border-radius:10px; background:none; color:var(--l2); font-family:inherit; font-size:13px; font-weight:600; cursor:pointer; } .fhead.l{ text-align:left; } .kviz .fhead.on{ color:var(--accent); } .fcells.bits{ gap:4px; }
+  .fswitch{ display:flex; flex-direction:column; gap:4px; margin:2px 0 12px; } .kviz .figseg + .fswitch{ margin-top:12px; }
+  .ftab{ width:100%; border-collapse:separate; border-spacing:0 3px; font-size:13px; text-align:center; } .ftab th{ font-weight:600; color:var(--l2); padding:4px 2px; } .ftab td{ padding:9px 2px; color:var(--l2); background:var(--row); cursor:pointer; } .ftab td.t{ color:var(--ink); font-weight:600; }
+  .ftab td:first-child{ border-radius:10px 0 0 10px; } .ftab td:last-child{ border-radius:0 10px 10px 0; } .ftab td:only-child{ border-radius:10px; } .ftab tr.here td{ background:color-mix(in srgb,var(--accent) 16%,var(--card)); color:var(--ink); } .ftab tr.brk td{ background:color-mix(in srgb,var(--second) 24%,var(--card)); color:var(--ink); }
+  .figseg.wrap{ flex-wrap:wrap; } .figseg.wrap button{ flex:1 1 28%; min-height:40px; padding:8px 4px; }
+  .fclaim{ font-size:18px; font-weight:600; line-height:1.35; text-align:center; text-wrap:balance; padding:18px 14px; margin-bottom:12px; border-radius:16px; background:var(--tint); }
+  .fsteps{ display:flex; flex-direction:column; gap:8px; margin-top:14px; } .fsteps:empty{ display:none; } .fstep{ font-size:15px; line-height:1.4; padding:10px 14px; border-radius:12px; background:var(--row); animation:fadeup .35s ease both; }
+  .fclaims{ display:flex; flex-direction:column; margin-top:12px; } .fclaimrow{ display:flex; justify-content:space-between; gap:12px; padding:9px 2px; font-size:14px; border-bottom:.5px solid var(--sep); color:var(--l2); } .fclaimrow:last-child{ border-bottom:none; } .fclaimrow.t{ color:var(--ink); } .fclaimrow.t b{ color:var(--accent); }
+  .fouts{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:14px; text-align:center; } .fouts b, .fouts i{ display:block; height:32px; font-size:24px; line-height:32px; } .fouts i{ width:44px; margin:0 auto; border-radius:9px; box-shadow:inset 0 0 0 1px var(--line); } .fouts span{ font-size:12px; color:var(--l2); }
+  .fbig{ font-size:24px; font-weight:var(--fw-bold); text-align:center; margin:2px 0 12px; font-variant-numeric:tabular-nums; } .fbig.ok{ color:var(--accent); }
+  .fdb{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px; } .fdbt{ display:flex; flex-direction:column; gap:3px; align-items:center; padding:12px 4px; border-radius:12px; background:var(--row); } .fdbt span{ font-size:12px; color:var(--l2); } .fdbt b{ font-size:14px; font-variant-numeric:tabular-nums; } .fdbt.main{ grid-column:1/-1; background:var(--tint); } .fdbt.main b{ font-size:20px; } .fdbt.old{ background:color-mix(in srgb,var(--second) 22%,var(--card)); } .fdbt.old b{ text-decoration:line-through; }
+  @media (prefers-reduced-motion: reduce){ .fstep{ animation:none; } }
   .kviz .kvizsvg.figmap{ padding:0; border-radius:14px; background:var(--field); }
   .figmap .mland{ fill:var(--track); stroke:var(--card); stroke-width:.8; } .figmap .mhl{ fill:color-mix(in srgb,var(--accent) 16%,var(--card)); stroke:var(--card); stroke-width:.8; }
   html.dark .figmap .mland{ fill:#3a3a3e; }

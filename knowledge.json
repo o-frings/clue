@@ -3104,6 +3104,39 @@
           "tex": "P_1,\\ P_2,\\ \\ldots \\vdash C",
           "plain": "P₁, P₂, … ⊢ C",
           "caption": "Valid: if the premises hold, the conclusion must."
+        },
+        {
+          "type": "plot",
+          "kind": "truthlab",
+          "vars": [
+            [
+              "P",
+              "it is a bus on this street"
+            ],
+            [
+              "Q",
+              "it goes to the station"
+            ]
+          ],
+          "forms": [
+            {
+              "name": "Valid form",
+              "arg": [
+                "P → Q",
+                "P",
+                "Q"
+              ]
+            },
+            {
+              "name": "Broken form",
+              "arg": [
+                "P → Q",
+                "Q",
+                "P"
+              ]
+            }
+          ],
+          "caption": "Flip a switch or tap a row. An argument is valid when no row has true premises and a false conclusion."
         }
       ],
       "src": [
@@ -3180,6 +3213,39 @@
           "tex": "P \\rightarrow Q,\\ P \\vdash Q",
           "plain": "P→Q, P ⊢ Q",
           "caption": "Modus ponens (and modus tollens: P→Q, ¬Q ⊢ ¬P)."
+        },
+        {
+          "type": "plot",
+          "kind": "truthlab",
+          "vars": [
+            [
+              "P",
+              "the shop is open"
+            ],
+            [
+              "Q",
+              "the lights are on"
+            ]
+          ],
+          "forms": [
+            {
+              "name": "Modus ponens",
+              "arg": [
+                "P → Q",
+                "P",
+                "Q"
+              ]
+            },
+            {
+              "name": "Modus tollens",
+              "arg": [
+                "P → Q",
+                "¬Q",
+                "¬P"
+              ]
+            }
+          ],
+          "caption": "A shop that turns its lights on whenever it is open."
         }
       ],
       "prereq": [
@@ -3260,6 +3326,30 @@
           "tex": "P \\rightarrow Q,\\ Q \\nvdash P",
           "plain": "P→Q, Q ⊬ P",
           "caption": "Invalid — Q can have other causes."
+        },
+        {
+          "type": "plot",
+          "kind": "truthlab",
+          "vars": [
+            [
+              "P",
+              "your flatmate baked"
+            ],
+            [
+              "Q",
+              "it smells of bread"
+            ]
+          ],
+          "forms": [
+            {
+              "arg": [
+                "P → Q",
+                "Q",
+                "P"
+              ]
+            }
+          ],
+          "caption": "Find the evening when the kitchen smells of bread and nobody baked."
         }
       ],
       "prereq": [
@@ -3353,6 +3443,22 @@
           "tex": "P,\\ Q,\\ R \\in \\{\\top,\\ \\bot\\}",
           "plain": "P, Q, R ∈ {⊤, ⊥}",
           "caption": "Each proposition is true (⊤) or false (⊥)."
+        },
+        {
+          "type": "plot",
+          "kind": "truthlab",
+          "vars": [
+            [
+              "P",
+              "the rent is due on Friday"
+            ]
+          ],
+          "forms": [
+            {
+              "show": "P"
+            }
+          ],
+          "caption": "A statement you can check against the contract."
         }
       ],
       "quiz": [
@@ -3422,6 +3528,48 @@
           "tex": "\\neg \\quad \\wedge \\quad \\vee \\quad \\rightarrow \\quad \\leftrightarrow",
           "plain": "¬  ∧  ∨  →  ↔",
           "caption": "not, and, or, if–then, iff."
+        },
+        {
+          "type": "plot",
+          "kind": "truthlab",
+          "vars": [
+            [
+              "P",
+              "you buy a coffee"
+            ],
+            [
+              "Q",
+              "you buy a cake"
+            ]
+          ],
+          "forms": [
+            {
+              "name": "not",
+              "show": "¬P",
+              "note": "It flips one answer."
+            },
+            {
+              "name": "and",
+              "show": "P ∧ Q",
+              "note": "It needs both."
+            },
+            {
+              "name": "or",
+              "show": "P ∨ Q",
+              "note": "One is enough."
+            },
+            {
+              "name": "if–then",
+              "show": "P → Q",
+              "note": "It fails only when P is true and Q is false."
+            },
+            {
+              "name": "iff",
+              "show": "P ↔ Q",
+              "note": "Both answers have to match."
+            }
+          ],
+          "caption": "Two answers go in, one comes out. Choose the connective."
         }
       ],
       "quiz": [
@@ -3495,6 +3643,31 @@
           "tex": "P \\wedge Q:\\ TT\\to T,\\ TF\\to F,\\ FT\\to F,\\ FF\\to F",
           "plain": "P∧Q: TT→T, TF→F, FT→F, FF→F",
           "caption": "The truth table for AND."
+        },
+        {
+          "type": "plot",
+          "kind": "truthlab",
+          "vars": [
+            [
+              "P",
+              "you are a student"
+            ],
+            [
+              "Q",
+              "it is Monday"
+            ]
+          ],
+          "forms": [
+            {
+              "name": "Needs both",
+              "show": "P ∧ Q"
+            },
+            {
+              "name": "One is enough",
+              "show": "P ∨ Q"
+            }
+          ],
+          "caption": "The cinema discount for students on Mondays. Every possible customer has a row."
         }
       ],
       "quiz": [
@@ -3565,6 +3738,34 @@
           "tex": "P \\vee \\neg P \\equiv \\top",
           "plain": "P ∨ ¬P ≡ ⊤",
           "caption": "Law of excluded middle — a tautology."
+        },
+        {
+          "type": "plot",
+          "kind": "truthlab",
+          "vars": [
+            [
+              "P",
+              "your team wins"
+            ]
+          ],
+          "forms": [
+            {
+              "name": "Wins or not",
+              "show": "P ∨ ¬P",
+              "note": "It tells you nothing."
+            },
+            {
+              "name": "Wins and not",
+              "show": "P ∧ ¬P",
+              "note": "It can never come true."
+            },
+            {
+              "name": "Just wins",
+              "show": "P",
+              "note": "This one takes a risk."
+            }
+          ],
+          "caption": "Three predictions about Saturday. Which one could turn out wrong?"
         }
       ],
       "quiz": [
@@ -3635,6 +3836,37 @@
           "tex": "\\neg(P \\wedge Q) \\equiv \\neg P \\vee \\neg Q",
           "plain": "¬(P∧Q) ≡ ¬P ∨ ¬Q   (and ¬(P∨Q) ≡ ¬P ∧ ¬Q)",
           "caption": "Negation swaps AND and OR."
+        },
+        {
+          "type": "plot",
+          "kind": "truthlab",
+          "vars": [
+            [
+              "P",
+              "you have eggs"
+            ],
+            [
+              "Q",
+              "you have milk"
+            ]
+          ],
+          "forms": [
+            {
+              "name": "Not both",
+              "same": [
+                "¬(P ∧ Q)",
+                "¬P ∨ ¬Q"
+              ]
+            },
+            {
+              "name": "Neither",
+              "same": [
+                "¬(P ∨ Q)",
+                "¬P ∧ ¬Q"
+              ]
+            }
+          ],
+          "caption": "Pancakes need eggs and milk. Two ways to say that you are stuck."
         }
       ],
       "quiz": [
@@ -3698,6 +3930,37 @@
           "tex": "(P \\rightarrow Q) \\equiv (\\neg Q \\rightarrow \\neg P)",
           "plain": "(P→Q) ≡ (¬Q→¬P)",
           "caption": "A conditional equals its contrapositive."
+        },
+        {
+          "type": "plot",
+          "kind": "truthlab",
+          "vars": [
+            [
+              "P",
+              "you are a member"
+            ],
+            [
+              "Q",
+              "the gate opens"
+            ]
+          ],
+          "forms": [
+            {
+              "name": "Contrapositive",
+              "same": [
+                "P → Q",
+                "¬Q → ¬P"
+              ]
+            },
+            {
+              "name": "Converse",
+              "same": [
+                "P → Q",
+                "Q → P"
+              ]
+            }
+          ],
+          "caption": "A gym gate that opens for members. The contrapositive says the same, and the converse says something else."
         }
       ],
       "quiz": [
@@ -3769,6 +4032,30 @@
           "tex": "P \\vee Q,\\ \\neg P \\vdash Q",
           "plain": "P∨Q, ¬P ⊢ Q",
           "caption": "Disjunctive syllogism (valid)."
+        },
+        {
+          "type": "plot",
+          "kind": "truthlab",
+          "vars": [
+            [
+              "P",
+              "they are in the coat"
+            ],
+            [
+              "Q",
+              "they are in the bag"
+            ]
+          ],
+          "forms": [
+            {
+              "arg": [
+                "P ∨ Q",
+                "¬P",
+                "Q"
+              ]
+            }
+          ],
+          "caption": "Your keys are in your coat or in your bag, and the coat is empty."
         }
       ],
       "quiz": [
@@ -3843,6 +4130,34 @@
           "tex": "P \\rightarrow Q,\\ Q \\rightarrow R \\vdash P \\rightarrow R",
           "plain": "P→Q, Q→R ⊢ P→R",
           "caption": "Conditionals chain (valid)."
+        },
+        {
+          "type": "plot",
+          "kind": "truthlab",
+          "vars": [
+            [
+              "P",
+              "the babysitter cancels"
+            ],
+            [
+              "Q",
+              "you stay at home"
+            ],
+            [
+              "R",
+              "the ticket is wasted"
+            ]
+          ],
+          "forms": [
+            {
+              "arg": [
+                "P → Q",
+                "Q → R",
+                "P → R"
+              ]
+            }
+          ],
+          "caption": "One cancelled babysitter, one wasted ticket."
         }
       ],
       "quiz": [
@@ -3914,6 +4229,30 @@
           "tex": "P \\rightarrow Q,\\ \\neg P \\nvdash \\neg Q",
           "plain": "P→Q, ¬P ⊬ ¬Q",
           "caption": "Invalid — other causes can give Q."
+        },
+        {
+          "type": "plot",
+          "kind": "truthlab",
+          "vars": [
+            [
+              "P",
+              "you spend 50 euros"
+            ],
+            [
+              "Q",
+              "delivery is free"
+            ]
+          ],
+          "forms": [
+            {
+              "arg": [
+                "P → Q",
+                "¬P",
+                "¬Q"
+              ]
+            }
+          ],
+          "caption": "Find the customer who spends less and still gets free delivery."
         }
       ],
       "quiz": [
@@ -3989,6 +4328,39 @@
           "tex": "\\forall x\\, P(x) \\qquad \\exists x\\, P(x)",
           "plain": "∀x P(x)   ∃x P(x)",
           "caption": "for all x, P(x);  there exists x, P(x)."
+        },
+        {
+          "type": "plot",
+          "kind": "tally",
+          "items": [
+            "Ana",
+            "Ben",
+            "Cleo",
+            "Dan",
+            "Eva",
+            "Finn",
+            "Gus",
+            "Hana"
+          ],
+          "on": "eats meat",
+          "off": "vegetarian",
+          "init": 7,
+          "claims": [
+            [
+              "∀ Every guest eats meat",
+              "all"
+            ],
+            [
+              "∃ Some guest eats meat",
+              "some"
+            ]
+          ],
+          "say": [
+            "Everyone eats meat, so both are true.",
+            "Vegetarians: #. One is enough to make “every” false, and “some” needs only one meat eater.",
+            "Nobody eats meat, so both are false."
+          ],
+          "caption": "Eight dinner guests. Tap a guest to change what they eat."
         }
       ],
       "quiz": [
@@ -4061,6 +4433,47 @@
           "tex": "\\neg \\forall x\\, P(x) \\equiv \\exists x\\, \\neg P(x)",
           "plain": "¬∀x P(x) ≡ ∃x ¬P(x)",
           "caption": "Negation swaps ∀ and ∃."
+        },
+        {
+          "type": "plot",
+          "kind": "tally",
+          "items": [
+            "Hall",
+            "Bath",
+            "Bed 1",
+            "Bed 2",
+            "Desk",
+            "Sofa",
+            "Kitchen",
+            "Stairs"
+          ],
+          "on": "works",
+          "off": "cold",
+          "init": 8,
+          "claims": [
+            [
+              "Every radiator works",
+              "all"
+            ],
+            [
+              "Some radiator is cold",
+              "notall"
+            ],
+            [
+              "Some radiator works",
+              "some"
+            ],
+            [
+              "Every radiator is cold",
+              "none"
+            ]
+          ],
+          "say": [
+            "All of them work. Turn one cold and watch two lines flip together.",
+            "“Every one works” is false exactly when “some radiator is cold” is true.",
+            "All cold. “Some radiator works” has just turned false."
+          ],
+          "caption": "Eight radiators. Tap one to switch it between warm and cold."
         }
       ],
       "quiz": [
@@ -4137,6 +4550,35 @@
           "tex": "\\exists x\\, \\neg P(x) \\;\\Rightarrow\\; \\neg \\forall x\\, P(x)",
           "plain": "one x with ¬P(x) ⇒ not all are P",
           "caption": "A single counterexample refutes a universal."
+        },
+        {
+          "type": "plot",
+          "kind": "tally",
+          "items": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri",
+            "Sat",
+            "Sun",
+            "Mon 2"
+          ],
+          "on": "on time",
+          "off": "late",
+          "init": 8,
+          "claims": [
+            [
+              "It is on time every day",
+              "all"
+            ]
+          ],
+          "say": [
+            "Eight punctual mornings fit the claim and still do not prove it.",
+            "Late mornings: #. The claim is gone, and one would have been enough.",
+            "Never on time. One late bus was already enough."
+          ],
+          "caption": "The claim: the 8 o’clock bus is on time every day. Tap a morning to make the bus late."
         }
       ],
       "xref": [
@@ -4211,6 +4653,11 @@
           "tex": "\\text{All } M \\text{ are } P;\\ \\text{all } S \\text{ are } M \\;\\therefore\\; \\text{all } S \\text{ are } P",
           "plain": "All M are P; all S are M ∴ all S are P",
           "caption": "The 'Barbara' syllogism."
+        },
+        {
+          "type": "plot",
+          "kind": "rings",
+          "caption": "Everything on the bottom shelf is half price, and the soups stand on it. Slide the rings and try to find a soup at full price."
         }
       ],
       "quiz": [
@@ -4280,6 +4727,32 @@
           "tex": "\\text{assume } \\neg P \\;\\Rightarrow\\; (Q \\wedge \\neg Q) \\;\\Rightarrow\\; P",
           "plain": "assume ¬P ⇒ contradiction ⇒ P",
           "caption": "Reductio ad absurdum."
+        },
+        {
+          "type": "plot",
+          "kind": "choice",
+          "claim": "Did you pay for lunch by card?",
+          "options": [
+            [
+              "Suppose by cash",
+              [
+                "You left home with one 20 euro note.",
+                "Paying cash would have broken it into change.",
+                "The note is still whole in your pocket."
+              ],
+              "It would be both broken and whole. The assumption falls, so you paid by card."
+            ],
+            [
+              "Suppose by card",
+              [
+                "The note stays whole.",
+                "It is whole in your pocket."
+              ],
+              "No clash. That alone proves nothing, so try the opposite."
+            ]
+          ],
+          "start": "You had one 20 euro note and no other cash.",
+          "caption": "Assume the opposite and see where it leads."
         }
       ],
       "quiz": [
@@ -4355,6 +4828,11 @@
           "tex": "P(1) \\;\\wedge\\; \\big(P(n) \\to P(n{+}1)\\big) \\;\\Rightarrow\\; \\forall n\\, P(n)",
           "plain": "P(1) and (P(n)→P(n+1)) ⇒ ∀n P(n)",
           "caption": "Base case + inductive step."
+        },
+        {
+          "type": "plot",
+          "kind": "dominoes",
+          "caption": "One domino for each whole number. Both switches have to be on."
         }
       ],
       "xref": [
@@ -4758,6 +5236,25 @@
           "tex": "P \\;\\Leftarrow\\; P",
           "plain": "P because P",
           "caption": "The conclusion is its own premise."
+        },
+        {
+          "type": "plot",
+          "kind": "truthlab",
+          "vars": [
+            [
+              "P",
+              "the dealer is honest"
+            ]
+          ],
+          "forms": [
+            {
+              "arg": [
+                "P",
+                "P"
+              ]
+            }
+          ],
+          "caption": "The dealer’s only reason is his conclusion. The form is valid, and you have learned nothing."
         }
       ],
       "quiz": [
@@ -4996,7 +5493,14 @@
           "answer": 0
         }
       ],
-      "example": "Two friends agree that a porch light on means 'come over' and off means 'busy'. With eight lights in a row they could spell out letters, or say how dark to shade a square in a drawing. A computer does this with billions of tiny switches, and the agreed code decides what each pattern means."
+      "example": "Two friends agree that a porch light on means 'come over' and off means 'busy'. With eight lights in a row they could spell out letters, or say how dark to shade a square in a drawing. A computer does this with billions of tiny switches, and the agreed code decides what each pattern means.",
+      "media": [
+        {
+          "type": "plot",
+          "kind": "bits",
+          "caption": "Tap the lights. This is one byte, eight on-or-off switches."
+        }
+      ]
     },
     {
       "id": "cs-bigo",
@@ -5067,40 +5571,8 @@
       "media": [
         {
           "type": "plot",
-          "kind": "curves",
-          "curves": [
-            {
-              "fn": "log",
-              "params": {},
-              "label": "log n"
-            },
-            {
-              "fn": "line",
-              "params": {
-                "m": 1,
-                "b": 0
-              },
-              "label": "n"
-            },
-            {
-              "fn": "quadratic",
-              "params": {
-                "a": 1,
-                "b": 0,
-                "c": 0
-              },
-              "label": "n^2"
-            }
-          ],
-          "domain": [
-            1,
-            10
-          ],
-          "yrange": [
-            0,
-            100
-          ],
-          "caption": "As input size n grows, n^2 cost shoots up while n rises in a line and log n stays nearly flat — why a better Big-O wins on large inputs."
+          "kind": "growth",
+          "caption": "Four jobs at the same party. Slide the guest list and see which bar runs away."
         }
       ],
       "example": "At a party of ten, reading out the guest list means ten names, while having everyone shake hands with everyone else means 45 handshakes. With a hundred guests the list grows to a hundred names and the handshakes to 4,950. Big-O describes that growth: which jobs stay manageable as the crowd gets bigger."
@@ -5173,7 +5645,35 @@
           ]
         }
       ],
-      "example": "A friend claims she can predict what anyone will do. You decide to hear her prediction about you and do the opposite: if she says you will leave the party, you stay. She is bound to be wrong. Turing used that trick to show no program can predict, for every program, whether it will ever stop."
+      "example": "A friend claims she can predict what anyone will do. You decide to hear her prediction about you and do the opposite: if she says you will leave the party, you stay. She is bound to be wrong. Turing used that trick to show no program can predict, for every program, whether it will ever stop.",
+      "media": [
+        {
+          "type": "plot",
+          "kind": "choice",
+          "claim": "“I can predict what anyone will do.” You read the prediction and do the opposite.",
+          "options": [
+            [
+              "Predicts: you stay",
+              [
+                "You read “stay”.",
+                "You leave."
+              ],
+              "The prediction was wrong."
+            ],
+            [
+              "Predicts: you leave",
+              [
+                "You read “leave”.",
+                "You stay."
+              ],
+              "The prediction was wrong."
+            ]
+          ],
+          "start": "Choose a prediction for her.",
+          "end": "No prediction works, so no such predictor can exist.",
+          "caption": "The friend is the program that predicts, and you are the program that does the opposite."
+        }
+      ]
     },
     {
       "id": "stat-lln",
@@ -5265,17 +5765,8 @@
       "media": [
         {
           "type": "plot",
-          "kind": "gaussian",
-          "params": {
-            "mu": 0,
-            "sigma": 1
-          },
-          "domain": [
-            -4,
-            4
-          ],
-          "shade": true,
-          "caption": "Whatever you start with, the averages of many draws pile up into this bell."
+          "kind": "clt",
+          "caption": "Exact chances for the average of several rolls. The plum curve is the normal distribution with the same mean and spread."
         }
       ],
       "deploy": "Explains why so many quantities are bell-shaped, and licenses much of standard statistics.",
@@ -5404,63 +5895,8 @@
       "media": [
         {
           "type": "plot",
-          "kind": "points",
-          "pts": [
-            [
-              -5,
-              -3.2
-            ],
-            [
-              -4,
-              -2
-            ],
-            [
-              -3,
-              -2.8
-            ],
-            [
-              -2,
-              -1
-            ],
-            [
-              -1,
-              -1.5
-            ],
-            [
-              0,
-              0.4
-            ],
-            [
-              1,
-              0.2
-            ],
-            [
-              2,
-              1.6
-            ],
-            [
-              3,
-              1.3
-            ],
-            [
-              4,
-              2.9
-            ],
-            [
-              5,
-              2.4
-            ]
-          ],
-          "fit": true,
-          "domain": [
-            -6,
-            6
-          ],
-          "yrange": [
-            -4,
-            4
-          ],
-          "caption": "Scattered points with a fitted line show a clear positive correlation, which on its own says nothing about whether one variable causes the other."
+          "kind": "shoes",
+          "caption": "Invented data: 84 children aged 5 to 10. Age drives both shoe size and reading."
         }
       ],
       "example": "Children with bigger shoes read better. Buying your child larger trainers won't help with spelling, because age is behind both: older children have bigger feet and more years of school."
@@ -5957,7 +6393,14 @@
           ]
         }
       ],
-      "example": "Picture a hotel with endless rooms, each with an endless door code. A clerk claims her list holds every possible code. You write one that differs from the first code in its first digit, from the second in its second, and so on. It is missing from her list, so there are more codes than rooms."
+      "example": "Picture a hotel with endless rooms, each with an endless door code. A clerk claims her list holds every possible code. You write one that differs from the first code in its first digit, from the second in its second, and so on. It is missing from her list, so there are more codes than rooms.",
+      "media": [
+        {
+          "type": "plot",
+          "kind": "cantor",
+          "caption": "Six rooms from an endless list. Each diagonal digit changes: a 5 becomes a 6, anything else becomes a 5."
+        }
+      ]
     },
     {
       "id": "math-godel",
@@ -6011,7 +6454,35 @@
           "tol": 0.0
         }
       ],
-      "example": "A strict librarian stamps a note 'true' only when she can prove it, and she never makes a mistake. You hand her a note saying 'you will never stamp this note'. Stamping it would make it false, so she cannot, and so the note is true. Gödel built such a note inside arithmetic."
+      "example": "A strict librarian stamps a note 'true' only when she can prove it, and she never makes a mistake. You hand her a note saying 'you will never stamp this note'. Stamping it would make it false, so she cannot, and so the note is true. Gödel built such a note inside arithmetic.",
+      "media": [
+        {
+          "type": "plot",
+          "kind": "choice",
+          "claim": "“The clerk will never stamp this card.”",
+          "options": [
+            [
+              "Stamp it",
+              [
+                "The clerk stamps only true cards.",
+                "Now the card has a stamp, so what it says is false.",
+                "An honest clerk cannot do that."
+              ],
+              "Stamping it makes the clerk dishonest."
+            ],
+            [
+              "Leave it",
+              [
+                "No stamp, so what the card says is true.",
+                "The clerk can never confirm it without making it false."
+              ],
+              "The card is true, and this clerk can never prove it."
+            ]
+          ],
+          "start": "The clerk stamps only what is true. What happens to this card?",
+          "caption": "A story version of Gödel’s sentence, which says of itself that it has no proof."
+        }
+      ]
     },
     {
       "id": "math-base-rate",
@@ -6166,7 +6637,14 @@
           ]
         }
       ],
-      "example": "Ana scores more often than Ben from penalties, and more often from long shots too. Yet her overall scoring rate is lower, because she takes mostly long shots while Ben takes mostly penalties. Compare like with like and Ana is the better striker."
+      "example": "Ana scores more often than Ben from penalties, and more often from long shots too. Yet her overall scoring rate is lower, because she takes mostly long shots while Ben takes mostly penalties. Compare like with like and Ana is the better striker.",
+      "media": [
+        {
+          "type": "plot",
+          "kind": "simpson",
+          "caption": "Invented scoring rates that stay fixed: Ana 80% and 20%, Ben 70% and 10%. Only the mix of shots changes."
+        }
+      ]
     },
     {
       "id": "phys-entropy",
@@ -11483,6 +11961,11 @@
           "tex": "3x + 5 \\quad\\text{at } x=4 \\;\\Rightarrow\\; 17",
           "plain": "3x + 5 at x=4 ⇒ 17",
           "caption": "An expression is a recipe; plug in a value."
+        },
+        {
+          "type": "plot",
+          "kind": "recipe",
+          "caption": "The recipe says 75 grams of pasta per guest. The letter g waits for the number."
         }
       ],
       "deploy": "Lets one statement cover every case at once — the move from arithmetic to algebra.",
@@ -11553,6 +12036,11 @@
           "tex": "x + 3 = 7 \\;\\Rightarrow\\; x = 4",
           "plain": "x + 3 = 7 ⇒ x = 4",
           "caption": "Subtract 3 from both sides to isolate x."
+        },
+        {
+          "type": "plot",
+          "kind": "balance",
+          "caption": "x + 3 = 7 on a pair of scales. Change one side only and it tips."
         }
       ],
       "deploy": "Turns 'solving for x' into a mechanical routine: isolate the unknown by undoing operations symmetrically.",
@@ -11619,17 +12107,8 @@
       "media": [
         {
           "type": "plot",
-          "kind": "function",
-          "fn": "line",
-          "params": {
-            "m": 2,
-            "b": 1
-          },
-          "domain": [
-            -3,
-            3
-          ],
-          "caption": "f(x) = 2x + 1 — one output for every input."
+          "kind": "fmachine",
+          "caption": "A machine that follows one rule. Slide the input and the dots draw its graph."
         }
       ],
       "deploy": "Names the basic object of all higher maths: a dependable input→output rule you can graph, combine and analyse.",
@@ -11707,20 +12186,8 @@
         },
         {
           "type": "plot",
-          "kind": "function",
-          "fn": "exp",
-          "params": {
-            "k": 0.6931
-          },
-          "domain": [
-            0,
-            8
-          ],
-          "yrange": [
-            0,
-            260
-          ],
-          "caption": "2ˣ explodes — each step doubles the last."
+          "kind": "fold",
+          "caption": "Each square is one layer of a folded sheet of paper."
         }
       ],
       "deploy": "Compresses repeated multiplication and gives a clean way to handle very large or very small numbers.",
@@ -11793,17 +12260,8 @@
         },
         {
           "type": "plot",
-          "kind": "function",
-          "fn": "log",
-          "domain": [
-            0.15,
-            8
-          ],
-          "yrange": [
-            -2.1,
-            2.2
-          ],
-          "caption": "The logarithm: quick to rise, then a slow crawl."
+          "kind": "logline",
+          "caption": "A rumour that reaches ten times as many people each day, drawn on two scales."
         }
       ],
       "deploy": "Lets you read quantities that span orders of magnitude, and replace awkward products with sums.",
@@ -11872,34 +12330,8 @@
       "media": [
         {
           "type": "plot",
-          "kind": "linline",
-          "controls": [
-            {
-              "name": "m",
-              "min": -3,
-              "max": 3,
-              "step": 0.5,
-              "value": 1,
-              "label": "slope m"
-            },
-            {
-              "name": "b",
-              "min": -3,
-              "max": 3,
-              "step": 0.5,
-              "value": 1,
-              "label": "intercept b"
-            }
-          ],
-          "domain": [
-            -5,
-            5
-          ],
-          "yrange": [
-            -6,
-            6
-          ],
-          "caption": "Drag m and b: the line tilts and shifts."
+          "kind": "straight",
+          "caption": "The plum dot is where the line starts, at b. The plum corner is one step right and the climb m that comes with it."
         }
       ],
       "deploy": "The default first model whenever one quantity changes steadily with another.",
@@ -11963,43 +12395,8 @@
       "media": [
         {
           "type": "plot",
-          "kind": "function",
-          "fn": "quadratic",
-          "controls": [
-            {
-              "name": "a",
-              "min": -2,
-              "max": 2,
-              "step": 0.5,
-              "value": 1,
-              "label": "a"
-            },
-            {
-              "name": "b",
-              "min": -3,
-              "max": 3,
-              "step": 0.5,
-              "value": 0,
-              "label": "b"
-            },
-            {
-              "name": "c",
-              "min": -3,
-              "max": 3,
-              "step": 0.5,
-              "value": -2,
-              "label": "c"
-            }
-          ],
-          "domain": [
-            -3,
-            3
-          ],
-          "yrange": [
-            -6,
-            8
-          ],
-          "caption": "y = ax² + bx + c — change a, b, c to reshape the parabola."
+          "kind": "parabola",
+          "caption": "y = ax² + bx + c. The plum dots are the answers the quadratic formula gives."
         }
       ],
       "deploy": "The first step beyond straight lines, and the shape of the cost surfaces optimisers descend.",
@@ -12073,20 +12470,8 @@
         },
         {
           "type": "plot",
-          "kind": "bars",
-          "values": [
-            1,
-            2,
-            3,
-            4
-          ],
-          "labels": [
-            "x₁",
-            "x₂",
-            "x₃",
-            "x₄"
-          ],
-          "caption": "Σ adds the bars: 1 + 2 + 3 + 4 = 10."
+          "kind": "sigma",
+          "caption": "Sigma says where to start, where to stop and what to add."
         }
       ],
       "deploy": "Compresses 'add up many terms' into one symbol you'll meet in every quantitative field.",
@@ -12163,17 +12548,8 @@
         },
         {
           "type": "plot",
-          "kind": "function",
-          "fn": "sinc",
-          "domain": [
-            -12,
-            12
-          ],
-          "yrange": [
-            -0.3,
-            1.15
-          ],
-          "caption": "sin(x)/x has a hole at 0, yet heads to 1."
+          "kind": "limit",
+          "caption": "sin(x) ÷ x has a hole at 0. Slide the two dots towards it from both sides."
         }
       ],
       "deploy": "Lets you reason about behaviour at a point a function can't actually reach — the gateway to derivatives and integrals.",
@@ -12251,32 +12627,8 @@
         },
         {
           "type": "plot",
-          "kind": "tangent",
-          "fn": "quadratic",
-          "params": {
-            "a": 0.25,
-            "b": 0,
-            "c": 0
-          },
-          "controls": [
-            {
-              "name": "x",
-              "min": -5,
-              "max": 5,
-              "step": 0.25,
-              "value": 2,
-              "label": "point x"
-            }
-          ],
-          "domain": [
-            -5,
-            5
-          ],
-          "yrange": [
-            -1,
-            7
-          ],
-          "caption": "Slide the point — the tangent's slope is the derivative."
+          "kind": "secant",
+          "caption": "The curve is x². The orange line runs through both points, and the dashed line is the slope they settle on."
         }
       ],
       "deploy": "The universal tool for rates of change: speed, growth, marginal cost, and the direction to adjust a model.",
@@ -12347,23 +12699,8 @@
       "media": [
         {
           "type": "plot",
-          "kind": "function",
-          "fn": "quadratic",
-          "params": {
-            "a": -0.25,
-            "b": 0,
-            "c": 2
-          },
-          "domain": [
-            -2.5,
-            2.5
-          ],
-          "yrange": [
-            0,
-            2.4
-          ],
-          "shade": true,
-          "caption": "The shaded area is the integral ∫ f(x) dx."
+          "kind": "riemann",
+          "caption": "A tap that runs unevenly (invented numbers). Each slice pretends the flow stood still for a moment."
         }
       ],
       "deploy": "Turns a rate into a total: accumulate speed into distance, a density into a probability, a flow into a quantity.",
@@ -12443,18 +12780,8 @@
         },
         {
           "type": "plot",
-          "kind": "network",
-          "layers": [
-            1,
-            1,
-            1
-          ],
-          "labels": [
-            "x",
-            "u = g(x)",
-            "y = f(u)"
-          ],
-          "caption": "A chain x → u → y; the rates multiply along it."
+          "kind": "chain",
+          "caption": "A price rise passes through two links, and the two rates multiply. The rates are invented."
         }
       ],
       "deploy": "Differentiates any composition — and underpins backpropagation, the engine of modern AI training.",
@@ -12533,14 +12860,8 @@
         },
         {
           "type": "plot",
-          "kind": "contour",
-          "fn": "bowl",
-          "range": 3,
-          "point": [
-            1.4,
-            1.1
-          ],
-          "caption": "On the bowl f = x² + y², ∇f points outward — straight uphill."
+          "kind": "hill",
+          "caption": "A valley seen from above. Tap anywhere to stand there. The grey arrows are the two slopes, and the orange arrow combines them."
         }
       ],
       "deploy": "Gives the direction to step when tuning many numbers at once — the basis of gradient descent.",
@@ -12609,16 +12930,8 @@
       "media": [
         {
           "type": "plot",
-          "kind": "vectors",
-          "vecs": [
-            [
-              3,
-              2,
-              "v"
-            ]
-          ],
-          "range": 5,
-          "caption": "The vector [3, 2] as an arrow from the origin."
+          "kind": "vec",
+          "caption": "Start in the middle and follow the dashed steps, or go straight along the arrow."
         }
       ],
       "deploy": "The basic unit of data and geometry alike: one object you can picture as an arrow or compute with as numbers.",
@@ -12691,43 +13004,8 @@
       "media": [
         {
           "type": "plot",
-          "kind": "vectoradd",
-          "controls": [
-            {
-              "name": "ax",
-              "min": -4,
-              "max": 4,
-              "step": 1,
-              "value": 3,
-              "label": "a x"
-            },
-            {
-              "name": "ay",
-              "min": -4,
-              "max": 4,
-              "step": 1,
-              "value": 1,
-              "label": "a y"
-            },
-            {
-              "name": "bx",
-              "min": -4,
-              "max": 4,
-              "step": 1,
-              "value": 1,
-              "label": "b x"
-            },
-            {
-              "name": "by",
-              "min": -4,
-              "max": 4,
-              "step": 1,
-              "value": 2,
-              "label": "b y"
-            }
-          ],
-          "range": 6,
-          "caption": "a + b, tip-to-tail."
+          "kind": "vecadd",
+          "caption": "Two errands on a street map, one after the other (plum), and the direct walk (orange)."
         }
       ],
       "deploy": "The two operations every later idea is built from: combine vectors and rescale them.",
@@ -12805,35 +13083,8 @@
         },
         {
           "type": "plot",
-          "kind": "dotproduct",
-          "controls": [
-            {
-              "name": "theta",
-              "min": 0,
-              "max": 180,
-              "step": 5,
-              "value": 45,
-              "label": "angle θ"
-            },
-            {
-              "name": "la",
-              "min": 1,
-              "max": 4,
-              "step": 0.5,
-              "value": 3,
-              "label": "|a|"
-            },
-            {
-              "name": "lb",
-              "min": 1,
-              "max": 4,
-              "step": 0.5,
-              "value": 3,
-              "label": "|b|"
-            }
-          ],
-          "range": 5,
-          "caption": "Swing θ: the dot product peaks when aligned, hits 0 at 90°."
+          "kind": "align",
+          "caption": "The shadow is the part of b that lies along a."
         }
       ],
       "deploy": "The workhorse of similarity and projection — and the operation inside every matrix multiply and attention score.",
@@ -12908,16 +13159,9 @@
         },
         {
           "type": "plot",
-          "kind": "vectors",
-          "vecs": [
-            [
-              4,
-              3,
-              "length 5"
-            ]
-          ],
-          "range": 6,
-          "caption": "‖[4, 3]‖ = √(16 + 9) = 5 — the hypotenuse."
+          "kind": "vec",
+          "mode": "length",
+          "caption": "Streets on a city map. The straight line is the way a bird would fly."
         }
       ],
       "deploy": "Defines size and closeness for data — the basis of distance, error magnitude and similarity searches.",
@@ -12991,6 +13235,11 @@
           "tex": "A = \\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}",
           "plain": "A = [[1, 2], [3, 4]]",
           "caption": "A 2×2 matrix: rows and columns."
+        },
+        {
+          "type": "plot",
+          "kind": "matgrid",
+          "caption": "The week’s shopping. Tap a name to read across, a product to read down, or a number to add one."
         }
       ],
       "deploy": "The container for data tables and for transformations alike — the central object of linear algebra.",
@@ -13064,43 +13313,8 @@
       "media": [
         {
           "type": "plot",
-          "kind": "lintransform",
-          "controls": [
-            {
-              "name": "a",
-              "min": -2,
-              "max": 2,
-              "step": 0.25,
-              "value": 1,
-              "label": "a"
-            },
-            {
-              "name": "b",
-              "min": -2,
-              "max": 2,
-              "step": 0.25,
-              "value": 0.5,
-              "label": "b"
-            },
-            {
-              "name": "c",
-              "min": -2,
-              "max": 2,
-              "step": 0.25,
-              "value": 0,
-              "label": "c"
-            },
-            {
-              "name": "d",
-              "min": -2,
-              "max": 2,
-              "step": 0.25,
-              "value": 1,
-              "label": "d"
-            }
-          ],
-          "range": 4,
-          "caption": "Move the matrix [[a, b], [c, d]] — watch the grid transform."
+          "kind": "moveplane",
+          "caption": "The matrix has a and b on top, c and d below. Its columns say where the two black arrows land."
         }
       ],
       "deploy": "Reframes a matrix as a verb, not a table: it does something to space. This view unlocks the rest of the subject.",
@@ -13176,6 +13390,11 @@
           "tex": "(AB)\\,\\vec x = A\\,(B\\,\\vec x)",
           "plain": "(AB)x = A(Bx)",
           "caption": "The product is composition: B first, then A."
+        },
+        {
+          "type": "plot",
+          "kind": "twostep",
+          "caption": "A photo of the letter F, turned a quarter turn and stretched to double width, in both orders."
         }
       ],
       "deploy": "Lets you collapse a whole pipeline of transformations into one matrix — and explains layered models.",
@@ -13252,6 +13471,11 @@
           "plain": "A · A⁻¹ = I",
           "say": "A times A-inverse gives the identity — the do-nothing matrix.",
           "caption": "The inverse cancels the transformation."
+        },
+        {
+          "type": "plot",
+          "kind": "inverse",
+          "caption": "An edit to a photo, and the edit that takes it back. The grey F is the original."
         }
       ],
       "deploy": "The formal 'undo' button — and the route to solving equations and reversing models.",
@@ -13331,19 +13555,8 @@
         },
         {
           "type": "plot",
-          "kind": "lines",
-          "lines": [
-            [
-              -2,
-              5
-            ],
-            [
-              1,
-              -1
-            ]
-          ],
-          "range": 6,
-          "caption": "Two equations, two lines — they cross at the solution (2, 1)."
+          "kind": "system",
+          "caption": "Each clue is a line of prices that would fit it."
         }
       ],
       "deploy": "The standard form that an enormous range of practical problems gets rewritten into and solved.",
@@ -13417,43 +13630,9 @@
       "media": [
         {
           "type": "plot",
-          "kind": "lintransform",
-          "controls": [
-            {
-              "name": "a",
-              "min": -2,
-              "max": 2,
-              "step": 0.25,
-              "value": 1,
-              "label": "a"
-            },
-            {
-              "name": "b",
-              "min": -2,
-              "max": 2,
-              "step": 0.25,
-              "value": 0.5,
-              "label": "b"
-            },
-            {
-              "name": "c",
-              "min": -2,
-              "max": 2,
-              "step": 0.25,
-              "value": 0.5,
-              "label": "c"
-            },
-            {
-              "name": "d",
-              "min": -2,
-              "max": 2,
-              "step": 0.25,
-              "value": 1,
-              "label": "d"
-            }
-          ],
-          "range": 4,
-          "caption": "The shaded unit square's area equals |det A|."
+          "kind": "moveplane",
+          "mode": "area",
+          "caption": "The orange shape starts as a square with an area of 1."
         }
       ],
       "deploy": "A one-number test for whether a transformation is reversible, and by how much it expands or shrinks.",
@@ -13532,43 +13711,8 @@
         },
         {
           "type": "plot",
-          "kind": "lintransform",
-          "controls": [
-            {
-              "name": "a",
-              "min": -2,
-              "max": 2,
-              "step": 0.25,
-              "value": 1.5,
-              "label": "a"
-            },
-            {
-              "name": "b",
-              "min": -2,
-              "max": 2,
-              "step": 0.25,
-              "value": 0.5,
-              "label": "b"
-            },
-            {
-              "name": "c",
-              "min": -2,
-              "max": 2,
-              "step": 0.25,
-              "value": 0.5,
-              "label": "c"
-            },
-            {
-              "name": "d",
-              "min": -2,
-              "max": 2,
-              "step": 0.25,
-              "value": 1.5,
-              "label": "d"
-            }
-          ],
-          "range": 4,
-          "caption": "Look for an arrow that stays on its own line — that's an eigenvector."
+          "kind": "eigen",
+          "caption": "A stripe on a T-shirt, before the pull (plum) and after it (orange)."
         }
       ],
       "deploy": "Finds the hidden axes of a transformation or dataset — behind PCA, PageRank, and stability analysis.",
@@ -13635,24 +13779,8 @@
       "media": [
         {
           "type": "plot",
-          "kind": "bars",
-          "values": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ],
-          "labels": [
-            "1",
-            "2",
-            "3",
-            "4",
-            "5",
-            "6"
-          ],
-          "caption": "A fair die: six equally likely outcomes, each 1/6."
+          "kind": "sockbag",
+          "caption": "Ten socks in a drawer, and you grab one without looking. Each sock goes back before the next grab."
         }
       ],
       "deploy": "Turns vague talk of 'likely' and 'rare' into a number you can compare and combine.",
@@ -13731,20 +13859,8 @@
         },
         {
           "type": "plot",
-          "kind": "bars",
-          "values": [
-            0.25,
-            0.25,
-            0.25,
-            0.25
-          ],
-          "labels": [
-            "HH",
-            "HT",
-            "TH",
-            "TT"
-          ],
-          "caption": "Two fair coins: each combination is ½ × ½ = ¼."
+          "kind": "andor",
+          "caption": "A hundred days as squares. The two mishaps have nothing to do with each other."
         }
       ],
       "deploy": "Lets you build the odds of complex events from simple ones.",
@@ -13818,16 +13934,8 @@
         },
         {
           "type": "plot",
-          "kind": "bars",
-          "values": [
-            0.3,
-            0.9
-          ],
-          "labels": [
-            "P(wet)",
-            "P(wet | rained)"
-          ],
-          "caption": "Knowing it rained lifts the chance the ground is wet."
+          "kind": "evenings",
+          "caption": "Ten weeks at one restaurant (invented). Orange evenings are full. Choose what you know about tonight."
         }
       ],
       "deploy": "The formal way to update a probability when new information arrives.",
@@ -14032,24 +14140,8 @@
       "media": [
         {
           "type": "plot",
-          "kind": "bars",
-          "values": [
-            0.1667,
-            0.1667,
-            0.1667,
-            0.1667,
-            0.1667,
-            0.1667
-          ],
-          "labels": [
-            "1",
-            "2",
-            "3",
-            "4",
-            "5",
-            "6"
-          ],
-          "caption": "The distribution of a fair die: probability 1/6 sits on each value 1 through 6."
+          "kind": "dicesum",
+          "caption": "The random variable X turns each roll of two dice into one number, their total."
         }
       ],
       "example": "Before you join the post office queue, you don't know how many people will be ahead of you or how many minutes you will wait. Each is a number set by chance. The first comes in whole people, like 3 or 4; the second can be anything, such as 6.37 minutes."
@@ -14080,18 +14172,8 @@
         },
         {
           "type": "plot",
-          "kind": "bars",
-          "values": [
-            0.5,
-            0.3,
-            0.2
-          ],
-          "labels": [
-            "1",
-            "2",
-            "5"
-          ],
-          "caption": "Expected value is the probability-weighted average: E = 1(0.5) + 2(0.3) + 5(0.2) = 2.1 — the distribution's balance point."
+          "kind": "raffle",
+          "caption": "A simulated run of 5,000 raffles, 100 tickets each. The dashed line is the expected value."
         }
       ],
       "deploy": "The single best summary of a random quantity — and the thing rational decisions try to maximise.",
@@ -14171,30 +14253,8 @@
         },
         {
           "type": "plot",
-          "kind": "curves",
-          "curves": [
-            {
-              "fn": "gaussian",
-              "params": {
-                "mu": 0,
-                "sigma": 0.7
-              },
-              "label": "small σ — tight"
-            },
-            {
-              "fn": "gaussian",
-              "params": {
-                "mu": 0,
-                "sigma": 1.8
-              },
-              "label": "large σ — spread"
-            }
-          ],
-          "domain": [
-            -6,
-            6
-          ],
-          "caption": "Same mean, different spread: σ sets the width."
+          "kind": "buses",
+          "caption": "Ten trips on each bus (invented). The shaded band is one standard deviation either side of 30 minutes."
         }
       ],
       "deploy": "Quantifies risk, noise and consistency — the second number (after the mean) you reach for.",
@@ -14266,22 +14326,8 @@
       "media": [
         {
           "type": "plot",
-          "kind": "bars",
-          "values": [
-            0.0625,
-            0.25,
-            0.375,
-            0.25,
-            0.0625
-          ],
-          "labels": [
-            "0",
-            "1",
-            "2",
-            "3",
-            "4"
-          ],
-          "caption": "Heads in 4 coin flips (binomial): the middle is likeliest."
+          "kind": "dists",
+          "caption": "Three questions about the same dinner, and the shape of chance behind each."
         }
       ],
       "deploy": "Names the common patterns so you can pick the right model instead of starting from scratch.",
@@ -14353,31 +14399,8 @@
       "media": [
         {
           "type": "plot",
-          "kind": "gaussian",
-          "controls": [
-            {
-              "name": "mu",
-              "min": -3,
-              "max": 3,
-              "step": 0.5,
-              "value": 0,
-              "label": "mean μ"
-            },
-            {
-              "name": "sigma",
-              "min": 0.4,
-              "max": 2.5,
-              "step": 0.1,
-              "value": 1,
-              "label": "spread σ"
-            }
-          ],
-          "domain": [
-            -6,
-            6
-          ],
-          "shade": true,
-          "caption": "Slide μ to move the peak, σ to widen or narrow it."
+          "kind": "loaves",
+          "caption": "Loaves from one bakery. SD is the standard deviation, the usual distance from the average."
         }
       ],
       "deploy": "The default model for measurement error, natural variation and sample averages.",
@@ -14446,26 +14469,8 @@
       "media": [
         {
           "type": "plot",
-          "kind": "bars",
-          "values": [
-            42,
-            28,
-            15,
-            8,
-            4,
-            2,
-            1
-          ],
-          "labels": [
-            "low",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "high"
-          ],
-          "caption": "A long right tail (like incomes) drags the mean past the median."
+          "kind": "lunches",
+          "caption": "Five friends’ lunches: £5, £5, £6, £7 and one you choose."
         }
       ],
       "deploy": "The first summary of any dataset — and choosing mean vs median can change the headline.",
@@ -14584,42 +14589,8 @@
       "media": [
         {
           "type": "plot",
-          "kind": "points",
-          "pts": [
-            [
-              1,
-              1
-            ],
-            [
-              4,
-              0.5
-            ],
-            [
-              9,
-              0.333
-            ],
-            [
-              16,
-              0.25
-            ],
-            [
-              25,
-              0.2
-            ],
-            [
-              36,
-              0.167
-            ]
-          ],
-          "domain": [
-            0,
-            40
-          ],
-          "yrange": [
-            0,
-            1.1
-          ],
-          "caption": "Sampling error falls as 1/sqrt(n): going from n=4 to n=16 quarters the data but only halves the error."
+          "kind": "soup",
+          "caption": "A simulated pot, 30% salt. The rings show what your spoon caught, and faded dots are earlier spoonfuls."
         }
       ],
       "example": "You taste one spoonful to judge a pot of soup. If you stirred first, the spoonful is a fair guide, and a few more make you surer. If all the salt is sitting at the bottom, ten spoonfuls from the top will still mislead you."
@@ -14645,6 +14616,11 @@
           "plain": "p = P(data this extreme | null hypothesis true)",
           "say": "the p-value is the chance of data this extreme, assuming nothing is going on.",
           "caption": "Small p → the data is surprising if there's really no effect."
+        },
+        {
+          "type": "plot",
+          "kind": "cola",
+          "caption": "Exact chances for someone who guesses every cup. The orange bars together are the p-value."
         }
       ],
       "deploy": "The standard gatekeeper for 'is this result more than noise?' across the sciences.",
@@ -14764,7 +14740,14 @@
           ]
         }
       ],
-      "example": "A plumber who says he'll come at 2.14 pm sounds precise, but you can't rely on it. 'Between 1 and 4' is more honest, and if his time windows turn out right about 19 times in 20, you know how far to trust them. Once he knows more about his day, he can narrow the window."
+      "example": "A plumber who says he'll come at 2.14 pm sounds precise, but you can't rely on it. 'Between 1 and 4' is more honest, and if his time windows turn out right about 19 times in 20, you know how far to trust them. Once he knows more about his day, he can narrow the window.",
+      "media": [
+        {
+          "type": "plot",
+          "kind": "polls",
+          "caption": "Twenty simulated polls. Each bar is a 95% confidence interval, and orange bars miss the truth."
+        }
+      ]
     },
     {
       "id": "stat-regression",
@@ -14784,35 +14767,8 @@
       "media": [
         {
           "type": "plot",
-          "kind": "points",
-          "pts": [
-            [
-              1,
-              2.1
-            ],
-            [
-              2,
-              2.7
-            ],
-            [
-              3,
-              3.4
-            ],
-            [
-              4,
-              3.8
-            ],
-            [
-              5,
-              4.9
-            ],
-            [
-              6,
-              5.3
-            ]
-          ],
-          "fit": true,
-          "caption": "The line that minimises the total squared gap to the points."
+          "kind": "fitline",
+          "caption": "Twelve invented flats. The plum squares are the squared misses, and the bar below adds them up."
         }
       ],
       "deploy": "The standard tool for measuring how one quantity moves with another, and predicting from it.",
@@ -24199,35 +24155,8 @@
         },
         {
           "type": "plot",
-          "kind": "points",
-          "pts": [
-            [
-              1,
-              2.1
-            ],
-            [
-              2,
-              2.7
-            ],
-            [
-              3,
-              3.4
-            ],
-            [
-              4,
-              3.8
-            ],
-            [
-              5,
-              4.9
-            ],
-            [
-              6,
-              5.3
-            ]
-          ],
-          "fit": true,
-          "caption": "OLS picks the single line that minimises the squared vertical gaps (the residuals)."
+          "kind": "oneguess",
+          "caption": "Three commutes of 20, 22 and 33 minutes (plum dots). The formula lands on the lowest point in one go."
         }
       ],
       "deploy": "Shows that fitting a line is exact maths, not guesswork — and ties regression straight to solving a linear system (Ax = b).",
@@ -31639,7 +31568,14 @@
           "answer": 0
         }
       ],
-      "example": "Seating a hundred wedding guests so that no enemies share a table could take weeks of shuffling. If someone hands you a finished plan, you can check it over a cup of tea. P versus NP asks whether every puzzle that is quick to check also has a quick way to solve it."
+      "example": "Seating a hundred wedding guests so that no enemies share a table could take weeks of shuffling. If someone hands you a finished plan, you can check it over a cup of tea. P versus NP asks whether every puzzle that is quick to check also has a quick way to solve it.",
+      "media": [
+        {
+          "type": "plot",
+          "kind": "subset",
+          "caption": "Ten boxes and one van. Tap boxes to load them."
+        }
+      ]
     },
     {
       "id": "cs-pagerank",
@@ -31705,7 +31641,14 @@
           "answer": 0
         }
       ],
-      "example": "New in town, you ask someone to name a good plumber, ask that plumber to name another, and so on, sometimes starting afresh with a stranger. The names you land on most are those recommended by people who are well recommended themselves. PageRank scores web pages by how often a wandering clicker lands on each."
+      "example": "New in town, you ask someone to name a good plumber, ask that plumber to name another, and so on, sometimes starting afresh with a stranger. The names you land on most are those recommended by people who are well recommended themselves. PageRank scores web pages by how often a wandering clicker lands on each.",
+      "media": [
+        {
+          "type": "plot",
+          "kind": "surf",
+          "caption": "Four friends and whom they recommend. The larger the circle, the higher the rank."
+        }
+      ]
     },
     {
       "id": "philo-expected-utility",
@@ -31980,47 +31923,8 @@
       "media": [
         {
           "type": "plot",
-          "kind": "states",
-          "states": [
-            "Sunny",
-            "Rainy"
-          ],
-          "edges": [
-            [
-              0,
-              0,
-              "0.9"
-            ],
-            [
-              0,
-              1,
-              "0.1"
-            ],
-            [
-              1,
-              1,
-              "0.5"
-            ],
-            [
-              1,
-              0,
-              "0.5"
-            ]
-          ],
-          "caption": "A 2-state weather chain: from Sunny, 0.9 stay and 0.1 go to Rainy; from Rainy, 0.5 stay and 0.5 return. The next day depends only on today."
-        },
-        {
-          "type": "plot",
-          "kind": "bars",
-          "values": [
-            0.833,
-            0.167
-          ],
-          "labels": [
-            "Sunny",
-            "Rainy"
-          ],
-          "caption": "The stationary distribution: in the long run 5/6 of days are sunny and 1/6 rainy — reached from any starting weather."
+          "kind": "weather",
+          "caption": "A simulated spell of weather with two rules: what follows a sunny day, and what follows a rainy one."
         }
       ],
       "example": "A flatmate picks tonight's dinner by looking only at last night's. After pasta he makes curry half the time; after curry he goes back to pasta. What he ate last week makes no difference. Over many weeks it settles at pasta two nights in three, whichever dish he started with."
@@ -32094,30 +31998,8 @@
       "media": [
         {
           "type": "plot",
-          "kind": "series",
-          "ys": [
-            4,
-            3,
-            3.33,
-            2.8,
-            3.2,
-            3.0,
-            3.25,
-            3.1,
-            3.18,
-            3.11,
-            3.17,
-            3.13,
-            3.16,
-            3.14,
-            3.15,
-            3.142,
-            3.14,
-            3.141
-          ],
-          "ref": 3.14159,
-          "refLabel": "π",
-          "caption": "A Monte Carlo estimate of pi settles toward 3.14159 as samples grow; the error shrinks like 1/sqrt(N)."
+          "kind": "darts",
+          "caption": "Simulated darts at a square board. The share that lands in the circle estimates π ÷ 4."
         }
       ],
       "example": "Will you make a six-minute train change? Working through every possible delay is hopeless. So you write past delays on slips of paper, draw one for each train, and repeat a few hundred times. The share of draws in which you make it is your answer, and more draws make it steadier."
@@ -32192,22 +32074,8 @@
       "media": [
         {
           "type": "plot",
-          "kind": "bars",
-          "values": [
-            1,
-            0.5,
-            0.333,
-            0.25,
-            0.2
-          ],
-          "labels": [
-            "1st",
-            "2nd",
-            "3rd",
-            "4th",
-            "5th"
-          ],
-          "caption": "Zipf's law (a power law): the 2nd most common word appears about half as often as the 1st, the 3rd a third as often."
+          "kind": "plays",
+          "caption": "A music service where plays fall with rank. At a steepness of 1, the second song gets half the plays of the first."
         }
       ],
       "example": "Picture a music service where the top song has 1,000,000 plays, the second 500,000, the tenth 100,000 and the thousandth 1,000. Ask how many plays a typical song gets and there is no good answer, because a handful of hits takes a huge share of all the listening."
@@ -32520,30 +32388,8 @@
       "media": [
         {
           "type": "plot",
-          "kind": "bars",
-          "values": [
-            30.1,
-            17.6,
-            12.5,
-            9.7,
-            7.9,
-            6.7,
-            5.8,
-            5.1,
-            4.6
-          ],
-          "labels": [
-            "1",
-            "2",
-            "3",
-            "4",
-            "5",
-            "6",
-            "7",
-            "8",
-            "9"
-          ],
-          "caption": "Benford's law: a leading digit of 1 turns up about 30% of the time, falling smoothly to about 5% for 9."
+          "kind": "firstdigit",
+          "caption": "The first digit of a savings balance, noted once a year."
         }
       ],
       "example": "Your savings start at 100 pounds and grow by 10% a year. They must double before the first digit stops being 1, which takes about seven years. Going from 900 to 1,000 takes about one. So if you check in a random year, the figure is most likely to start with a 1."
@@ -32617,28 +32463,8 @@
       "media": [
         {
           "type": "plot",
-          "kind": "series",
-          "ys": [
-            0,
-            0.117,
-            0.411,
-            0.706,
-            0.891,
-            0.97,
-            0.994,
-            0.999
-          ],
-          "domain": [
-            0,
-            70
-          ],
-          "ref": 0.5,
-          "refLabel": "50% by 23",
-          "yrange": [
-            0,
-            1
-          ],
-          "caption": "Chance that two people in a group share a birthday, against group size — past 50% at just 23 people."
+          "kind": "bday",
+          "caption": "The exact chance, assuming 365 equally likely birthdays. The plum diamond is a simulation."
         }
       ],
       "example": "At a party of 23 you look for someone with your birthday and find nobody. But every other guest could match with someone too, and 23 people can be paired up in 253 ways. Each pair is one small chance of a match, so about half of such parties have a shared birthday."
@@ -50267,7 +50093,50 @@
       ],
       "deploy": "Underlies talk of necessity, obligation (deontic logic) and knowledge (epistemic logic) across philosophy and computer science.",
       "counter": "Which modal system is 'correct' is contested — S5 makes every truth about necessity itself necessary, which some find too strong.",
-      "example": "You plan a picnic for tomorrow and picture all the ways the day could go. In some of them it rains, so rain is possible. In every one of them a wet blanket is wet, so that is necessary. 'Might' needs one such day; 'must' needs them all."
+      "example": "You plan a picnic for tomorrow and picture all the ways the day could go. In some of them it rains, so rain is possible. In every one of them a wet blanket is wet, so that is necessary. 'Might' needs one such day; 'must' needs them all.",
+      "media": [
+        {
+          "type": "plot",
+          "kind": "tally",
+          "items": [
+            "Day A",
+            "Day B",
+            "Day C",
+            "Day D",
+            "Day E",
+            "Day F",
+            "Day G",
+            "Day H"
+          ],
+          "on": "rain",
+          "off": "dry",
+          "init": 3,
+          "claims": [
+            [
+              "◇ It might rain",
+              "some"
+            ],
+            [
+              "□ It must rain",
+              "all"
+            ],
+            [
+              "◇ It might stay dry",
+              "notall"
+            ],
+            [
+              "□ It must stay dry",
+              "none"
+            ]
+          ],
+          "say": [
+            "It rains in every possible day, so rain is necessary.",
+            "“Might” needs one such day, “must” needs all eight.",
+            "No possible day has rain, so staying dry is necessary."
+          ],
+          "caption": "Eight ways tomorrow could go. Tap one to change its weather."
+        }
+      ]
     },
     {
       "id": "logic-godel",
@@ -50325,7 +50194,35 @@
       ],
       "deploy": "Ends Hilbert's dream of a complete, self-certifying foundation for mathematics; a fixed point for debates on mind vs machine.",
       "counter": "It does not show truths are 'unknowable' — an unprovable sentence in one system can be a theorem in a stronger one.",
-      "example": "Say a scrupulous clerk may stamp only true statements. You hand him a card that reads: 'The clerk will never stamp this card.' If he stamps it, he has stamped a falsehood. So he leaves it, and the card is true. His honesty guarantees a truth he can never stamp."
+      "example": "Say a scrupulous clerk may stamp only true statements. You hand him a card that reads: 'The clerk will never stamp this card.' If he stamps it, he has stamped a falsehood. So he leaves it, and the card is true. His honesty guarantees a truth he can never stamp.",
+      "media": [
+        {
+          "type": "plot",
+          "kind": "choice",
+          "claim": "“The clerk will never stamp this card.”",
+          "options": [
+            [
+              "Stamp it",
+              [
+                "The clerk stamps only true cards.",
+                "Now the card has a stamp, so what it says is false.",
+                "An honest clerk cannot do that."
+              ],
+              "Stamping it makes the clerk dishonest."
+            ],
+            [
+              "Leave it",
+              [
+                "No stamp, so what the card says is true.",
+                "The clerk can never confirm it without making it false."
+              ],
+              "The card is true, and this clerk can never prove it."
+            ]
+          ],
+          "start": "The clerk stamps only what is true. What happens to this card?",
+          "caption": "The clerk plays the part of a formal system, and stamping is proving."
+        }
+      ]
     },
     {
       "id": "logic-liar",
@@ -50385,6 +50282,34 @@
       "example": "A note on the fridge says: 'What this note says is wrong.' If you believe it, then it is wrong, so you shouldn't believe it. If you decide it is wrong, then it is right after all. You could stand there until the milk goes off.",
       "prereq": [
         "logic-proposition"
+      ],
+      "media": [
+        {
+          "type": "plot",
+          "kind": "choice",
+          "claim": "“What this note says is wrong.”",
+          "options": [
+            [
+              "It is right",
+              [
+                "Then what it says holds.",
+                "It says that it is wrong."
+              ],
+              "So it is wrong. Try the other answer."
+            ],
+            [
+              "It is wrong",
+              [
+                "Then what it says does not hold.",
+                "It says that it is wrong, so it must be right."
+              ],
+              "So it is right. Try the other answer."
+            ]
+          ],
+          "start": "Is the note right or wrong?",
+          "end": "Each answer sends you to the other.",
+          "caption": "A note on the fridge."
+        }
       ]
     },
     {
@@ -50446,7 +50371,42 @@
       ],
       "deploy": "Grounds constructive mathematics, fuzzy control systems, and reasoning about vague or inconsistent information.",
       "counter": "Classical logicians reply that these systems change the subject rather than correct classical logic.",
-      "example": "You are waiting for a parcel due tomorrow. Is 'it will come before noon' already true or false today? One logic adds a third answer: undecided. A stricter one lets you say 'it came or it didn't' once you have checked the doorstep. Different rules suit different jobs."
+      "example": "You are waiting for a parcel due tomorrow. Is 'it will come before noon' already true or false today? One logic adds a third answer: undecided. A stricter one lets you say 'it came or it didn't' once you have checked the doorstep. Different rules suit different jobs.",
+      "media": [
+        {
+          "type": "plot",
+          "kind": "choice",
+          "claim": "“The parcel comes before noon, or it does not.”",
+          "options": [
+            [
+              "Classical",
+              [
+                "Every statement is already true or false.",
+                "One of the two halves is true."
+              ],
+              "True today, whatever happens."
+            ],
+            [
+              "Three values",
+              [
+                "“It comes before noon” is undecided today.",
+                "So is “it does not”."
+              ],
+              "An “or” between two undecided halves is undecided too."
+            ],
+            [
+              "Intuitionist",
+              [
+                "An “or” needs a proof of one half.",
+                "Today you have neither."
+              ],
+              "You cannot claim it yet. Check the doorstep at noon."
+            ]
+          ],
+          "start": "Is this sentence true today?",
+          "caption": "One sentence about tomorrow’s parcel, under three sets of rules."
+        }
+      ]
     },
     {
       "id": "logic-toulmin",
@@ -50568,6 +50528,34 @@
       "example": "Your flat-share pins lists to the fridge. Someone starts a list of all the lists that don't mention themselves. Should it mention itself? If it does, it doesn't belong on there. If it doesn't, it does belong. No way of filling in that last line works.",
       "prereq": [
         "logic-quantifiers"
+      ],
+      "media": [
+        {
+          "type": "plot",
+          "kind": "choice",
+          "claim": "A list of all the lists that do not mention themselves. Does it mention itself?",
+          "options": [
+            [
+              "Yes, add it",
+              [
+                "Now it mentions itself.",
+                "Only lists that do not mention themselves belong here."
+              ],
+              "So it has to come off again."
+            ],
+            [
+              "No, leave it off",
+              [
+                "Now it does not mention itself.",
+                "Every such list belongs here."
+              ],
+              "So it has to go on."
+            ]
+          ],
+          "start": "Try to fill in the last line.",
+          "end": "Neither answer holds, so no such list can exist.",
+          "caption": "Lists on a shared fridge stand in for sets."
+        }
       ]
     },
     {
@@ -65777,7 +65765,14 @@
       ],
       "deploy": "The basis of number theory — and of the public-key cryptography securing the internet.",
       "counter": "Whether patterns in prime gaps hide deeper order (the Riemann hypothesis) is maths' most famous open problem.",
-      "example": "With 12 chocolates you can make tidy rows: 3 by 4, or 2 by 6. With 13 you are stuck with one long line, because 13 is prime. Split 12 as far as it goes and you end with 2, 2 and 3, whichever way you begin."
+      "example": "With 12 chocolates you can make tidy rows: 3 by 4, or 2 by 6. With 13 you are stuck with one long line, because 13 is prime. Split 12 as far as it goes and you end with 2, 2 and 3, whichever way you begin.",
+      "media": [
+        {
+          "type": "plot",
+          "kind": "sieve",
+          "caption": "The sieve of Eratosthenes on the numbers 1 to 100. The number 1 does not count as a prime."
+        }
+      ]
     },
     {
       "id": "math-pythagoras",
@@ -65834,7 +65829,14 @@
       ],
       "deploy": "The root of distance and geometry — used everywhere from construction to computer graphics.",
       "counter": "It holds only in flat (Euclidean) space; on curved surfaces the relationship changes.",
-      "example": "Your local park is a rectangle, 300 metres along one side and 400 along the other. Walking round two sides takes 700 metres, while cutting straight across the grass takes 500. The theorem gives you the length of that shortcut from the two sides alone."
+      "example": "Your local park is a rectangle, 300 metres along one side and 400 along the other. Walking round two sides takes 700 metres, while cutting straight across the grass takes 500. The theorem gives you the length of that shortcut from the two sides alone.",
+      "media": [
+        {
+          "type": "plot",
+          "kind": "pythag",
+          "caption": "The two smaller squares together cover as much as the large one, for any right angle."
+        }
+      ]
     },
     {
       "id": "math-fundamental-calculus",
@@ -65896,7 +65898,14 @@
       ],
       "deploy": "The keystone that makes calculus practical — the engine of physics and engineering.",
       "counter": "It requires the function to be well-behaved (continuous); pathological functions need heavier machinery.",
-      "example": "A cyclist's display shows her speed and the distance covered. Add up the speed over every moment of the ride and you get the distance; look at how quickly the distance is growing and you get the speed back. Each number can be worked out from the other."
+      "example": "A cyclist's display shows her speed and the distance covered. Add up the speed over every moment of the ride and you get the distance; look at how quickly the distance is growing and you get the speed back. Each number can be worked out from the other.",
+      "media": [
+        {
+          "type": "plot",
+          "kind": "accum",
+          "caption": "The same tap twice: how fast it runs now, and how much has come in. The short black line shows how steeply the total climbs."
+        }
+      ]
     },
     {
       "id": "cs-data-structures",
@@ -65960,7 +65969,14 @@
       ],
       "deploy": "The everyday craft of writing code that scales — the practical face of algorithm theory.",
       "counter": "The 'best' structure depends on the access pattern; premature optimisation of it is a classic mistake.",
-      "example": "Throw your receipts in a shoebox and adding one takes a second, while finding last March's takes an hour. File them by month and adding takes a little longer, but you find any of them quickly. Programs face the same choice about arranging data, and it decides which tasks are fast."
+      "example": "Throw your receipts in a shoebox and adding one takes a second, while finding last March's takes an hour. File them by month and adding takes a little longer, but you find any of them quickly. Programs face the same choice about arranging data, and it decides which tasks are fast.",
+      "media": [
+        {
+          "type": "plot",
+          "kind": "lookup",
+          "caption": "64 receipts, kept in three ways. Plum marks every one you had to look at."
+        }
+      ]
     },
     {
       "id": "cs-recursion",
@@ -66024,36 +66040,8 @@
       "media": [
         {
           "type": "plot",
-          "kind": "flow",
-          "nodes": [
-            {
-              "row": 0,
-              "col": 0,
-              "label": "Problem"
-            },
-            {
-              "row": 0,
-              "col": 1,
-              "label": "Split into smaller"
-            },
-            {
-              "row": 0,
-              "col": 2,
-              "label": "Base case → combine",
-              "hl": true
-            }
-          ],
-          "edges": [
-            [
-              0,
-              1
-            ],
-            [
-              1,
-              2
-            ]
-          ],
-          "caption": "Divide until trivial, then combine the answers back up."
+          "kind": "rows",
+          "caption": "A dark cinema. Each person passes the question on until somebody knows."
         }
       ],
       "example": "In a dark cinema you want to know which row you are in. You ask the person in front, who asks the person in front of them, until someone in the first row says 'one'. The answer travels back, each person adding one. Recursion passes on a smaller question until one can be answered directly."
@@ -66117,7 +66105,14 @@
       ],
       "deploy": "The backbone of virtually every business and web application.",
       "counter": "Relational databases struggle with some scales and shapes of data, spawning NoSQL alternatives.",
-      "example": "A school keeps each parent's phone number in one list, and the class, trip and lunch lists all point to it. When a number changes, the office corrects it once and every list is right. Copied on to four sheets, one of them would soon be wrong. Relational databases are built on this idea."
+      "example": "A school keeps each parent's phone number in one list, and the class, trip and lunch lists all point to it. When a number changes, the office corrects it once and every list is right. Copied on to four sheets, one of them would soon be wrong. Relational databases are built on this idea.",
+      "media": [
+        {
+          "type": "plot",
+          "kind": "linked",
+          "caption": "A parent’s phone number, used by three lists at a school."
+        }
+      ]
     },
     {
       "id": "code-version-control",

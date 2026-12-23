@@ -34,6 +34,9 @@ const tell=(fig,d)=>fig.dispatchEvent(new CustomEvent('figstate',{bubbles:true,d
 const line=(g,sc,pts,color,w,extra)=>g.appendChild(svgEl('path',Object.assign({d:pts.map((p,i)=>(i?'L':'M')+sc.sx(p[0]).toFixed(1)+' '+sc.sy(p[1]).toFixed(1)).join(''),fill:'none',stroke:color,'stroke-width':w||2.4,'stroke-linejoin':'round','stroke-linecap':'round'},extra||{})));
 const axisNames=(g,c,x,y,dy)=>{ vzText(g,326,226+(dy||0),x,c.l2,9.5,'end'); vzText(g,38,12,y,c.l2,9.5,'start'); };
 
+// shared with figures-math.js, figures-stats.js and figures-logic.js
+window.FIGKIT={ shell, tell, h, clear, C, rng, nice, RM };
+
 /* ---- the prisoner's dilemma, playable over ten rounds ---- */
 FIGS.dilemma=function(fig,spec){
   const S=shell(fig,spec), YEARS={SS:[1,1],SB:[3,0],BS:[0,3],BB:[2,2]}, yr=n=>n===0?'free':n+(n===1?' year':' years'), ROUNDS=10;
@@ -129,7 +132,7 @@ FIGS.screening=function(fig,spec){
     for(let i=0;i<1000;i++){ const x=12+(i%COLS)*STEP, y=26+Math.floor(i/COLS)*STEP, k=i<ill?0:i<ill+W?1:2; dots[k].push('M'+(x-2.9).toFixed(1)+' '+y.toFixed(1)+'a2.9 2.9 0 1 0 5.8 0a2.9 2.9 0 1 0 -5.8 0'); }
     [[2,c.l3,.32],[1,c.b,1],[0,c.a,1]].forEach(d=>{ if(dots[d[0]].length) S.g.appendChild(svgEl('path',{d:dots[d[0]].join(''),fill:d[1],'fill-opacity':d[2]})); });
     vzText(S.g,10,13,'ill, positive: '+hit,c.a,10.5); vzText(S.g,112,13,'healthy, positive: '+W,c.b,10.5); vzText(S.g,330,13,'1,000 people',c.l2,9.5,'end');
-    const t=hit+W, p=hit/t, one=1/p; S.read.textContent=t+' people test positive'+(again?' twice':'')+' and '+hit+' of them '+(hit===1?'is':'are')+' ill: '+(p>.45?Math.round(p*100)+'%.':'about 1 in '+Math.round(one)+'.'); tell(fig,{base,fa,again,p}); }
+    const t=hit+W, p=hit/t, one=1/p; S.read.textContent=t+(t===1?' person tests positive':' people test positive')+(again?' twice':'')+' and '+hit+' of them '+(hit===1?'is':'are')+' ill: '+(p>.45?Math.round(p*100)+'%.':'about 1 in '+Math.round(one)+'.'); tell(fig,{base,fa,again,p}); }
   S.slider('How common it is',.1,20,.1,base,v=>(v<1?v.toFixed(1):String(Math.round(v*10)/10))+'%',v=>{ base=v; draw(); });
   S.slider('False alarms',1,10,1,fa,v=>v+' in 100',v=>{ fa=v; draw(); });
   S.toggle('Test the positives a second time',again,v=>{ again=v; draw(); }); draw();
